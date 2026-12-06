@@ -1,25 +1,6 @@
-set minimum-version := '1.27.0'
+# Just 1.27 ou superior.
 set shell := ["bash", "-cu"]
 
-# Diretórios e arquivos
-SRC_DIR := "src"
-INCLUDE_DIR := "include"
-LIB_DIR := "lib"
-BIN_DIR := "bin"
-APP_NAME := "app"
-DLL_EXT := ".so"
-ARCH_GNU := if arch() == "aarch64" { "aarch-64-linux-gnu" } else { "x86_64-linux-gnu" }
-QT_INCLUDE := "-isystem /usr/" + ARCH_GNU + "/qt6 " + \
-              "-isystem /usr/" + ARCH_GNU + "/qt6/QtCore " + \
-              "-isystem /usr/" + ARCH_GNU + "/qt6/QtGui " + \
-              "-isystem /usr/" + ARCH_GNU + "/qt6/QtWidgets"
-QT_LIBS := "-lQt6Widgets -lQt6Gui -lQt6Core"
-MOC_BIN := "/usr/lib/qt6/libexec/moc"
-
-# Variáveis
-CXX := "g++"
-COMPILE_FLAGS := "-I" + INCLUDE_DIR +" -std=c++23"
-DLL_COMPILE_FLAGS := "-shared -fPIC"
 image_name := "qt-catch2-env"
 build_vol  := "qt-catch2-build-cache"
 
@@ -97,44 +78,26 @@ como:
 start:
   @mkdir -p bin doc include lib lib_backup src test test/func test/unit
 
-# Runner do app
-run:
-  ./{{BIN_DIR}}/{{APP_NAME}}
-# Builder do app
+# Runner do executável montado pelo CMake.
+[positional-arguments]
+run *args:
+  ./{{build_dir}}/bin/app "$@"
+
 build:
-  {{CXX}} {{COMPILE_FLAGS}} {{SRC_DIR}}/*.cpp {{LIB_DIR}}/*{{DLL_EXT}} -o {{BIN_DIR}}/{{APP_NAME}} {{QT_LIBS}} {{QT_INCLUDE}} -L{{LIB_DIR}}
+  cmake -S docker/ -B {{build_dir}} -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+  cmake --build {{build_dir}} --target app
 
-# Builder de DLL
-build-dll dll-name='*':
-  @for pasta in {{SRC_DIR}}/{{dll-name}}/; do \
-    if [ -d "$pasta" ]; then \
-      nome=$(basename "$pasta"); \
-      echo -n "$nome... "; \
-      just moc "$pasta" "$nome"; \
-      if [ -e {{LIB_DIR}}/lib$nome{{DLL_EXT}} ]; then \
-        echo -n "Backup gerado em {{LIB_DIR}}_backup... "; \
-        mv {{LIB_DIR}}/lib$nome{{DLL_EXT}} {{LIB_DIR}}_backup; \
-      else \
-        echo -n "Sem backup... "; \
-      fi; \
-      {{CXX}} {{DLL_COMPILE_FLAGS}} {{COMPILE_FLAGS}} $pasta/*.cpp -o {{LIB_DIR}}/lib$nome{{DLL_EXT}} -DCOMPILANDO_A_BIBLIOTECA {{QT_INCLUDE}} {{QT_LIBS}}; \
-      rm -rf $pasta/moc_$nome.cpp; \
-    fi; \
-    echo "Sucesso"; \
-  done
+# Gera as bibliotecas compartilhadas disponíveis ou o componente solicitado.
+build-dll component='components':
+  cmake -S docker/ -B {{build_dir}} -G Ninja
+  cmake --build {{build_dir}} --target {{component}}
 
-# Comando auxiliar do builder de DLL
-[private]
-moc pasta nome:
-  @{{MOC_BIN}} --no-notes {{INCLUDE_DIR}}/{{nome}}.hpp -o {{pasta}}/moc_{{nome}}.cpp
-
-# Comando util para gerar o compile_commands.json para clangd parar de apitar erros
+# Gera as entradas usadas pelo clangd.
 bear:
-  bear -- just build
+  just build
 
-# Deletador de .so e EXEs
 clean:
-  rm -rf {{BIN_DIR}}/{{APP_NAME}} {{BIN_DIR}}/*{{DLL_EXT}} {{LIB_DIR}}/*{{DLL_EXT}} {{BIN_DIR}}/*.o
+  cmake --build {{build_dir}} --target clean
 
 alias c := commit
 # Comando de commit rápido

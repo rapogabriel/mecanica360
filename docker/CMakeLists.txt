@@ -44,6 +44,9 @@ if(GUI_SOURCES)
     add_dependencies(components gui)
 endif()
 
+add_executable(app "${PROJECT_ROOT}/src/main.cpp" "${PROJECT_ROOT}/src/presentation/Console.cpp")
+target_link_libraries(app PRIVATE dataAccess logicaNegocio)
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Catch2 3 REQUIRED)
