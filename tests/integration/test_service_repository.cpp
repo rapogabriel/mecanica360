@@ -16,6 +16,10 @@ class SpyRepository : public ServiceOrderRepository {
 public:
     int insert(ServiceOrder order) override { ++inserts; return inner.insert(std::move(order)); }
     void update(const ServiceOrder& order) override { ++updates; inner.update(order); }
+    bool updateIfState(const ServiceOrder& order, OrderStatus expected) override {
+        ++updates;
+        return inner.updateIfState(order, expected);
+    }
     std::optional<ServiceOrder> findById(int id) const override { return inner.findById(id); }
     std::vector<ServiceOrder> listByState(OrderStatus s) const override { return inner.listByState(s); }
     std::vector<ServiceOrder> listByCustomer(int c) const override { return inner.listByCustomer(c); }

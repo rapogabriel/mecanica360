@@ -159,6 +159,7 @@ public:
 
     int insert(ServiceOrder) override { return 123; }
     void update(const ServiceOrder&) override {}
+    bool updateIfState(const ServiceOrder&, OrderStatus) override { return false; }
     std::optional<ServiceOrder> findById(int) const override { return {}; }
     std::vector<ServiceOrder> listAll() const override { return {}; }
     std::vector<ServiceOrder> listByCustomer(int) const override { return {}; }
