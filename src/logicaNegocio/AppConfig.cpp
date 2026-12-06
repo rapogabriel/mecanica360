@@ -1,4 +1,5 @@
 #include "AppConfig.h"
+#include "ApplicationSettingsValidation.h"
 
 #include <filesystem>
 #include <stdexcept>
@@ -22,10 +23,14 @@ bool validFilePath(const std::filesystem::path& path) {
 
 }  // namespace
 
-void validateSettings(const ApplicationSettings& settings) {
+void validatePresentationSettings(const ApplicationSettings& settings) {
     if (!validText(settings.companyName) || !validText(settings.brand)) {
         throw std::invalid_argument("Nome da empresa ou marca inválidos");
     }
+}
+
+void validateSettings(const ApplicationSettings& settings) {
+    validatePresentationSettings(settings);
     switch (settings.repository) {
         case RepositoryKind::Memory:
             return;

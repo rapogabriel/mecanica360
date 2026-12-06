@@ -15,6 +15,7 @@ class IViewFactory;
 /// @throws std::invalid_argument Se a configuração for inválida.
 /// @throws std::logic_error Se uma fábrica não entregar um componente.
 /// @details Falhas das fábricas ou da execução são propagadas ao cliente.
+/// Cada fábrica valida os parâmetros que utiliza. O framework valida o nome e a marca.
 M360_BUSINESS_API int runApplication(const IViewFactory& viewFactory,
                                     const ApplicationSettings& settings = {},
                                     const IRepositoryFactory& repositoryFactory = defaultRepositoryFactory(),
