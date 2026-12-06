@@ -120,12 +120,41 @@ void MainWindow::showScreen(Screen screen) {
     }
     auto it = pages_.find(screen);
     if (it == pages_.end()) {
-        QWidget* page = makePlaceholderScreen(screenTitle(screen), stack_);
+        QWidget* page = createBusinessScreen(screen);
+        if (page == nullptr) {
+            page = makePlaceholderScreen(screenTitle(screen), stack_);
+        }
         stack_->addWidget(page);
         it = pages_.emplace(screen, page).first;
     }
+    if (screen == Screen::OpenOrder && openOrder_ != nullptr && user_) {
+        openOrder_->setUser(*user_);
+    }
     stack_->setCurrentWidget(it->second);
     current_ = screen;
+}
+
+void MainWindow::setOrderGateway(OrderGateway* gateway) {
+    gateway_ = gateway;
+}
+
+QWidget* MainWindow::createBusinessScreen(Screen screen) {
+    if (gateway_ == nullptr) {
+        return nullptr;
+    }
+    switch (screen) {
+        case Screen::OpenOrder: {
+            auto* page = new OpenOrderScreen(*gateway_, *errors_, stack_);
+            connect(page, &OpenOrderScreen::orderOpened, this, [this](int orderId) {
+                errors_->showInfo(
+                    QStringLiteral("Ordem de serviço #%1 aberta com sucesso.").arg(orderId));
+            });
+            openOrder_ = page;
+            return page;
+        }
+        default:
+            return nullptr;
+    }
 }
 
 bool MainWindow::hasNavigation() const {

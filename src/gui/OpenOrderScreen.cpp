@@ -125,7 +125,7 @@ OpenOrderScreen::OpenOrderScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     connect(addPart, &QPushButton::clicked, this, [this]() { addPartRow(); });
     connect(removePart, &QPushButton::clicked, this, [this]() { removeSelectedPart(); });
     connect(clear, &QPushButton::clicked, this, [this]() { clearForm(); });
-    connect(submit, &QPushButton::clicked, this, [this]() { submit(); });
+    connect(submit, &QPushButton::clicked, this, [this]() { this->submit(); });
 }
 
 void OpenOrderScreen::setUser(const User& user) {

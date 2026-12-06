@@ -24,13 +24,16 @@ class QWidget;
 namespace mecanica360::gui {
 
 class ErrorPresenter;
+class OpenOrderScreen;
+class OrderGateway;
 
 /**
  * @brief Janela principal: identificação do usuário e menu lateral do perfil escolhido.
  *
- * Não conhece negócio nem persistência. O nome da empresa é recebido por parâmetro
- * (será fornecido pelo `AppConfig` quando ele existir). As telas de negócio ainda
- * são provisórias e serão implementadas nas próximas issues.
+ * Não conhece negócio nem persistência concretos: as telas de negócio falam apenas com a
+ * porta abstrata `OrderGateway`. O nome da empresa é recebido por parâmetro (será fornecido
+ * pelo `AppConfig` quando ele existir). Telas ainda não implementadas (ou sem gateway
+ * configurado) aparecem como provisórias.
  */
 class MainWindow : public QMainWindow {
 public:
@@ -39,6 +42,14 @@ public:
      * @param parent Widget pai.
      */
     explicit MainWindow(const QString& companyName, QWidget* parent = nullptr);
+
+    /**
+     * @brief Define a porta de negócio usada pelas telas (não assume a posse).
+     *
+     * Deve ser chamada antes de o usuário navegar: cada tela é criada na primeira exibição.
+     * O objeto precisa viver mais que a janela.
+     */
+    void setOrderGateway(OrderGateway* gateway);
 
     /// @brief Define o usuário atual e monta o menu do perfil dele.
     void setCurrentUser(const mecanica360::User& user);
@@ -69,11 +80,16 @@ public:
     ErrorPresenter& errors();
 
 private:
+    /// @brief Cria a tela de negócio, ou devolve nulo se ainda for provisória.
+    QWidget* createBusinessScreen(Screen screen);
+
     QStackedWidget* stack_ = nullptr;
     QWidget* sidebar_ = nullptr;
     QLabel* userLabel_ = nullptr;
     QListWidget* nav_ = nullptr;
     ErrorPresenter* errors_ = nullptr;
+    OrderGateway* gateway_ = nullptr;
+    OpenOrderScreen* openOrder_ = nullptr;
     std::map<Screen, QWidget*> pages_;
     std::optional<mecanica360::User> user_;
     std::optional<Screen> current_;
