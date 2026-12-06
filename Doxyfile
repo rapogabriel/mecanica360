@@ -24,7 +24,7 @@ EXTRACT_PRIVATE        = YES
 #---------------------------------------------------------------------------
 # Inclua "src" para os .cpp (necessário para os grafos de chamada).
 # Se a pasta não existir, remova "src" daqui.
-INPUT                  = include src README.md tests
+INPUT                  = include src README.md tests doc/Arquitetura.md
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.h *.hpp *.cpp *.cc *.md
 RECURSIVE              = YES
