@@ -1,4 +1,3 @@
-/**
 @page gui_contrato Contrato da GUI: mapa de telas por perfil e navegação
 
 @brief Mapa operação → tela → perfil, fluxo de navegação, contrato `IServiceOrderView` e regra de exibição de erros.
@@ -125,4 +124,3 @@ mas o serviço continua sendo a autoridade: `InvalidData` retornado por ele é s
 - [ ] O mapa cobre todas as operações públicas do serviço e nenhuma tela sem respaldo.
 - [ ] Cada tela indica o perfil que a acessa.
 - [ ] O grupo aprovou o mapa.
-*/
