@@ -25,8 +25,11 @@ namespace mecanica360::gui {
 
 class ErrorPresenter;
 class OpenOrderScreen;
+class OrderDetailScreen;
 class OrderGateway;
+class OrderListScreen;
 class PendingOrdersScreen;
+class RejectedOrdersScreen;
 class SendBudgetScreen;
 
 /**
@@ -85,6 +88,9 @@ private:
     /// @brief Cria a tela de negócio, ou devolve nulo se ainda for provisória.
     QWidget* createBusinessScreen(Screen screen);
 
+    /// @brief Abre o detalhe (T5) de uma OS; o botão Voltar retorna à tela de origem.
+    void openDetail(int orderId, Screen origin);
+
     QStackedWidget* stack_ = nullptr;
     QWidget* sidebar_ = nullptr;
     QLabel* userLabel_ = nullptr;
@@ -94,6 +100,10 @@ private:
     OpenOrderScreen* openOrder_ = nullptr;
     PendingOrdersScreen* pending_ = nullptr;
     SendBudgetScreen* sendBudget_ = nullptr;
+    OrderListScreen* orderList_ = nullptr;
+    OrderDetailScreen* detail_ = nullptr;
+    RejectedOrdersScreen* rejected_ = nullptr;
+    Screen detailOrigin_ = Screen::OrderList;
     std::map<Screen, QWidget*> pages_;
     std::optional<mecanica360::User> user_;
     std::optional<Screen> current_;

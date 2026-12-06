@@ -19,8 +19,11 @@
 #include "gui/ErrorPresenter.h"
 #include "gui/IdentificationScreen.h"
 #include "gui/OpenOrderScreen.h"
+#include "gui/OrderDetailScreen.h"
 #include "gui/OrderGateway.h"
+#include "gui/OrderListScreen.h"
 #include "gui/PendingOrdersScreen.h"
+#include "gui/RejectedOrdersScreen.h"
 #include "gui/SendBudgetScreen.h"
 #include "gui/Theme.h"
 
@@ -139,6 +142,14 @@ void MainWindow::showScreen(Screen screen) {
             pending_->refresh();
         } else if (screen == Screen::SendBudget && sendBudget_ != nullptr) {
             sendBudget_->setUser(*user_);
+        } else if (screen == Screen::OrderList && orderList_ != nullptr) {
+            orderList_->setUser(*user_);
+            orderList_->refresh();
+        } else if (screen == Screen::RejectedOrders && rejected_ != nullptr) {
+            rejected_->setUser(*user_);
+            rejected_->refresh();
+        } else if (screen == Screen::OrderDetail && detail_ != nullptr) {
+            detail_->setUser(*user_);
         }
     }
     stack_->setCurrentWidget(it->second);
@@ -192,8 +203,37 @@ QWidget* MainWindow::createBusinessScreen(Screen screen) {
             sendBudget_ = page;
             return page;
         }
+        case Screen::OrderList: {
+            auto* page = new OrderListScreen(*gateway_, *errors_, stack_);
+            connect(page, &OrderListScreen::detailRequested, this,
+                    [this](int orderId) { openDetail(orderId, Screen::OrderList); });
+            orderList_ = page;
+            return page;
+        }
+        case Screen::RejectedOrders: {
+            auto* page = new RejectedOrdersScreen(*gateway_, *errors_, stack_);
+            connect(page, &RejectedOrdersScreen::detailRequested, this,
+                    [this](int orderId) { openDetail(orderId, Screen::RejectedOrders); });
+            rejected_ = page;
+            return page;
+        }
+        case Screen::OrderDetail: {
+            auto* page = new OrderDetailScreen(*gateway_, *errors_, stack_);
+            connect(page, &OrderDetailScreen::backRequested, this,
+                    [this]() { showScreen(detailOrigin_); });
+            detail_ = page;
+            return page;
+        }
         default:
             return nullptr;
+    }
+}
+
+void MainWindow::openDetail(int orderId, Screen origin) {
+    detailOrigin_ = origin;
+    showScreen(Screen::OrderDetail);
+    if (detail_ != nullptr && current_ == Screen::OrderDetail) {
+        detail_->showOrder(orderId);
     }
 }
 
