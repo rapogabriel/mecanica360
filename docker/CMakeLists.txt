@@ -70,4 +70,8 @@ if(BUILD_TESTING)
     add_test_suite(func)
     add_test_suite(integration)
     target_link_libraries(tests_unit PRIVATE SQLite::SQLite3)
+    add_dependencies(tests_integration app)
+    add_test(NAME "[integration] app convencional" COMMAND "${CMAKE_COMMAND}"
+        "-DAPP=$<TARGET_FILE:app>" -P "${PROJECT_ROOT}/tests/integration/test_app.cmake")
+    set_tests_properties("[integration] app convencional" PROPERTIES LABELS integration)
 endif()
