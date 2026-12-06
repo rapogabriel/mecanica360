@@ -26,6 +26,7 @@ public:
     int insert(ServiceOrder order) override;
     /// @throws std::out_of_range Se o ID não estiver cadastrado.
     void update(const ServiceOrder& order) override;
+    bool updateIfState(const ServiceOrder& order, OrderStatus expected) override;
     std::optional<ServiceOrder> findById(int id) const override;
     std::vector<ServiceOrder> listByState(OrderStatus status) const override;
     std::vector<ServiceOrder> listByCustomer(int clientId) const override;

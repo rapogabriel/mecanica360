@@ -4,6 +4,7 @@
  */
 
 #include "FileRepository.hpp"
+#include "FileWriteLock.h"
 #include <fstream>
 #include <filesystem>
 #include <limits>
@@ -18,7 +19,8 @@ namespace mecanica360 {
     static size_t batchSize = 20;
 
     FileRepository::FileRepository(const std::string& dataPath, const std::string& indexPath)
-        : dataPath_(dataPath), indexPath_(indexPath) {}
+        : dataPath_(std::filesystem::weakly_canonical(dataPath).string()),
+          indexPath_(std::filesystem::weakly_canonical(indexPath).string()) {}
 
     namespace {
 
@@ -123,6 +125,7 @@ namespace mecanica360 {
     int FileRepository::creatNextId() const { return nextId(readIndex(indexPath_)); }
 
     int FileRepository::insert(ServiceOrder order) {
+        const FileWriteLock lock(indexPath_);
         auto index = readIndex(indexPath_);
         order.assignId(nextId(index));
         publish(dataPath_, indexPath_, std::move(index), order, true);
@@ -130,7 +133,17 @@ namespace mecanica360 {
     }
 
     void FileRepository::update(const ServiceOrder& order) {
+        const FileWriteLock lock(indexPath_);
         publish(dataPath_, indexPath_, readIndex(indexPath_), order, false);
+    }
+
+    bool FileRepository::updateIfState(const ServiceOrder& order, OrderStatus expected) {
+        const FileWriteLock lock(indexPath_);
+        auto index = readIndex(indexPath_);
+        const auto current = findById(order.id());
+        if (!current || current->state() != expected) return false;
+        publish(dataPath_, indexPath_, std::move(index), order, false);
+        return true;
     }
 
     std::optional<ServiceOrder> FileRepository::findById(int id) const {

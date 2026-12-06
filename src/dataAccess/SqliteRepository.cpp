@@ -301,10 +301,15 @@ public:
         return id;
     }
 
-    void update(const ServiceOrder& order) {
+    bool update(const ServiceOrder& order, std::optional<OrderStatus> expected = {}) {
         const std::lock_guard lock(mutex_);
         auto* db = db_.get();
         Transaction transaction(db, "BEGIN IMMEDIATE");
+        if (expected) {
+            Statement current(db, "SELECT status FROM orders WHERE id = ?");
+            current.bind(1, order.id());
+            if (!current.step() || current.integer(0) != static_cast<int>(*expected)) return false;
+        }
         Statement statement(db, "UPDATE orders SET client_id = ?, mechanic_id = ?, plate = ?, "
                                 "model = ?, vehicle_year = ?, diagnosis = ?, labor = ?, "
                                 "deadline = ?, status = ? WHERE id = ?");
@@ -334,6 +339,7 @@ public:
         }
         SqliteOrderMapper::writeChildren(db, order.id(), order);
         transaction.commit();
+        return true;
     }
 
     std::vector<ServiceOrder> query(const char* filter = "", std::optional<int> argument = {}) const {
@@ -361,6 +367,10 @@ SqliteRepository::~SqliteRepository() = default;
 
 int SqliteRepository::insert(ServiceOrder order) { return body_->insert(order); }
 void SqliteRepository::update(const ServiceOrder& order) { body_->update(order); }
+
+bool SqliteRepository::updateIfState(const ServiceOrder& order, OrderStatus expected) {
+    return body_->update(order, expected);
+}
 
 std::optional<ServiceOrder> SqliteRepository::findById(int id) const {
     auto orders = body_->query("WHERE id = ?", id);

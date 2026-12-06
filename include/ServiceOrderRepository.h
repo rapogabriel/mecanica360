@@ -48,6 +48,13 @@ public:
      */
     virtual void update(const ServiceOrder& order) = 0;
 
+    /// @brief Substitui a ordem se o estado persistido corresponder ao esperado.
+    /// @return true após confirmar a gravação. false se o ID estiver ausente
+    /// ou o estado divergir, sem modificar nenhum registro.
+    /// @details A comparação e a gravação são atômicas perante outros escritores
+    /// do mesmo armazenamento. Erros de infraestrutura são propagados.
+    virtual bool updateIfState(const ServiceOrder& order, OrderStatus expected) = 0;
+
     /**
      * @brief Busca uma ordem de serviço pelo seu identificador.
      *

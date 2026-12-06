@@ -58,6 +58,7 @@ public:
     FileRepository(const std::string& dataPath, const std::string& indexPath);
     int insert(ServiceOrder order) override;
     void update(const ServiceOrder& order) override;
+    bool updateIfState(const ServiceOrder& order, OrderStatus expected) override;
 
     /**
      * @brief Busca ordens de serviço que satisfaçam um predicado, lendo o arquivo em lotes.

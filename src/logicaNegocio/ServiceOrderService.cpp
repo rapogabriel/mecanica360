@@ -119,7 +119,9 @@ std::expected<void, OrderError> ServiceOrderService::sendBudget(const User& user
     }
     order.attachBudget(budget);
     order.transition(OrderStatus::PendingAcceptance, user.id());
-    repository_.update(order);
+    if (!repository_.updateIfState(order, found->state())) {
+        return std::unexpected(OrderError::InvalidTransition);
+    }
     return {};
 }
 
@@ -135,7 +137,9 @@ std::expected<void, OrderError> ServiceOrderService::rejectDueLackOfStock(const 
         return std::unexpected(OrderError::InvalidTransition);
     }
     order.transition(OrderStatus::RejectedLackOfStock, user.id());
-    repository_.update(order);
+    if (!repository_.updateIfState(order, found->state())) {
+        return std::unexpected(OrderError::InvalidTransition);
+    }
     return {};
 }
 
