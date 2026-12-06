@@ -1,0 +1,99 @@
+/**
+ * @file IdentificationScreen.cpp
+ * @brief Implementação de gui::IdentificationScreen.
+ */
+
+#include "gui/IdentificationScreen.h"
+
+#include <QComboBox>
+#include <QLabel>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QSpinBox>
+#include <QVBoxLayout>
+
+#include "Types.h"
+#include "gui/NavigationMap.h"
+
+namespace mecanica360::gui {
+
+IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
+    auto* outer = new QVBoxLayout(this);
+    outer->addStretch(1);
+
+    auto* box = new QWidget(this);
+    box->setFixedWidth(380);
+    auto* form = new QVBoxLayout(box);
+    form->setContentsMargins(0, 0, 0, 0);
+    form->setSpacing(8);
+
+    auto* title = new QLabel(QStringLiteral("Quem está usando o sistema?"), box);
+    title->setObjectName(QStringLiteral("title"));
+    auto* subtitle = new QLabel(QStringLiteral("Escolha o usuário e o perfil para continuar."), box);
+    subtitle->setObjectName(QStringLiteral("subtitle"));
+
+    idEdit_ = new QSpinBox(box);
+    idEdit_->setObjectName(QStringLiteral("idEdit"));
+    idEdit_->setRange(1, 999999);
+
+    nameEdit_ = new QLineEdit(box);
+    nameEdit_->setObjectName(QStringLiteral("nameEdit"));
+    nameEdit_->setPlaceholderText(QStringLiteral("Nome do usuário"));
+
+    roleCombo_ = new QComboBox(box);
+    roleCombo_->setObjectName(QStringLiteral("roleCombo"));
+    for (Role role : {Role::Mechanic, Role::Stockroom, Role::Customer, Role::Manager}) {
+        roleCombo_->addItem(roleName(role), static_cast<int>(role));
+    }
+
+    error_ = new QLabel(box);
+    error_->setObjectName(QStringLiteral("formError"));
+    error_->hide();
+
+    confirmButton_ = new QPushButton(QStringLiteral("Entrar"), box);
+    confirmButton_->setObjectName(QStringLiteral("confirmButton"));
+    confirmButton_->setProperty("primary", true);
+    confirmButton_->setDefault(true);
+
+    auto addHint = [&](const QString& text) {
+        auto* hint = new QLabel(text, box);
+        hint->setObjectName(QStringLiteral("hint"));
+        form->addWidget(hint);
+    };
+
+    form->addWidget(title);
+    form->addWidget(subtitle);
+    form->addSpacing(8);
+    addHint(QStringLiteral("Identificador"));
+    form->addWidget(idEdit_);
+    addHint(QStringLiteral("Nome"));
+    form->addWidget(nameEdit_);
+    addHint(QStringLiteral("Perfil"));
+    form->addWidget(roleCombo_);
+    form->addWidget(error_);
+    form->addSpacing(8);
+    form->addWidget(confirmButton_);
+
+    outer->addWidget(box, 0, Qt::AlignHCenter);
+    outer->addStretch(2);
+
+    connect(confirmButton_, &QPushButton::clicked, this, &IdentificationScreen::confirm);
+    connect(nameEdit_, &QLineEdit::returnPressed, this, &IdentificationScreen::confirm);
+}
+
+void IdentificationScreen::confirm() {
+    const QString name = nameEdit_->text().trimmed();
+    if (name.isEmpty()) {
+        error_->setText(QStringLiteral("Informe o nome do usuário."));
+        error_->show();
+        nameEdit_->setFocus();
+        return;
+    }
+    error_->clear();
+    error_->hide();
+
+    const auto role = static_cast<Role>(roleCombo_->currentData().toInt());
+    emit userChosen(User(idEdit_->value(), name.toStdString(), role));
+}
+
+}  // namespace mecanica360::gui
