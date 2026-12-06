@@ -23,7 +23,7 @@ porta abstrata.
 | --- | --- | --- |
 | `dataAccess` | `ServiceOrderRepository.h`, `IRepositoryFactory.h` | `defaultRepositoryFactory()` |
 | `logicaNegocio` | `IServiceOrderService.h`, `IServiceFactory.h`, `Application.h`, `AppConfig.h`, `OpeningData.h`, `ServiceOrder.h`, `ValueClasses.h`, `Types.h` | `defaultServiceFactory()`, `runApplication(...)`, `validateSettings(...)`, métodos de `AppConfig` e dos tipos de domínio |
-| Apresentação | `IServiceOrderView.h`, `IViewFactory.h` | A biblioteca da GUI será responsável por disponibilizar sua fábrica concreta após a integração. |
+| Apresentação | `IServiceOrderView.h`, `IViewFactory.h` | `qtViewFactory()` em `GuiViewFactory.h`, quando a biblioteca é compilada com as fontes oficiais. |
 
 `ServiceOrderApi.h` agrega os contratos para um cliente. `ComponentExport.h`
 define `M360_DATA_API`, `M360_BUSINESS_API` e `M360_GUI_API` para compartilhamento
@@ -75,8 +75,33 @@ O aplicativo de console da #56 faz composição manual em `src/main.cpp`.
 `AppConfig::instance()` mantém só parâmetros de inicialização, com atualização
 validada e leitura por cópia. O serviço e os repositórios recebem as suas
 dependências explicitamente. O console recebe o perfil pela linha de comando
-para exercitar os serviços já existentes. A adaptação da porta da GUI para
-`IServiceOrderView` integra o trabalho da #75.
+para exercitar os serviços já existentes. O adaptador Qt consome `IServiceOrderService` e encaminha as chamadas do
+`OrderGateway` das telas oficiais. O cliente Qt cria `QApplication` e chama
+`runApplication(qtViewFactory(), settings)` na thread gráfica antes do loop
+de eventos. A vista constrói e destrói a janela e o gateway dentro de `run`.
+A composição de console continua disponível em `src/main.cpp`.
+
+## Concorrência e persistência binária
+
+`ServiceOrderRepository::updateIfState(order, expected)` devolve `false` quando
+a ordem está ausente ou seu estado diverge. A comparação e a gravação são
+atômicas perante outros escritores do mesmo armazenamento. O serviço converte
+a divergência em `OrderError::InvalidTransition`. Introduzir esse método virtual
+puro requer recompilar os clientes C++ e implementar a operação em repositórios
+externos. O teste usa duas leituras sincronizadas por barreira para reproduzir
+a disputa, com conexões e instâncias independentes nos backends persistentes.
+
+SQLite compara o estado dentro da transação `BEGIN IMMEDIATE`. O repositório
+binário usa um bloqueio do sistema operacional no arquivo lateral `.lock`.
+As instâncias que compartilham o armazenamento devem usar o mesmo par de caminhos
+de dados e índice. Cada gravação prepara um índice inteiro temporário no mesmo
+sistema de arquivos, acrescenta dados e publica o índice por rename.
+Até essa publicação, leitores continuam usando o índice anterior.
+Falhas de I/O detectadas antes da publicação preservam o índice anterior e
+tentam remover o apêndice. Um encerramento abrupto pode deixar dados
+sem referência. Um arquivo com dados e índice ausente ou vazio exige recuperar
+o índice antes de voltar a gravar. Essas garantias cobrem I/O detectado e
+concorrência cooperativa, sem promessa de durabilidade contra perda de energia.
 
 ## SQLite
 
@@ -119,3 +144,20 @@ disponíveis. Os cenários funcionais CU‑01 a CU‑04 usam as fábricas e repe
 cenário em memória, arquivo binário e SQLite temporário. Os testes SQLite no
 disco fecham e reabrem a conexão após inserção e atualização, e um trigger de
 teste prova o rollback quando a gravação de dependentes falha.
+
+
+### Módulo de negócio e GUI isolada
+
+```sh
+cmake -S docker -B build-business -G Ninja -DM360_BUSINESS_ONLY=ON
+cmake --build build-business
+ctest --test-dir build-business --output-on-failure
+
+cmake -S docker -B build-gui -G Ninja -DM360_GUI_SOURCE_ROOT=/caminho/para/fontes-oficiais
+cmake --build build-gui --target components tests_gui_ioc
+ctest --test-dir build-gui -L gui --output-on-failure
+```
+
+Para o segundo build, a árvore oficial deve ter `src/gui` e `include/gui`, como
+a revisão local de `origin/feat/gui`. O teste de IoC submete o formulário da
+janela oficial e reabre os backends binário e SQLite para verificar a gravação.
