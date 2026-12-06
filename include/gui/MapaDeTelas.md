@@ -1,21 +1,24 @@
 @page gui_contrato Contrato da GUI: mapa de telas por perfil e navegação
 
-@brief Mapa operação → tela → perfil, fluxo de navegação, contrato `IServiceOrderView` e regra de exibição de erros.
+@brief Mapa operação → tela → perfil, fluxo de navegação, interface `OrderGateway` e regra de exibição de erros.
 
-> **Status:** rascunho para aprovação do grupo (issue #64, S10-E1-03).
-> Este documento não contém código Qt e não define identidade visual
-> (cores, tipografia, layout), que é decidida à parte.
+> **Status:** em revisão (issues #64 e #73), aguardando aprovação do grupo.
+> Este documento não contém código Qt. A identidade visual (tema escuro com o laranja da logo)
+> está em `include/gui/Theme.h`; os nomes de telas, perfis e as regras de menu seguem
+> `include/gui/NavigationMap.h` e `src/gui/NavigationMap.cpp`.
 
 @section gui_escopo 1. Escopo
 
-A GUI consome apenas a API pública de `ServiceOrderService`
-(`include/ServiceOrderService.h`). Só existem telas com operação
-correspondente. Ficam **fora** do escopo, por não haver operação no serviço:
+A GUI conhece apenas a interface abstrata `OrderGateway` (`include/gui/OrderGateway.h`), cujas
+assinaturas espelham as 7 operações públicas de `ServiceOrderService`
+(`include/ServiceOrderService.h`). A adaptação para o serviço concreto fica fora do módulo `gui`.
+Só existem telas com operação correspondente. Ficam **fora** do escopo, por não haver operação no serviço:
 
 - login/senha ou qualquer autenticação;
 - edição de ordem de serviço;
 - aprovação ou recusa do orçamento pelo cliente;
-- perfil Administrador (citado no README, inexistente em `Role`).
+- perfil Administrador (citado no README, inexistente em `Role`);
+- busca de uma OS digitando o seu número (ver seção 5.1).
 
 @section gui_perfis 2. Perfis
 
@@ -28,15 +31,15 @@ correspondente. Ficam **fora** do escopo, por não haver operação no serviço:
 
 @section gui_mapa 3. Mapa operação → tela → perfil
 
-| Operação do serviço | Tela | Perfil que acessa |
+| Operação (`OrderGateway`) | Tela | Perfil que acessa |
 |---|---|---|
 | (nenhuma; escolhe o `User` passado ao serviço) | T0 Identificação do usuário e perfil | Todos |
 | `openSO` | T1 Abrir ordem de serviço | Mecânico |
 | `searchNewSO` | T2 OS pendentes de orçamento | Almoxarife |
 | `sendBudget` | T3 Enviar orçamento (a partir de T2) | Almoxarife |
 | `rejectDueLackOfStock` | Ação "Recusar por falta de estoque" em T2, com confirmação | Almoxarife |
-| `checkSO(user)` | T4 Minhas ordens de serviço (listagem) | Mecânico, Cliente, Gerente |
-| `checkSO(user, id)` / `checkSOById` | T5 Detalhe da OS (dados, orçamento, histórico) e busca por id | Mecânico, Cliente, Gerente |
+| `checkSO` | T4 Ordens de serviço (listagem) | Mecânico, Cliente, Gerente |
+| `checkSOById` | T5 Detalhe da OS (dados, orçamento, histórico). Chamada internamente ao abrir a OS selecionada em T4 ou T6; a tela não tem campo de busca | Mecânico, Cliente, Gerente |
 | `listRejectedDueLackOfStock` | T6 OS recusadas por falta de estoque | Gerente |
 
 Observações:
@@ -47,14 +50,20 @@ Observações:
   Mecânico: as que abriu) é aplicada pelo serviço. A GUI apenas exibe o resultado.
 - T5 exibe o `StatusHistory` (estado anterior, novo, responsável, instante).
 
-@section gui_menu 4. Telas visíveis por perfil
+@section gui_menu 4. Telas por perfil: menu lateral e navegação
 
-| Perfil | Telas |
-|---|---|
-| Mecânico   | T1, T4, T5 |
-| Almoxarife | T2, T3 |
-| Cliente    | T4, T5 |
-| Gerente    | T4, T5, T6 |
+O menu lateral de cada perfil é definido por `menuFor` e as telas permitidas por `isAllowed`
+(`include/gui/NavigationMap.h`). T3 e T5 são permitidas, mas **não aparecem no menu**: só são
+alcançadas a partir de outra tela.
+
+| Perfil | No menu lateral | Permitidas, alcançadas por navegação |
+|---|---|---|
+| Mecânico   | T1, T4 | T5 (a partir de T4) |
+| Almoxarife | T2     | T3 (a partir de T2) |
+| Cliente    | T4     | T5 (a partir de T4) |
+| Gerente    | T4, T6 | T5 (a partir de T4 ou T6) |
+
+Ao escolher o usuário em T0, a primeira tela do menu do perfil é aberta.
 
 @section gui_nav 5. Fluxo de navegação
 
@@ -71,9 +80,10 @@ digraph nav {
   T0 -> T1 [label="Mecânico"];
   T0 -> T2 [label="Almoxarife"];
   T0 -> T4 [label="Cliente / Gerente"];
-  T1 -> T4; T2 -> T3 [label="selecionar"]; T3 -> T2 [label="enviado"];
-  T4 -> T5 [label="abrir"]; T4 -> T6 [label="Gerente"]; T6 -> T5 [label="abrir"];
-  T1 -> T0 [style=dashed, label="trocar usuário"];
+  T2 -> T3 [label="selecionar"]; T3 -> T2 [label="enviado / cancelar"];
+  T4 -> T5 [label="ver detalhes"]; T6 -> T5 [label="ver detalhes"];
+  T5 -> T4 [label="voltar (origem T4)", style=dashed];
+  T5 -> T6 [label="voltar (origem T6)", style=dashed];
 }
 @enddot
 
@@ -81,33 +91,51 @@ Regras:
 
 1. Sem usuário escolhido em T0, não há navegação.
 2. O `User` escolhido em T0 é o argumento de **todas** as chamadas ao serviço.
-3. Trocar de usuário em qualquer tela volta a T0 e remonta a navegação do novo perfil.
+3. Trocar de usuário em qualquer tela (botão "Trocar usuário" do menu lateral) volta a T0 e
+   remonta a navegação do novo perfil.
+4. As telas do menu lateral (seção 4) são abertas pelo próprio menu, em qualquer ordem.
+   T1 não leva automaticamente a outra tela: após abrir a OS, a tela de abertura permanece e
+   uma mensagem de sucesso aparece na barra de status.
 
-@section gui_view 6. Contrato `IServiceOrderView`
+@subsection gui_t5 5.1 Comportamento da T5 (Detalhe da OS)
 
-Interface (abstrata) entre a lógica de apresentação e os widgets Qt, para permitir
-testar o comportamento sem janela. Contrato proposto (assinaturas definitivas serão
-fixadas na implementação da issue #65, sem incluir cabeçalhos concretos de negócio ou dados):
+- A T5 recebe uma OS **já selecionada** em T4 ou T6, por "Ver detalhes" ou duplo clique na linha.
+  A janela principal registra a tela de origem e a abre em seguida.
+- Ao abrir, a tela chama `checkSOById` com o usuário atual e o identificador da OS selecionada.
+  Essa chamada é interna: **não existe campo para digitar ou pesquisar um número de OS** na T5
+  nem na T4.
+- A T5 não consta do menu lateral de nenhum perfil e é somente leitura.
+- Sem usuário definido, a tela mostra o erro `AcessDenied`; se o serviço devolver erro, o
+  conteúdo anterior é limpo e a mensagem correspondente é exibida (seção 7).
+- "Voltar" devolve o usuário à tela de origem (T4 ou T6).
 
-| Responsabilidade | Entrada | Saída/efeito |
+@section gui_gateway 6. Interface `OrderGateway`
+
+Interface abstrata entre as telas e o serviço, definida em `include/gui/OrderGateway.h`. Cada
+operação devolve `std::expected` com `OrderError` em caso de falha; quem decide permissões e
+validade dos dados é o serviço, e a GUI só apresenta o resultado.
+
+| Operação | Efeito | Perfil |
 |---|---|---|
-| Exibir lista de OS | vetor de `ServiceOrder` | tabela preenchida |
-| Exibir detalhe da OS | `ServiceOrder` | dados, orçamento (se houver) e histórico |
-| Ler dados de abertura | — | `OpeningData` preenchido pelo usuário |
-| Ler orçamento | — | `Budget` preenchido pelo usuário |
-| Informar OS selecionada | — | id da OS |
-| Confirmar ação destrutiva | texto | sim/não |
-| Exibir erro | `OrderError` | mensagem (ver seção 7) |
-| Exibir sucesso | texto | confirmação (ex.: id da OS criada) |
+| `openSO(user, data)` | abre uma OS e devolve o identificador | Mecânico |
+| `searchNewSO(user)` | lista as OS pendentes de orçamento | Almoxarife |
+| `sendBudget(user, soId, budget)` | envia o orçamento de uma OS | Almoxarife |
+| `rejectDueLackOfStock(user, soId)` | recusa uma OS por falta de estoque | Almoxarife |
+| `checkSO(user)` | lista as OS visíveis ao perfil | Mecânico, Cliente, Gerente |
+| `checkSOById(user, soId)` | consulta uma OS, respeitando a visibilidade do perfil | Mecânico, Cliente, Gerente |
+| `listRejectedDueLackOfStock(user)` | lista as OS recusadas por falta de estoque | Gerente |
 
-A GUI **não** implementa regra de negócio nem acessa persistência; ela só chama
-`ServiceOrderService` e converte o resultado em exibição.
+A porta é provisória: quando a interface pública `IServiceOrderService` (issue #43) existir na
+`develop`, ela a substitui, com as mesmas operações e tipos (ver issue #75).
+
+A GUI **não** implementa regra de negócio nem acessa persistência.
 
 @section gui_erros 7. Regra de exibição de erros
 
-Um único componente converte `OrderError` em mensagem em português e a exibe
-(diálogo ou barra de status). Nenhuma tela monta mensagem por conta própria.
-Proposta de textos (a validar pelo grupo):
+Um único componente, `ErrorPresenter` (`include/gui/ErrorPresenter.h`), exibe o erro na barra de
+status da janela, sem diálogo modal. O texto de cada `OrderError` vem de `errorMessage`
+(`src/gui/ErrorMessages.cpp`). Nenhuma tela monta mensagem por conta própria. Mensagens de
+sucesso usam `ErrorPresenter::showInfo`. Textos em vigor (a validar pelo grupo):
 
 | `OrderError` | Mensagem |
 |---|---|
