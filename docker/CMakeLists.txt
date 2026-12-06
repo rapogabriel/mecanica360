@@ -14,6 +14,8 @@ cmake_path(GET CMAKE_CURRENT_SOURCE_DIR PARENT_PATH PROJECT_ROOT)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 find_package(Catch2 3 REQUIRED)
+find_package(SQLite3 3.37 REQUIRED)
+find_package(Threads REQUIRED)
 
 # Fontes e headers
 file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS
@@ -42,6 +44,7 @@ target_link_libraries(project_lib PUBLIC
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
+    PRIVATE SQLite::SQLite3 Threads::Threads
 )
 
 target_compile_options(project_lib PRIVATE -Wall -Wextra -Wpedantic)
@@ -88,6 +91,7 @@ if(BUILD_TESTING)
     endfunction()
 
     add_test_suite(unit)
+    target_link_libraries(tests_unit PRIVATE SQLite::SQLite3)
     add_test_suite(func)
     add_test_suite(integration)
 endif()

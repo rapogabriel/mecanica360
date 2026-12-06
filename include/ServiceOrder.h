@@ -138,6 +138,7 @@ public:
 
 
 private:
+    friend class SqliteOrderMapper;
     /// @brief Identificador único da ordem de serviço.
     int id_ = 0;
     
