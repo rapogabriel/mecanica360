@@ -22,12 +22,18 @@ public:
     std::expected<Orders, Error> searchResult{std::unexpected(Error::AcessDenied)};
     std::expected<void, Error> sendBudgetResult{std::unexpected(Error::AcessDenied)};
     std::expected<void, Error> rejectResult{std::unexpected(Error::AcessDenied)};
+    std::expected<Orders, Error> checkResult{std::unexpected(Error::AcessDenied)};
+    std::expected<mecanica360::ServiceOrder, Error> byIdResult{std::unexpected(Error::AcessDenied)};
+    std::expected<Orders, Error> rejectedListResult{std::unexpected(Error::AcessDenied)};
 
     // Registro das chamadas.
     int openCalls = 0;
     int searchCalls = 0;
     int sendBudgetCalls = 0;
     int rejectCalls = 0;
+    int checkCalls = 0;
+    int byIdCalls = 0;
+    int rejectedListCalls = 0;
     int lastSoId = 0;
     std::optional<mecanica360::User> lastUser;
     mecanica360::OpeningData lastData;
@@ -64,16 +70,24 @@ public:
         return rejectResult;
     }
 
-    std::expected<Orders, Error> checkSO(const mecanica360::User&) override {
-        return std::unexpected(Error::AcessDenied);
+    std::expected<Orders, Error> checkSO(const mecanica360::User& user) override {
+        ++checkCalls;
+        lastUser = user;
+        return checkResult;
     }
 
-    std::expected<mecanica360::ServiceOrder, Error> checkSOById(const mecanica360::User&,
-                                                                int) override {
-        return std::unexpected(Error::AcessDenied);
+    std::expected<mecanica360::ServiceOrder, Error> checkSOById(const mecanica360::User& user,
+                                                                int soId) override {
+        ++byIdCalls;
+        lastUser = user;
+        lastSoId = soId;
+        return byIdResult;
     }
 
-    std::expected<Orders, Error> listRejectedDueLackOfStock(const mecanica360::User&) override {
-        return std::unexpected(Error::AcessDenied);
+    std::expected<Orders, Error> listRejectedDueLackOfStock(
+        const mecanica360::User& user) override {
+        ++rejectedListCalls;
+        lastUser = user;
+        return rejectedListResult;
     }
 };
