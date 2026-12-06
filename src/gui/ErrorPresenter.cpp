@@ -32,6 +32,13 @@ void ErrorPresenter::show(OrderError error) {
     emit errorShown(message);
 }
 
+void ErrorPresenter::showInfo(const QString& message) {
+    if (statusBar_ != nullptr) {
+        setErrorStyle(false);
+        statusBar_->showMessage(message, 6000);
+    }
+}
+
 void ErrorPresenter::setErrorStyle(bool on) {
     statusBar_->setProperty("error", on);
     statusBar_->style()->unpolish(statusBar_);

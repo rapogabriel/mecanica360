@@ -32,6 +32,9 @@ public:
     /// @brief Mostra a mensagem do erro e emite `errorShown`.
     void show(mecanica360::OrderError error);
 
+    /// @brief Mostra uma mensagem informativa (sucesso) na barra de status, sem estilo de erro.
+    void showInfo(const QString& message);
+
 signals:
     /// @brief Emitido a cada erro exibido, com o texto mostrado ao usuário.
     void errorShown(const QString& message);

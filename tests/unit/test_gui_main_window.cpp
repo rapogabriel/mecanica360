@@ -17,26 +17,11 @@
 #include "ValueClasses.h"
 #include "gui/ErrorPresenter.h"
 #include "gui/MainWindow.h"
+#include "../GuiTestApp.h"
 
 using namespace mecanica360;
 using mecanica360::gui::MainWindow;
 using mecanica360::gui::Screen;
-
-namespace {
-
-/// Cria a QApplication uma unica vez, em modo offscreen se nada foi configurado.
-void ensureApp() {
-    static int argc = 1;
-    static char name[] = "tests";
-    static char* argv[] = {name, nullptr};
-    if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
-        qputenv("QT_QPA_PLATFORM", "offscreen");
-    }
-    static QApplication app(argc, argv);
-    (void)app;
-}
-
-}  // namespace
 
 TEST_CASE("A janela principal abre com o nome da empresa e sem navegacao", "[gui][window]") {
     ensureApp();
