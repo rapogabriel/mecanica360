@@ -2,6 +2,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <limits>
 
+#include "FakeRepository.h"
 #include "../Fixtures.h"
 #include "ServiceOrderService.h"
 

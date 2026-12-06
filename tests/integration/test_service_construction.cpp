@@ -1,6 +1,7 @@
 // Tarefa #13: ServiceOrderService (construtor e injecao do repositorio).
 #include <catch2/catch_test_macros.hpp>
 
+#include "FakeRepository.h"
 #include "../Fixtures.h"
 #include "ServiceOrderService.h"
 
