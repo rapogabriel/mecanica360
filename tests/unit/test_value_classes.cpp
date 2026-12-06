@@ -1,6 +1,7 @@
 // Tarefa #4: classes de valor, User e Budget::total.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <type_traits>
 
 #include "../Fixtures.h"
 
@@ -122,4 +123,13 @@ TEST_CASE("Valores de dominio preservam os dados na copia, atribuicao e moviment
         b.parts.clear();
         CHECK(a.parts.size() == 1);
     });
+}
+
+TEST_CASE("OpeningData preserva o contrato de agregado sem conversão implícita de ID", "[canonical][audit]") {
+    CHECK(std::is_aggregate_v<OpeningData>);
+    CHECK_FALSE((std::is_convertible_v<int, OpeningData>));
+    const OpeningData data{.clientId = 10, .diagnosis = "freios"};
+    CHECK(data.clientId == 10);
+    CHECK(data.diagnosis == "freios");
+    CHECK(data.parts.empty());
 }
