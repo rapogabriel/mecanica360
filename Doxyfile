@@ -17,6 +17,7 @@ OUTPUT_LANGUAGE        = Brazilian
 EXTRACT_ALL            = YES
 EXTRACT_STATIC         = YES
 MACRO_EXPANSION        = YES
+PREDEFINED              = "__attribute__(x)=" "__declspec(x)="
 EXTRACT_PRIVATE        = YES
 
 #---------------------------------------------------------------------------
