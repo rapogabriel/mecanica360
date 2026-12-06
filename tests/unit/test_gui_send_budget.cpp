@@ -16,10 +16,12 @@
 #include "../StubOrderGateway.h"
 #include "Types.h"
 #include "ValueClasses.h"
+#include "gui/ErrorMessages.h"
 #include "gui/ErrorPresenter.h"
 #include "gui/SendBudgetScreen.h"
 
 using namespace mecanica360;
+using mecanica360::gui::errorMessage;
 using mecanica360::gui::ErrorPresenter;
 using mecanica360::gui::SendBudgetScreen;
 
@@ -113,4 +115,59 @@ TEST_CASE("Orcamento: voltar emite cancelled", "[gui][budget]") {
     screen.findChild<QPushButton*>(QStringLiteral("backButton"))->click();
 
     REQUIRE(cancelled);
+}
+
+TEST_CASE("Orcamento: OS nao encontrada no envio mostra a mensagem correta", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    gateway.sendBudgetResult = std::unexpected(OrderError::ServiceOrderNotFound);
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+    screen.setUser(User(3, "Ana", Role::Stockroom));
+    screen.setOrder(makeOrder(5, "AAA1A11"));
+
+    int shownCount = 0;
+    QString shown;
+    QObject::connect(&errors, &ErrorPresenter::errorShown, &errors,
+                     [&shownCount, &shown](const QString& message) {
+                         ++shownCount;
+                         shown = message;
+                     });
+    bool sent = false;
+    QObject::connect(&screen, &SendBudgetScreen::budgetSent, &screen, [&sent](int) { sent = true; });
+
+    screen.findChild<QPushButton*>(QStringLiteral("sendButton"))->click();
+
+    REQUIRE((gateway.sendBudgetCalls == 1));
+    REQUIRE((gateway.lastSoId == 5));
+    REQUIRE((shownCount == 1));
+    REQUIRE((shown == errorMessage(OrderError::ServiceOrderNotFound)));
+    REQUIRE_FALSE(sent);
+    REQUIRE((screen.orderId() == 5));
+}
+
+TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+    screen.setUser(User(3, "Ana", Role::Stockroom));
+
+    int shownCount = 0;
+    QString shown;
+    QObject::connect(&errors, &ErrorPresenter::errorShown, &errors,
+                     [&shownCount, &shown](const QString& message) {
+                         ++shownCount;
+                         shown = message;
+                     });
+    bool sent = false;
+    QObject::connect(&screen, &SendBudgetScreen::budgetSent, &screen, [&sent](int) { sent = true; });
+
+    screen.findChild<QPushButton*>(QStringLiteral("sendButton"))->click();
+
+    REQUIRE((gateway.sendBudgetCalls == 0));
+    REQUIRE((shownCount == 1));
+    REQUIRE((shown == errorMessage(OrderError::ServiceOrderNotFound)));
+    REQUIRE_FALSE(sent);
+    REQUIRE_FALSE(screen.orderId().has_value());
 }
