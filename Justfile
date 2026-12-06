@@ -8,9 +8,8 @@ build_vol  := "qt-catch2-build-cache"
 docker-build:
     docker build -t {{image_name}} docker/
 
-# Garante que a imagem existe e roda os testes de forma isolada
-test-docker:
-    @docker image inspect {{image_name}} >/dev/null 2>&1 || just docker-build
+# Atualiza a imagem via cache do Docker e roda os testes de forma isolada.
+test-docker: docker-build
     docker run --rm \
         -v "{{justfile_directory()}}/include:/workspace/include:ro" \
         -v "{{justfile_directory()}}/src:/workspace/src:ro" \
