@@ -171,3 +171,73 @@ TEST_CASE("SQLite rejeita esquema mais novo e conserva os registros", "[sqlite]"
     SqliteRepository repo(path);
     CHECK(repo.findById(1).has_value());
 }
+
+TEST_CASE("SQLite reverte gravação ignorada por trigger", "[sqlite][audit]") {
+    TemporaryDirectory dir;
+    const auto path = (dir.path / "orders.db").string();
+    SqliteRepository repo(path);
+    const int id = seed(repo, 10, 7);
+    sqlite3* raw = nullptr;
+    const int opened = sqlite3_open(path.c_str(), &raw);
+    const std::unique_ptr<sqlite3, decltype(&sqlite3_close)> db(raw, sqlite3_close);
+    REQUIRE(opened == SQLITE_OK);
+    REQUIRE(sqlite3_exec(db.get(),
+        "CREATE TRIGGER ignore_part BEFORE INSERT ON order_parts "
+        "BEGIN SELECT RAISE(IGNORE); END", nullptr, nullptr, nullptr) == SQLITE_OK);
+
+    auto modified = repo.findById(id).value();
+    modified.transition(OrderStatus::RejectedLackOfStock, 5);
+    CHECK_THROWS_AS(repo.update(modified), std::runtime_error);
+    CHECK_THROWS_AS(repo.insert(modified), std::runtime_error);
+    CHECK(repo.listAll().size() == 1);
+    const auto previous = repo.findById(id).value();
+    CHECK(previous.state() == OrderStatus::PendingBudget);
+    CHECK(previous.parts().size() == 1);
+    CHECK(previous.history().empty());
+}
+
+TEST_CASE("SQLite recusa banco sem versão com tabela homônima e o preserva", "[sqlite][audit]") {
+    TemporaryDirectory dir;
+    const auto path = (dir.path / "foreign.db").string();
+    sqlite3* raw = nullptr;
+    const int opened = sqlite3_open(path.c_str(), &raw);
+    const std::unique_ptr<sqlite3, decltype(&sqlite3_close)> db(raw, sqlite3_close);
+    REQUIRE(opened == SQLITE_OK);
+    REQUIRE(sqlite3_exec(db.get(), "CREATE TABLE order_parts(note TEXT); "
+        "INSERT INTO order_parts VALUES ('original')", nullptr, nullptr, nullptr) == SQLITE_OK);
+
+    CHECK_THROWS_AS(SqliteRepository(path), std::runtime_error);
+    sqlite3_stmt* statement = nullptr;
+    REQUIRE(sqlite3_prepare_v2(db.get(),
+        "SELECT user_version, (SELECT note FROM order_parts), "
+        "(SELECT count(*) FROM sqlite_schema WHERE name = 'orders') FROM pragma_user_version",
+        -1, &statement, nullptr) == SQLITE_OK);
+    const std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)> query(statement, sqlite3_finalize);
+    REQUIRE(sqlite3_step(query.get()) == SQLITE_ROW);
+    CHECK(sqlite3_column_int(query.get(), 0) == 0);
+    CHECK(std::string(reinterpret_cast<const char*>(sqlite3_column_text(query.get(), 1))) == "original");
+    CHECK(sqlite3_column_int(query.get(), 2) == 0);
+}
+
+TEST_CASE("SQLite reverte atualização quando trigger mantém dependente removido", "[sqlite][audit]") {
+    TemporaryDirectory dir;
+    const auto path = (dir.path / "orders.db").string();
+    SqliteRepository repo(path);
+    const int id = seed(repo, 10, 7, OrderStatus::PendingAcceptance);
+    sqlite3* raw = nullptr;
+    const int opened = sqlite3_open(path.c_str(), &raw);
+    const std::unique_ptr<sqlite3, decltype(&sqlite3_close)> db(raw, sqlite3_close);
+    REQUIRE(opened == SQLITE_OK);
+    REQUIRE(sqlite3_exec(db.get(),
+        "CREATE TRIGGER keep_budget BEFORE DELETE ON order_budgets "
+        "BEGIN SELECT RAISE(IGNORE); END", nullptr, nullptr, nullptr) == SQLITE_OK);
+
+    ServiceOrder pending(validOpening(11), 8);
+    pending.assignId(id);
+    CHECK_THROWS_AS(repo.update(pending), std::runtime_error);
+    const auto saved = repo.findById(id).value();
+    CHECK(saved.state() == OrderStatus::PendingAcceptance);
+    CHECK(saved.clientId() == 10);
+    CHECK(saved.budget().has_value());
+    CHECK(saved.history().size() == 1);
+}

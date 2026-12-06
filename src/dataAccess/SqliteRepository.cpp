@@ -55,9 +55,15 @@ public:
         fail(db_, code);
     }
 
-    void write() {
+    int write() {
         if (step()) throw std::logic_error("SQLite: comando de escrita retornou linha");
+        const int changed = sqlite3_changes(db_);
         check(db_, sqlite3_reset(get()));
+        return changed;
+    }
+
+    void insertOne() {
+        if (write() != 1) throw std::runtime_error("SQLite: inserção não gravou uma linha");
     }
 
     sqlite3_int64 wideInteger(int column) const {
@@ -209,7 +215,7 @@ public:
             parts.bind(2, position++);
             parts.bind(3, part.description());
             parts.bind(4, part.quantity());
-            parts.write();
+            parts.insertOne();
         }
 
         if (const auto budget = order.budget()) {
@@ -218,7 +224,7 @@ public:
             statement.bind(2, budget->partsValue());
             statement.bind(3, budget->laborValue());
             statement.bind(4, budget->deadline());
-            statement.write();
+            statement.insertOne();
         }
 
         Statement history(db, "INSERT INTO order_history VALUES (?, ?, ?, ?, ?, ?)");
@@ -233,7 +239,7 @@ public:
                 throw std::runtime_error("SQLite: instante fora do intervalo");
             }
             history.bind(6, static_cast<sqlite3_int64>(event.instant()));
-            history.write();
+            history.insertOne();
         }
     }
 
@@ -261,8 +267,18 @@ public:
         Transaction initialization(opened, "BEGIN IMMEDIATE");
         {
             Statement version(opened, "PRAGMA user_version");
-            if (!version.step() || version.integer(0) < 0 || version.integer(0) > 1) {
+            if (!version.step()) throw std::runtime_error("SQLite: versão do esquema ausente");
+            const int current = version.integer(0);
+            if (current != 0 && current != 1) {
                 throw std::runtime_error("SQLite: versão de esquema incompatível");
+            }
+            if (current == 0) {
+                Statement collision(opened, "SELECT 1 FROM sqlite_schema "
+                    "WHERE name COLLATE NOCASE IN ('orders', 'order_parts', 'order_budgets', "
+                    "'order_history', 'orders_client', 'orders_mechanic', 'orders_status') LIMIT 1");
+                if (collision.step()) {
+                    throw std::runtime_error("SQLite: objetos do esquema sem versão reconhecida");
+                }
             }
         }
         exec(opened, schema);
@@ -278,7 +294,7 @@ public:
                                 "vehicle_year, diagnosis, labor, deadline, status) "
                                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
         bindOrder(statement, order);
-        statement.write();
+        statement.insertOne();
         const int id = static_cast<int>(sqlite3_last_insert_rowid(db));
         SqliteOrderMapper::writeChildren(db, id, order);
         transaction.commit();
@@ -294,14 +310,27 @@ public:
                                 "deadline = ?, status = ? WHERE id = ?");
         bindOrder(statement, order);
         statement.bind(10, order.id());
-        statement.write();
-        if (sqlite3_changes(db) == 0) throw std::out_of_range("SQLite: ordem inexistente");
+        if (statement.write() != 1) {
+            Statement exists(db, "SELECT 1 FROM orders WHERE id = ?");
+            exists.bind(1, order.id());
+            if (!exists.step()) throw std::out_of_range("SQLite: ordem inexistente");
+            throw std::runtime_error("SQLite: atualização não gravou a ordem");
+        }
         for (const auto* sql : {"DELETE FROM order_parts WHERE order_id = ?",
                                 "DELETE FROM order_budgets WHERE order_id = ?",
                                 "DELETE FROM order_history WHERE order_id = ?"}) {
             Statement remove(db, sql);
             remove.bind(1, order.id());
             remove.write();
+        }
+        {
+            Statement remaining(db, "SELECT EXISTS(SELECT 1 FROM order_parts WHERE order_id = ?1) "
+                                "OR EXISTS(SELECT 1 FROM order_budgets WHERE order_id = ?1) "
+                                "OR EXISTS(SELECT 1 FROM order_history WHERE order_id = ?1)");
+            remaining.bind(1, order.id());
+            if (!remaining.step() || remaining.integer(0) != 0) {
+                throw std::runtime_error("SQLite: dependentes da ordem não foram removidos");
+            }
         }
         SqliteOrderMapper::writeChildren(db, order.id(), order);
         transaction.commit();
