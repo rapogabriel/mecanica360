@@ -16,11 +16,29 @@ QLabel#brand { font-size: 16px; font-weight: 600; color: %7; padding: 0 14px 8px
 QLabel#userInfo { color: %6; padding: 0 14px 12px 14px; }
 QLabel#subtitle, QLabel#hint { color: %6; }
 QLabel#formError { color: %9; }
-QLineEdit, QSpinBox, QComboBox {
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QPlainTextEdit {
     background-color: %2; border: 1px solid %4; border-radius: 2px;
-    padding: 6px 8px; min-height: 22px;
+    padding: 6px 8px; min-height: 22px; selection-background-color: %7; selection-color: %1;
 }
-QLineEdit:focus, QSpinBox:focus, QComboBox:focus { border-color: %7; }
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus,
+QPlainTextEdit:focus { border-color: %7; }
+QTableWidget {
+    background-color: %2; alternate-background-color: %2; border: 1px solid %4;
+    gridline-color: %4; selection-background-color: %3; selection-color: %5;
+}
+QTableWidget::item { padding: 4px 8px; }
+QTableWidget::item:selected { background-color: %3; border-left: 3px solid %7; }
+QHeaderView::section {
+    background-color: %3; color: %6; border: none; border-bottom: 1px solid %4;
+    padding: 6px 8px; font-weight: 600;
+}
+QScrollBar:vertical { background: %1; width: 10px; margin: 0; }
+QScrollBar::handle:vertical { background: %4; border-radius: 4px; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background: %6; }
+QScrollBar:horizontal { background: %1; height: 10px; margin: 0; }
+QScrollBar::handle:horizontal { background: %4; border-radius: 4px; min-width: 24px; }
+QScrollBar::handle:horizontal:hover { background: %6; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
 QComboBox QAbstractItemView {
     background-color: %2; border: 1px solid %4; selection-background-color: %3;
 }
@@ -29,6 +47,8 @@ QPushButton {
     padding: 6px 14px; font-weight: 500;
 }
 QPushButton:hover, QPushButton:focus { border-color: %7; }
+QPushButton:pressed { background-color: %3; }
+QPushButton:disabled { color: %6; border-color: %4; }
 QPushButton[primary="true"] { border-color: %7; color: %7; }
 QPushButton[primary="true"]:hover { background-color: %8; border-color: %8; color: %1; }
 QWidget#sidebar { background-color: %2; border-right: 1px solid %4; }
