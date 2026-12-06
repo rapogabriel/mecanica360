@@ -8,7 +8,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
 cmake_path(GET CMAKE_CURRENT_SOURCE_DIR PARENT_PATH PROJECT_ROOT)
-find_package(SQLite3 3.37 REQUIRED)
 find_package(Threads REQUIRED)
 
 function(configure_component target)
@@ -22,6 +21,26 @@ configure_component(logicaNegocio)
 set_target_properties(logicaNegocio PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 target_link_libraries(logicaNegocio PRIVATE Threads::Threads)
 
+option(M360_BUSINESS_ONLY "Build and test the business module without SQLite or Qt" OFF)
+if(M360_BUSINESS_ONLY)
+    include(CTest)
+    if(BUILD_TESTING)
+        find_package(Catch2 3 REQUIRED)
+        include(Catch)
+        add_executable(tests_business
+            "${PROJECT_ROOT}/tests/unit/test_app_config.cpp"
+            "${PROJECT_ROOT}/tests/unit/test_service_order.cpp"
+            "${PROJECT_ROOT}/tests/unit/test_value_classes.cpp"
+            "${PROJECT_ROOT}/tests/integration/test_service_construction.cpp"
+            "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp")
+        target_compile_definitions(tests_business PRIVATE dataAccess_EXPORTS)
+        target_link_libraries(tests_business PRIVATE logicaNegocio Threads::Threads Catch2::Catch2WithMain)
+        catch_discover_tests(tests_business)
+    endif()
+    return()
+endif()
+
+find_package(SQLite3 3.37 REQUIRED)
 file(GLOB DATA_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/src/dataAccess/*.cpp")
 add_library(dataAccess SHARED ${DATA_SOURCES})
 configure_component(dataAccess)
