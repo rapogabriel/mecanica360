@@ -92,6 +92,12 @@ if(BUILD_TESTING)
     add_test_suite(func)
     add_test_suite(integration)
     target_link_libraries(tests_integration PRIVATE Threads::Threads)
+    if(TARGET gui)
+        add_executable(tests_gui_ioc "${PROJECT_ROOT}/tests/gui_ioc/test_gui_ioc.cpp")
+        target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Catch2::Catch2WithMain)
+        catch_discover_tests(tests_gui_ioc PROPERTIES LABELS "gui;integration"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+    endif()
     target_link_libraries(tests_unit PRIVATE SQLite::SQLite3)
     add_dependencies(tests_integration app)
     add_test(NAME "[integration] app convencional" COMMAND "${CMAKE_COMMAND}"
