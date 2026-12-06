@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include <utility>
 #include <vector>
 
 #include "ValueClasses.h"
@@ -15,6 +16,21 @@ namespace mecanica360 {
  * @brief Dados iniciais fornecidos pelo mecânico para abrir uma ordem de serviço.
  */
 struct OpeningData {
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    OpeningData() = default;
+    OpeningData(const OpeningData&) = default;
+    OpeningData& operator=(const OpeningData&) = default;
+    OpeningData(OpeningData&&) noexcept = default;
+    OpeningData& operator=(OpeningData&&) noexcept = default;
+    ~OpeningData() = default;
+    /// @}
+
+    OpeningData(int clientId, Vehicle vehicle = {}, std::string diagnosis = {},
+                std::vector<NecessaryPart> parts = {}, double labor = 0.0, int deadline = 0)
+        : clientId(clientId), vehicle(std::move(vehicle)), diagnosis(std::move(diagnosis)),
+          parts(std::move(parts)), labor(labor), deadline(deadline) {}
+
     int clientId = 0;                  ///< Identificador único do cliente proprietário do veículo.
     Vehicle vehicle;                   ///< Dados do veículo atendido.
     std::string diagnosis;             ///< Descrição do diagnóstico inicial realizado pelo mecânico.

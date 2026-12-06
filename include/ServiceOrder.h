@@ -40,7 +40,15 @@ public:
      * @param[in] mechanicId Identificador do mecânico responsável pela execução.
      */
     ServiceOrder(const OpeningData& data, int mechanicId);
-    ServiceOrder();
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    ServiceOrder() = default;
+    ServiceOrder(const ServiceOrder&) = default;
+    ServiceOrder& operator=(const ServiceOrder&) = default;
+    ServiceOrder(ServiceOrder&&) noexcept = default;
+    ServiceOrder& operator=(ServiceOrder&&) noexcept = default;
+    ~ServiceOrder() override = default;
+    /// @}
     /// @brief Obtém o identificador único da ordem.
     /// @return ID da ordem (retorna 0 se a ordem ainda não foi persistida).
     int id() const;
@@ -137,10 +145,10 @@ private:
     int mechanicId_ = 0;
     
     /// @brief Estrutura que agrupa os dados de abertura extraídos (DTO).
-    OpeningData data;
+    OpeningData data_;
     
     /// @brief Estado atual na máquina de estados.
-    OrderStatus state_ = OrderStatus::PendingBudget;;
+    OrderStatus state_ = OrderStatus::PendingBudget;
     
     /// @brief Orçamento aprovado (pode estar vazio antes do aceite do cliente).
     std::optional<Budget> budget_;
