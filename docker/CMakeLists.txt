@@ -50,13 +50,16 @@ target_link_libraries(dataAccess PUBLIC logicaNegocio PRIVATE SQLite::SQLite3 Th
 
 add_custom_target(components DEPENDS dataAccess logicaNegocio)
 
-file(GLOB GUI_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/src/gui/*.cpp")
+set(M360_GUI_SOURCE_ROOT "${PROJECT_ROOT}" CACHE PATH "Tree containing the official Qt GUI")
+file(GLOB GUI_SOURCES CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/src/gui/*.cpp")
 if(GUI_SOURCES)
-    file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${PROJECT_ROOT}/include/gui/*.h"
-                                             "${PROJECT_ROOT}/src/gui/*.h")
+    file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/include/gui/*.h"
+                                             "${M360_GUI_SOURCE_ROOT}/src/gui/*.h")
     find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-    add_library(gui SHARED ${GUI_SOURCES} ${GUI_HEADERS})
+    add_library(gui SHARED ${GUI_SOURCES} ${GUI_HEADERS}
+        "${PROJECT_ROOT}/src/presentation/QtViewFactory.cpp")
     configure_component(gui)
+    target_include_directories(gui PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
     set_target_properties(gui PROPERTIES AUTOMOC ON AUTORCC ON AUTOUIC ON
                                          WINDOWS_EXPORT_ALL_SYMBOLS ON)
     target_link_libraries(gui PUBLIC Qt6::Widgets logicaNegocio)
@@ -88,6 +91,7 @@ if(BUILD_TESTING)
     add_test_suite(unit)
     add_test_suite(func)
     add_test_suite(integration)
+    target_link_libraries(tests_integration PRIVATE Threads::Threads)
     target_link_libraries(tests_unit PRIVATE SQLite::SQLite3)
     add_dependencies(tests_integration app)
     add_test(NAME "[integration] app convencional" COMMAND "${CMAKE_COMMAND}"
