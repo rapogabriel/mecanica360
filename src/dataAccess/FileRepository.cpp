@@ -85,6 +85,9 @@ namespace mecanica360 {
             throw std::runtime_error("Arquivo de dados binário inválido");
         }
         const auto originalSize = hadData ? fs::file_size(data) : 0;
+        if (originalSize != 0 && index.empty()) {
+            throw std::runtime_error("Arquivo de dados existente sem índice recuperável");
+        }
         if (originalSize > std::numeric_limits<long long>::max()) {
             throw std::overflow_error("Arquivo de dados binário muito grande");
         }

@@ -33,3 +33,20 @@ TEST_CASE("FileRepository preserva dados quando o indice fica inacessivel", "[fi
     CHECK(reopened.listAll().size() == 1);
     CHECK(seed(reopened, 20, 7) == id + 1);
 }
+
+TEST_CASE("FileRepository recusa recriar indice perdido sobre dados existentes", "[file-integrity]") {
+    TemporaryDirectory dir;
+    const auto data = dir.path / "orders.dat";
+    const auto index = dir.path / "orders.idx";
+    const auto backup = dir.path / "saved.idx";
+    FileRepository repo(data.string(), index.string());
+    const int id = seed(repo, 10, 7);
+    const auto size = std::filesystem::file_size(data);
+    std::filesystem::rename(index, backup);
+    CHECK_THROWS_AS(seed(repo, 20, 7), std::runtime_error);
+    CHECK_FALSE(std::filesystem::exists(index));
+    CHECK(std::filesystem::file_size(data) == size);
+    std::filesystem::rename(backup, index);
+    CHECK(repo.findById(id)->clientId() == 10);
+    CHECK(seed(repo, 20, 7) == id + 1);
+}
