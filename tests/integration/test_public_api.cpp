@@ -298,3 +298,15 @@ TEST_CASE("IoC valida a configuracao e exige uma apresentacao", "[api][ioc]") {
     settings.brand.clear();
     CHECK_THROWS_AS(runApplication(MissingViewFactory{}, settings), std::invalid_argument);
 }
+
+TEST_CASE("IoC delega a validação da persistência à fábrica fornecida", "[api][ioc][audit]") {
+    ApplicationSettings settings;
+    settings.repository = RepositoryKind::File;
+    settings.dataPath.clear();
+    settings.indexPath.clear();
+    const CustomRepositoryFactory custom;
+    const TestViewFactory view;
+    CHECK(runApplication(view, settings, custom) == 42);
+    CHECK(custom.called);
+    CHECK_THROWS_AS(runApplication(view, settings), std::invalid_argument);
+}
