@@ -1,0 +1,116 @@
+/**
+ * @file test_gui_send_budget.cpp
+ * @brief Testes da tela de envio de orçamento (offscreen, gateway dublê).
+ */
+
+#include <catch2/catch_test_macros.hpp>
+
+#include <QDoubleSpinBox>
+#include <QLabel>
+#include <QPushButton>
+#include <QSpinBox>
+#include <QString>
+
+#include "../GuiTestApp.h"
+#include "../OrderSamples.h"
+#include "../StubOrderGateway.h"
+#include "Types.h"
+#include "ValueClasses.h"
+#include "gui/ErrorPresenter.h"
+#include "gui/SendBudgetScreen.h"
+
+using namespace mecanica360;
+using mecanica360::gui::ErrorPresenter;
+using mecanica360::gui::SendBudgetScreen;
+
+TEST_CASE("Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+
+    screen.setOrder(makeOrder(5, "AAA1A11"));
+
+    REQUIRE((screen.orderId() == 5));
+    REQUIRE((screen.findChild<QDoubleSpinBox*>(QStringLiteral("laborValueEdit"))->value() == 100.0));
+    REQUIRE((screen.findChild<QSpinBox*>(QStringLiteral("deadlineEdit"))->value() == 3));
+    REQUIRE((screen.findChild<QLabel*>(QStringLiteral("totalLabel"))->text() ==
+             QStringLiteral("R$ 100.00")));
+
+    screen.findChild<QDoubleSpinBox*>(QStringLiteral("partsValueEdit"))->setValue(250.5);
+    REQUIRE((screen.findChild<QLabel*>(QStringLiteral("totalLabel"))->text() ==
+             QStringLiteral("R$ 350.50")));
+}
+
+TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    gateway.sendBudgetResult = std::expected<void, OrderError>{};
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+    screen.setUser(User(3, "Ana", Role::Stockroom));
+    screen.setOrder(makeOrder(5, "AAA1A11"));
+    screen.findChild<QDoubleSpinBox*>(QStringLiteral("partsValueEdit"))->setValue(250.5);
+    screen.findChild<QSpinBox*>(QStringLiteral("deadlineEdit"))->setValue(7);
+
+    int sent = -1;
+    QObject::connect(&screen, &SendBudgetScreen::budgetSent, &screen, [&sent](int id) { sent = id; });
+
+    screen.findChild<QPushButton*>(QStringLiteral("sendButton"))->click();
+
+    REQUIRE((gateway.sendBudgetCalls == 1));
+    REQUIRE((gateway.lastSoId == 5));
+    REQUIRE((gateway.lastUser->id() == 3));
+    REQUIRE(gateway.lastBudget.has_value());
+    REQUIRE((gateway.lastBudget->partsValue() == 250.5));
+    REQUIRE((gateway.lastBudget->laborValue() == 100.0));
+    REQUIRE((gateway.lastBudget->deadline() == 7));
+    REQUIRE((sent == 5));
+}
+
+TEST_CASE("Orcamento: erro do servico e mostrado e nada e emitido", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    gateway.sendBudgetResult = std::unexpected(OrderError::InvalidData);
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+    screen.setUser(User(3, "Ana", Role::Stockroom));
+    screen.setOrder(makeOrder(5, "AAA1A11"));
+
+    QString shown;
+    QObject::connect(&errors, &ErrorPresenter::errorShown, &errors,
+                     [&shown](const QString& message) { shown = message; });
+    bool sent = false;
+    QObject::connect(&screen, &SendBudgetScreen::budgetSent, &screen, [&sent](int) { sent = true; });
+
+    screen.findChild<QPushButton*>(QStringLiteral("sendButton"))->click();
+
+    REQUIRE_FALSE(shown.isEmpty());
+    REQUIRE_FALSE(sent);
+    REQUIRE((screen.orderId() == 5));
+}
+
+TEST_CASE("Orcamento: sem OS escolhida o servico nao e chamado", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+    screen.setUser(User(3, "Ana", Role::Stockroom));
+
+    screen.findChild<QPushButton*>(QStringLiteral("sendButton"))->click();
+
+    REQUIRE((gateway.sendBudgetCalls == 0));
+}
+
+TEST_CASE("Orcamento: voltar emite cancelled", "[gui][budget]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    ErrorPresenter errors(nullptr);
+    SendBudgetScreen screen(gateway, errors);
+    bool cancelled = false;
+    QObject::connect(&screen, &SendBudgetScreen::cancelled, &screen, [&cancelled]() { cancelled = true; });
+
+    screen.findChild<QPushButton*>(QStringLiteral("backButton"))->click();
+
+    REQUIRE(cancelled);
+}

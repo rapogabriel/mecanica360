@@ -1,0 +1,164 @@
+/**
+ * @file PendingOrdersScreen.cpp
+ * @brief Implementação de gui::PendingOrdersScreen.
+ */
+
+#include "gui/PendingOrdersScreen.h"
+
+#include <utility>
+
+#include <QAbstractItemView>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QTableWidget>
+#include <QVBoxLayout>
+
+#include "gui/ErrorPresenter.h"
+#include "gui/NavigationMap.h"
+#include "gui/OrderGateway.h"
+
+namespace mecanica360::gui {
+
+PendingOrdersScreen::PendingOrdersScreen(OrderGateway& gateway, ErrorPresenter& errors,
+                                         QWidget* parent)
+    : QWidget(parent), gateway_(gateway), errors_(errors) {
+    confirm_ = [this](const QString& question) {
+        return QMessageBox::question(this, QStringLiteral("Confirmar"), question) ==
+               QMessageBox::Yes;
+    };
+
+    auto* root = new QVBoxLayout(this);
+    root->setContentsMargins(32, 28, 32, 24);
+    root->setSpacing(14);
+
+    auto* title = new QLabel(screenTitle(Screen::PendingOrders), this);
+    title->setObjectName(QStringLiteral("title"));
+    auto* subtitle = new QLabel(
+        QStringLiteral("Selecione uma ordem para enviar o orçamento ou recusá-la por falta de estoque."),
+        this);
+    subtitle->setObjectName(QStringLiteral("subtitle"));
+    subtitle->setWordWrap(true);
+    root->addWidget(title);
+    root->addWidget(subtitle);
+
+    table_ = new QTableWidget(0, 5, this);
+    table_->setObjectName(QStringLiteral("ordersTable"));
+    table_->setHorizontalHeaderLabels({QStringLiteral("OS"), QStringLiteral("Placa"),
+                                       QStringLiteral("Modelo"), QStringLiteral("Diagnóstico"),
+                                       QStringLiteral("Mecânico (código)")});
+    table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    table_->verticalHeader()->setVisible(false);
+    table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    table_->setSelectionBehavior(QAbstractItemView::SelectRows);
+    table_->setSelectionMode(QAbstractItemView::SingleSelection);
+    root->addWidget(table_, 1);
+
+    emptyLabel_ = new QLabel(QStringLiteral("Nenhuma ordem pendente de orçamento."), this);
+    emptyLabel_->setObjectName(QStringLiteral("emptyLabel"));
+    root->addWidget(emptyLabel_);
+
+    auto* actions = new QHBoxLayout();
+    auto* refreshButton = new QPushButton(QStringLiteral("Atualizar lista"), this);
+    refreshButton->setObjectName(QStringLiteral("refreshButton"));
+    auto* rejectButton = new QPushButton(QStringLiteral("Recusar por falta de estoque"), this);
+    rejectButton->setObjectName(QStringLiteral("rejectButton"));
+    auto* budgetButton = new QPushButton(QStringLiteral("Enviar orçamento"), this);
+    budgetButton->setObjectName(QStringLiteral("budgetButton"));
+    budgetButton->setProperty("primary", true);
+    actions->addWidget(refreshButton);
+    actions->addStretch(1);
+    actions->addWidget(rejectButton);
+    actions->addWidget(budgetButton);
+    root->addLayout(actions);
+
+    connect(refreshButton, &QPushButton::clicked, this, [this]() { this->refresh(); });
+    connect(rejectButton, &QPushButton::clicked, this, [this]() { this->rejectSelected(); });
+    connect(budgetButton, &QPushButton::clicked, this, [this]() { this->requestBudget(); });
+}
+
+void PendingOrdersScreen::setUser(const User& user) {
+    user_ = user;
+}
+
+void PendingOrdersScreen::setConfirmation(std::function<bool(const QString&)> confirm) {
+    confirm_ = std::move(confirm);
+}
+
+int PendingOrdersScreen::orderCount() const {
+    return static_cast<int>(orders_.size());
+}
+
+void PendingOrdersScreen::refresh() {
+    orders_.clear();
+    table_->setRowCount(0);
+    emptyLabel_->setVisible(true);
+    if (!user_) {
+        return;
+    }
+    auto result = gateway_.searchNewSO(*user_);
+    if (!result) {
+        errors_.show(result.error());
+        return;
+    }
+    orders_ = std::move(*result);
+    for (const ServiceOrder& order : orders_) {
+        const int row = table_->rowCount();
+        table_->insertRow(row);
+        table_->setItem(row, 0, new QTableWidgetItem(QString::number(order.id())));
+        table_->setItem(row, 1,
+                        new QTableWidgetItem(QString::fromStdString(order.vehicle().plate())));
+        table_->setItem(row, 2,
+                        new QTableWidgetItem(QString::fromStdString(order.vehicle().model())));
+        table_->setItem(row, 3, new QTableWidgetItem(QString::fromStdString(order.diagnosis())));
+        table_->setItem(row, 4, new QTableWidgetItem(QString::number(order.mechanicId())));
+    }
+    emptyLabel_->setVisible(orders_.empty());
+}
+
+std::optional<int> PendingOrdersScreen::selectedIndex() const {
+    const int row = table_->currentRow();
+    if (row < 0 || row >= static_cast<int>(orders_.size())) {
+        return std::nullopt;
+    }
+    return row;
+}
+
+void PendingOrdersScreen::requestBudget() {
+    const auto index = selectedIndex();
+    if (!index) {
+        errors_.showInfo(QStringLiteral("Selecione uma ordem de serviço na lista."));
+        return;
+    }
+    emit budgetRequested(orders_[static_cast<std::size_t>(*index)]);
+}
+
+void PendingOrdersScreen::rejectSelected() {
+    const auto index = selectedIndex();
+    if (!index) {
+        errors_.showInfo(QStringLiteral("Selecione uma ordem de serviço na lista."));
+        return;
+    }
+    if (!user_) {
+        errors_.show(OrderError::AcessDenied);
+        return;
+    }
+    const int orderId = orders_[static_cast<std::size_t>(*index)].id();
+    const QString question =
+        QStringLiteral("Recusar a OS #%1 por falta de estoque? A ação não pode ser desfeita.")
+            .arg(orderId);
+    if (!confirm_(question)) {
+        return;
+    }
+    const auto result = gateway_.rejectDueLackOfStock(*user_, orderId);
+    if (!result) {
+        errors_.show(result.error());
+        return;
+    }
+    emit orderRejected(orderId);
+    refresh();
+}
+
+}  // namespace mecanica360::gui
