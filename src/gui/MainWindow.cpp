@@ -18,6 +18,8 @@
 #include "PlaceholderScreen.h"
 #include "gui/ErrorPresenter.h"
 #include "gui/IdentificationScreen.h"
+#include "gui/OpenOrderScreen.h"
+#include "gui/OrderGateway.h"
 #include "gui/Theme.h"
 
 namespace mecanica360::gui {
