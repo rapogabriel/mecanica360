@@ -5,8 +5,11 @@
 
 #pragma once
 
+#include "ComponentExport.h"
+
 #include <vector>
 
+#include "ServiceOrder.h"
 #include "ServiceOrderRepository.h"
 
 namespace mecanica360 {
@@ -17,7 +20,7 @@ namespace mecanica360 {
  * Atribui identificadores sequenciais a partir de 1 e preserva a ordem de
  * inserção nas listagens (comportamento esperado pelos casos de teste CT-04.x).
  */
-class FakeRepository : public ServiceOrderRepository {
+class M360_DATA_API FakeRepository : public ServiceOrderRepository {
 public:
     int insert(ServiceOrder order) override;
     void update(const ServiceOrder& order) override;

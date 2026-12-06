@@ -8,15 +8,19 @@
 #include <optional>
 #include <vector>
 
-#include "ServiceOrder.h"
+
 
 namespace mecanica360 {
+
+class ServiceOrder;
+enum class OrderStatus;
 
 /**
  * @brief Interface (contrato) para armazenamento e consulta de ordens de serviço.
  *
  * Define as operações básicas de persistência que devem ser implementadas por
  * repositórios concretos (ex.: em memória, arquivo ou banco de dados).
+ * As consultas devolvem cópias independentes e as listas seguem a ordem de inserção.
  */
 class ServiceOrderRepository {
 public:
@@ -33,6 +37,7 @@ public:
      *
      * @param order Ordem de serviço a ser persistida.
      * @return Identificador único atribuído à ordem inserida.
+     * A ordem do chamador permanece inalterada.
      */
     virtual int insert(ServiceOrder order) = 0;
 
@@ -81,6 +86,10 @@ public:
      * @return Vetor contendo todas as ordens armazenadas.
      */
     virtual std::vector<ServiceOrder> listAll() const = 0;
+protected:
+    ServiceOrderRepository() = default;
+    ServiceOrderRepository(const ServiceOrderRepository&) = default;
+    ServiceOrderRepository& operator=(const ServiceOrderRepository&) = default;
 };
 
 }  // namespace mecanica360
