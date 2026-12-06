@@ -58,7 +58,8 @@ O nome Mecânica360 identifica o framework. A aplicação cliente escolhe
 carrega a seleção de persistência e os caminhos. A fábrica de dados padrão
 oferece memória, arquivo e SQLite. A de negócio cria um serviço com as regras
 existentes e aceita qualquer repositório pelo contrato. O cliente pode trocar
-essas fábricas e fornece a fábrica da vista. Um cliente com políticas próprias
+essas fábricas e fornece a fábrica da vista. Cada fábrica valida os parâmetros
+de persistência que usa. Um cliente com políticas próprias
 pode fornecer uma fábrica do seu serviço. Interfaces separadas de política e
 validação dependem da #62.
 
@@ -91,11 +92,13 @@ alterar os instantes históricos. O formato binário continua sob FileRepository
 | `order_history` | `(order_id, position)`, com FK para a OS. Guarda estados anterior e novo, responsável e instante. |
 
 O esquema tem versão 1 em `PRAGMA user_version`. A criação é transacional e
-idempotente, e uma versão futura é rejeitada. Índices de cliente, mecânico e
+idempotente. Uma versão futura ou um banco sem versão com objetos homônimos
+aos do esquema é rejeitado. Índices de cliente, mecânico e
 estado suportam as consultas, que retornam ordens por ID crescente. Strings e
 números são vinculados a parâmetros SQLite. A leitura usa uma transação para
 obter um snapshot consistente da OS e dos filhos. Inserção e atualização usam
-`BEGIN IMMEDIATE`, com rollback automático em caso de exceção. O repositório
+`BEGIN IMMEDIATE`, com rollback automático em caso de exceção. O repositório detecta inserções
+ignoradas e dependentes que permaneceram após remoção. O repositório
 serializa as operações em cada conexão e ativa as chaves estrangeiras por
 conexão.
 
