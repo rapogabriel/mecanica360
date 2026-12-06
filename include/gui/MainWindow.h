@@ -26,6 +26,8 @@ namespace mecanica360::gui {
 class ErrorPresenter;
 class OpenOrderScreen;
 class OrderGateway;
+class PendingOrdersScreen;
+class SendBudgetScreen;
 
 /**
  * @brief Janela principal: identificação do usuário e menu lateral do perfil escolhido.
@@ -90,6 +92,8 @@ private:
     ErrorPresenter* errors_ = nullptr;
     OrderGateway* gateway_ = nullptr;
     OpenOrderScreen* openOrder_ = nullptr;
+    PendingOrdersScreen* pending_ = nullptr;
+    SendBudgetScreen* sendBudget_ = nullptr;
     std::map<Screen, QWidget*> pages_;
     std::optional<mecanica360::User> user_;
     std::optional<Screen> current_;

@@ -20,6 +20,8 @@
 #include "gui/IdentificationScreen.h"
 #include "gui/OpenOrderScreen.h"
 #include "gui/OrderGateway.h"
+#include "gui/PendingOrdersScreen.h"
+#include "gui/SendBudgetScreen.h"
 #include "gui/Theme.h"
 
 namespace mecanica360::gui {
@@ -129,8 +131,15 @@ void MainWindow::showScreen(Screen screen) {
         stack_->addWidget(page);
         it = pages_.emplace(screen, page).first;
     }
-    if (screen == Screen::OpenOrder && openOrder_ != nullptr && user_) {
-        openOrder_->setUser(*user_);
+    if (user_) {
+        if (screen == Screen::OpenOrder && openOrder_ != nullptr) {
+            openOrder_->setUser(*user_);
+        } else if (screen == Screen::PendingOrders && pending_ != nullptr) {
+            pending_->setUser(*user_);
+            pending_->refresh();
+        } else if (screen == Screen::SendBudget && sendBudget_ != nullptr) {
+            sendBudget_->setUser(*user_);
+        }
     }
     stack_->setCurrentWidget(it->second);
     current_ = screen;
@@ -152,6 +161,35 @@ QWidget* MainWindow::createBusinessScreen(Screen screen) {
                     QStringLiteral("Ordem de serviço #%1 aberta com sucesso.").arg(orderId));
             });
             openOrder_ = page;
+            return page;
+        }
+        case Screen::PendingOrders: {
+            auto* page = new PendingOrdersScreen(*gateway_, *errors_, stack_);
+            connect(page, &PendingOrdersScreen::budgetRequested, this,
+                    [this](const ServiceOrder& order) {
+                        showScreen(Screen::SendBudget);
+                        if (sendBudget_ != nullptr) {
+                            sendBudget_->setOrder(order);
+                        }
+                    });
+            connect(page, &PendingOrdersScreen::orderRejected, this, [this](int orderId) {
+                errors_->showInfo(
+                    QStringLiteral("Ordem de serviço #%1 recusada por falta de estoque.")
+                        .arg(orderId));
+            });
+            pending_ = page;
+            return page;
+        }
+        case Screen::SendBudget: {
+            auto* page = new SendBudgetScreen(*gateway_, *errors_, stack_);
+            connect(page, &SendBudgetScreen::budgetSent, this, [this](int orderId) {
+                showScreen(Screen::PendingOrders);
+                errors_->showInfo(
+                    QStringLiteral("Orçamento da OS #%1 enviado com sucesso.").arg(orderId));
+            });
+            connect(page, &SendBudgetScreen::cancelled, this,
+                    [this]() { showScreen(Screen::PendingOrders); });
+            sendBudget_ = page;
             return page;
         }
         default:
