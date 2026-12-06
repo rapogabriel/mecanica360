@@ -70,3 +70,56 @@ TEST_CASE("Enums de estado e erro possuem os valores do UML", "[unit][value_clas
     CHECK(OrderError::AcessDenied != OrderError::InvalidData);
     CHECK(OrderError::ServiceOrderNotFound != OrderError::InvalidTransition);
 }
+namespace {
+template<class T, class Check>
+void checkValueSemantics(T original, T replacement, Check check) {
+    T copy(original);
+    replacement = copy;
+    const T& alias = replacement;
+    replacement = alias;
+    T moved(std::move(replacement));
+    replacement = std::move(moved);
+    check(original, replacement);
+}
+}
+
+TEST_CASE("Valores de dominio preservam os dados na copia, atribuicao e movimentacao",
+          "[canonical]") {
+    checkValueSemantics(fx::mechanic(), fx::manager(), [](const User& a, const User& b) {
+        CHECK(a.id() == b.id());
+        CHECK(a.role() == b.role());
+        CHECK(a.name() == b.name());
+    });
+    checkValueSemantics(Vehicle("ABC", "Gol", 2015), Vehicle{}, [](const Vehicle& a, const Vehicle& b) {
+        CHECK(a.plate() == b.plate());
+        CHECK(a.model() == b.model());
+        CHECK(a.year() == b.year());
+    });
+    checkValueSemantics(NecessaryPart("filtro", 3), NecessaryPart{},
+                        [](const NecessaryPart& a, const NecessaryPart& b) {
+        CHECK(a.description() == b.description());
+        CHECK(a.quantity() == b.quantity());
+    });
+    checkValueSemantics(Budget(4.25, 6.5, 3), Budget{}, [](const Budget& a, const Budget& b) {
+        CHECK(a.partsValue() == b.partsValue());
+        CHECK(a.laborValue() == b.laborValue());
+        CHECK(a.deadline() == b.deadline());
+    });
+    checkValueSemantics(StatusHistory(OrderStatus::PendingBudget, OrderStatus::PendingAcceptance, 5, 100),
+                        StatusHistory{}, [](const StatusHistory& a, const StatusHistory& b) {
+        CHECK(a.previousState() == b.previousState());
+        CHECK(a.newState() == b.newState());
+        CHECK(a.responsibleId() == b.responsibleId());
+        CHECK(a.instant() == b.instant());
+    });
+    checkValueSemantics(fx::validOpening(), OpeningData{}, [](const OpeningData& a, OpeningData b) {
+        CHECK(a.clientId == b.clientId);
+        CHECK(a.vehicle.plate() == b.vehicle.plate());
+        CHECK(a.diagnosis == b.diagnosis);
+        CHECK(a.labor == b.labor);
+        CHECK(a.deadline == b.deadline);
+        CHECK(a.parts.data() != b.parts.data());
+        b.parts.clear();
+        CHECK(a.parts.size() == 1);
+    });
+}
