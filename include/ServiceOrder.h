@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "ComponentExport.h"
+
 #include <optional>
 #include <string>
 #include <vector>
@@ -28,7 +30,7 @@ namespace mecanica360 {
  * identificador único chamando o método assignId() durante a inserção no banco de 
  * dados. Dessa forma, a garantia de unicidade (CT-01.2) fica a cargo da persistência.
  */
-class ServiceOrder: public ISerializable {
+class M360_BUSINESS_API ServiceOrder: public ISerializable {
 public:
     /**
      * @brief Constrói uma nova Ordem de Serviço.

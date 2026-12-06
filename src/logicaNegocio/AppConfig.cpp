@@ -13,6 +13,13 @@ bool validText(std::string_view value) {
            value.find('\0') == std::string_view::npos;
 }
 
+bool validFilePath(const std::filesystem::path& path) {
+    if (!validText(path.string())) return false;
+    const auto parent = path.has_parent_path() ? path.parent_path() : std::filesystem::path(".");
+    return std::filesystem::is_directory(parent) &&
+           (!std::filesystem::exists(path) || std::filesystem::is_regular_file(path));
+}
+
 }  // namespace
 
 void validateSettings(const ApplicationSettings& settings) {
@@ -25,13 +32,17 @@ void validateSettings(const ApplicationSettings& settings) {
         case RepositoryKind::Sqlite:
             if (!validText(settings.sqlitePath)) throw std::invalid_argument("Caminho SQLite inválido");
             return;
-        case RepositoryKind::File:
-            if (!validText(settings.dataPath) || !validText(settings.indexPath) ||
-                std::filesystem::path(settings.dataPath).lexically_normal() ==
-                    std::filesystem::path(settings.indexPath).lexically_normal()) {
+        case RepositoryKind::File: {
+            const std::filesystem::path data(settings.dataPath);
+            const std::filesystem::path index(settings.indexPath);
+            if (!validFilePath(data) || !validFilePath(index) ||
+                std::filesystem::weakly_canonical(data) == std::filesystem::weakly_canonical(index) ||
+                (std::filesystem::exists(data) && std::filesystem::exists(index) &&
+                 std::filesystem::equivalent(data, index))) {
                 throw std::invalid_argument("Caminhos de dados e índice devem ser válidos e distintos");
             }
             return;
+        }
     }
     throw std::invalid_argument("Tipo de repositório desconhecido");
 }

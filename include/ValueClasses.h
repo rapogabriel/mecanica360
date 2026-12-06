@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "ComponentExport.h"
+
 #include <ctime>
 #include <string>
 
@@ -19,7 +21,7 @@ namespace mecanica360 {
  * 
  * Armazena os dados básicos de identificação e o nível de acesso (Role).
  */
-class User {
+class M360_BUSINESS_API User {
 public:
     /**
      * @brief Constrói um novo usuário.
@@ -64,7 +66,7 @@ private:
  * Classe de valor que encapsula os dados básicos de um automóvel 
  * para registro nas ordens de serviço.
  */
-class Vehicle: public ISerializable {
+class M360_BUSINESS_API Vehicle: public ISerializable {
 public:
     /**
      * @brief Construtor padrão.
@@ -114,7 +116,7 @@ private:
 /**
  * @brief Representa uma peça necessária para a execução de um serviço.
  */
-class NecessaryPart: public ISerializable {
+class M360_BUSINESS_API NecessaryPart: public ISerializable {
 public:
     /**
      * @brief Constrói o registro de uma peça necessária.
@@ -151,7 +153,7 @@ private:
 /**
  * @brief Representa o orçamento financeiro e de tempo de uma Ordem de Serviço.
  */
-class Budget: public ISerializable {
+class M360_BUSINESS_API Budget: public ISerializable {
 public:
     /**
      * @brief Constrói um novo orçamento.
@@ -204,7 +206,7 @@ private:
  * Utilizado para rastrear quando uma ordem avançou ou retrocedeu no fluxo, 
  * quem foi o responsável e exatamente quando isso ocorreu.
  */
-class StatusHistory: public ISerializable {
+class M360_BUSINESS_API StatusHistory: public ISerializable {
 public:
     /**
      * @brief Constrói um novo registro de transição de estado.
