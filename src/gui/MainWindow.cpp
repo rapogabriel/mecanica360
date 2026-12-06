@@ -1,0 +1,155 @@
+/**
+ * @file MainWindow.cpp
+ * @brief Implementação de gui::MainWindow.
+ */
+
+#include "gui/MainWindow.h"
+
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QListWidget>
+#include <QListWidgetItem>
+#include <QPushButton>
+#include <QSignalBlocker>
+#include <QStackedWidget>
+#include <QStatusBar>
+#include <QVBoxLayout>
+
+#include "PlaceholderScreen.h"
+#include "gui/ErrorPresenter.h"
+#include "gui/IdentificationScreen.h"
+#include "gui/Theme.h"
+
+namespace mecanica360::gui {
+
+MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindow(parent) {
+    setWindowTitle(companyName);
+    setStyleSheet(theme::styleSheet());
+    resize(1000, 640);
+
+    auto* central = new QWidget(this);
+    auto* layout = new QHBoxLayout(central);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+
+    sidebar_ = new QWidget(central);
+    sidebar_->setObjectName(QStringLiteral("sidebar"));
+    sidebar_->setFixedWidth(240);
+    auto* sideLayout = new QVBoxLayout(sidebar_);
+    sideLayout->setContentsMargins(0, 16, 0, 16);
+    sideLayout->setSpacing(0);
+
+    auto* brand = new QLabel(companyName, sidebar_);
+    brand->setObjectName(QStringLiteral("brand"));
+    brand->setWordWrap(true);
+    userLabel_ = new QLabel(sidebar_);
+    userLabel_->setObjectName(QStringLiteral("userInfo"));
+    userLabel_->setWordWrap(true);
+
+    nav_ = new QListWidget(sidebar_);
+    nav_->setObjectName(QStringLiteral("navigation"));
+
+    auto* buttonBox = new QWidget(sidebar_);
+    auto* buttonLayout = new QHBoxLayout(buttonBox);
+    buttonLayout->setContentsMargins(14, 8, 14, 0);
+    auto* logoutButton = new QPushButton(QStringLiteral("Trocar usuário"), buttonBox);
+    logoutButton->setObjectName(QStringLiteral("logoutButton"));
+    buttonLayout->addWidget(logoutButton);
+
+    sideLayout->addWidget(brand);
+    sideLayout->addWidget(userLabel_);
+    sideLayout->addWidget(nav_, 1);
+    sideLayout->addWidget(buttonBox);
+    sidebar_->hide();
+
+    stack_ = new QStackedWidget(central);
+    layout->addWidget(sidebar_);
+    layout->addWidget(stack_, 1);
+    setCentralWidget(central);
+
+    errors_ = new ErrorPresenter(statusBar(), this);
+
+    auto* identification = new IdentificationScreen(stack_);
+    stack_->addWidget(identification);
+    pages_[Screen::Identification] = identification;
+
+    connect(identification, &IdentificationScreen::userChosen, this,
+            [this](const User& user) { setCurrentUser(user); });
+    connect(nav_, &QListWidget::currentRowChanged, this, [this](int row) {
+        if (row < 0) {
+            return;
+        }
+        showScreen(static_cast<Screen>(nav_->item(row)->data(Qt::UserRole).toInt()));
+    });
+    connect(logoutButton, &QPushButton::clicked, this, [this]() { logout(); });
+
+    showScreen(Screen::Identification);
+}
+
+void MainWindow::setCurrentUser(const User& user) {
+    user_ = user;
+    userLabel_->setText(QString::fromStdString(user.name()) + QStringLiteral(" · ") +
+                        roleName(user.role()));
+    {
+        const QSignalBlocker blocker(nav_);
+        nav_->clear();
+        for (Screen screen : menuFor(user.role())) {
+            auto* item = new QListWidgetItem(screenTitle(screen));
+            item->setData(Qt::UserRole, static_cast<int>(screen));
+            nav_->addItem(item);
+        }
+    }
+    sidebar_->show();
+    nav_->setCurrentRow(0);
+}
+
+void MainWindow::logout() {
+    user_.reset();
+    {
+        const QSignalBlocker blocker(nav_);
+        nav_->clear();
+    }
+    sidebar_->hide();
+    statusBar()->clearMessage();
+    showScreen(Screen::Identification);
+}
+
+void MainWindow::showScreen(Screen screen) {
+    if (screen != Screen::Identification && (!user_ || !isAllowed(user_->role(), screen))) {
+        return;
+    }
+    auto it = pages_.find(screen);
+    if (it == pages_.end()) {
+        QWidget* page = makePlaceholderScreen(screenTitle(screen), stack_);
+        stack_->addWidget(page);
+        it = pages_.emplace(screen, page).first;
+    }
+    stack_->setCurrentWidget(it->second);
+    current_ = screen;
+}
+
+bool MainWindow::hasNavigation() const {
+    return !sidebar_->isHidden();
+}
+
+std::optional<User> MainWindow::currentUser() const {
+    return user_;
+}
+
+QStringList MainWindow::navigationTitles() const {
+    QStringList titles;
+    for (int i = 0; i < nav_->count(); ++i) {
+        titles.append(nav_->item(i)->text());
+    }
+    return titles;
+}
+
+std::optional<Screen> MainWindow::currentScreen() const {
+    return current_;
+}
+
+ErrorPresenter& MainWindow::errors() {
+    return *errors_;
+}
+
+}  // namespace mecanica360::gui
