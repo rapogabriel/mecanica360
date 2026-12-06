@@ -31,6 +31,19 @@ target_link_libraries(dataAccess PUBLIC logicaNegocio PRIVATE SQLite::SQLite3 Th
 
 add_custom_target(components DEPENDS dataAccess logicaNegocio)
 
+file(GLOB GUI_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/src/gui/*.cpp")
+if(GUI_SOURCES)
+    file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${PROJECT_ROOT}/include/gui/*.h"
+                                             "${PROJECT_ROOT}/src/gui/*.h")
+    find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+    add_library(gui SHARED ${GUI_SOURCES} ${GUI_HEADERS})
+    configure_component(gui)
+    set_target_properties(gui PROPERTIES AUTOMOC ON AUTORCC ON AUTOUIC ON
+                                         WINDOWS_EXPORT_ALL_SYMBOLS ON)
+    target_link_libraries(gui PUBLIC Qt6::Widgets logicaNegocio)
+    add_dependencies(components gui)
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Catch2 3 REQUIRED)
@@ -42,6 +55,9 @@ if(BUILD_TESTING)
         add_executable(tests_${suite_name} ${SUITE_SOURCES})
         target_link_libraries(tests_${suite_name} PRIVATE dataAccess logicaNegocio
                                                        Catch2::Catch2WithMain)
+        if(TARGET gui)
+            target_link_libraries(tests_${suite_name} PRIVATE gui)
+        endif()
         catch_discover_tests(tests_${suite_name}
             TEST_PREFIX "[${suite_name}] "
             PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
