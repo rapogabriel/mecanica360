@@ -4,6 +4,21 @@ set shell := ["bash", "-cu"]
 image_name := "qt-catch2-env"
 build_vol  := "qt-catch2-build-cache"
 
+# Tutorial de texto de commit
+como:
+  @printf "Prefixos abaixo seguido de suas funções: \n \
+  feat:     nova funcionalidade \n \
+  fix:      correção de bug\n \
+  docs:     mudança em documentação\n \
+  style:    alterações que não modificam o significado do código (Ex: formatação)\n \
+  refactor: alteração no código que não adiciona funcionalidade ou corrige bug\n \
+  perf:     mudança no código para melhorar performance\n \
+  test:     adição ou correção de testes\n \
+  build:    alterações que afetam o sistema de build ou dependências externas\n \
+  ci:       mudança nos arquivos de config e scripts de CI\n \
+  chore:    mudança fora de arquivos de código e teste (manutenção)\n\n \
+  Exemplo de uso => fix: Bug da função de fatorial com número negativo resolvido\n"
+
 # Constrói (ou reconstrói) a imagem quando o Dockerfile mudar
 docker-build:
     docker build -t {{image_name}} docker/
@@ -56,22 +71,6 @@ teste branch='all':
     cmake -S docker/ -B {{build_dir}} -G Ninja
     cmake --build {{build_dir}} --target "${TARGETS[@]}"
     ctest --test-dir {{build_dir}} -L "$LABELS" --output-on-failure
-
-# Tutorial de texto de commit
-[default]
-como:
-  @printf "Prefixos abaixo seguido de suas funções: \n \
-  feat:     nova funcionalidade \n \
-  fix:      correção de bug\n \
-  docs:     mudança em documentação\n \
-  style:    alterações que não modificam o significado do código (Ex: formatação)\n \
-  refactor: alteração no código que não adiciona funcionalidade ou corrige bug\n \
-  perf:     mudança no código para melhorar performance\n \
-  test:     adição ou correção de testes\n \
-  build:    alterações que afetam o sistema de build ou dependências externas\n \
-  ci:       mudança nos arquivos de config e scripts de CI\n \
-  chore:    mudança fora de arquivos de código e teste (manutenção)\n\n \
-  Exemplo de uso => fix: Bug da função de fatorial com número negativo resolvido\n"
 
 # Cria as pastas
 start:
