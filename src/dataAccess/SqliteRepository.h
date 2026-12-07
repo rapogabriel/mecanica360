@@ -1,6 +1,5 @@
 #pragma once
 
-#include "ComponentExport.h"
 
 #include <memory>
 #include <string>
@@ -12,7 +11,7 @@ namespace mecanica360 {
 
 /// @brief Repositório relacional com conexão e mapeamento privados (Handle-Body).
 /// @details As operações são serializadas por instância. Falhas SQLite lançam std::runtime_error.
-class M360_DATA_API SqliteRepository final : public ServiceOrderRepository {
+class SqliteRepository final : public ServiceOrderRepository {
 public:
     /// @brief Abre ou cria um banco no caminho indicado e inicializa seu esquema.
     /// @throws std::invalid_argument Se o caminho estiver vazio ou contiver byte nulo.

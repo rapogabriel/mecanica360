@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include "ComponentExport.h"
 
 #include <functional>
 #include <optional>
@@ -24,7 +23,7 @@ namespace mecanica360 {
  * um arquivo auxiliar de índice primário (mapeando ID para deslocamento em bytes)
  * para acelerar consultas e atualizações.
  */
-class M360_DATA_API FileRepository : public ServiceOrderRepository {
+class FileRepository : public ServiceOrderRepository {
 private:
     std::string dataPath_;   ///< Caminho do arquivo binário principal de dados (ex.: `"service_orders.dat"`).
     std::string indexPath_;  ///< Caminho do arquivo binário de índice primário (ex.: `"index_id.idx"`).

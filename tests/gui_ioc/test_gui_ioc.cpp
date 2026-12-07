@@ -1,16 +1,16 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QApplication>
+#include <QComboBox>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QTableWidget>
 #include <QTimer>
 
 #include "GuiViewFactory.h"
 #include "ServiceOrderApi.h"
-#include "gui/MainWindow.h"
-#include "gui/OpenOrderScreen.h"
 #include "../TemporaryDirectory.h"
 
 using namespace mecanica360;
@@ -34,23 +34,35 @@ TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[
     bool submitted = false;
     QTimer::singleShot(0, &app, [&] {
         for (auto* widget : app.topLevelWidgets()) {
-            auto* window = dynamic_cast<gui::MainWindow*>(widget);
-            if (!window) continue;
-            title = window->windowTitle();
-            window->setCurrentUser(User(7, "Mecânico", Role::Mechanic));
-            auto* form = window->findChild<gui::OpenOrderScreen*>();
-            if (!form) break;
-            auto* client = form->findChild<QSpinBox*>("clientIdEdit");
-            auto* plate = form->findChild<QLineEdit*>("plateEdit");
-            auto* diagnosis = form->findChild<QPlainTextEdit*>("diagnosisEdit");
-            auto* deadline = form->findChild<QSpinBox*>("deadlineEdit");
-            auto* submit = form->findChild<QPushButton*>("submitButton");
-            if (!client || !plate || !diagnosis || !deadline || !submit) break;
+            auto* userId = widget->findChild<QSpinBox*>("idEdit");
+            auto* name = widget->findChild<QLineEdit*>("nameEdit");
+            auto* role = widget->findChild<QComboBox*>("roleCombo");
+            auto* confirm = widget->findChild<QPushButton*>("confirmButton");
+            if (!userId || !name || !role || !confirm) continue;
+            title = widget->windowTitle();
+            userId->setValue(7);
+            name->setText("Mecânico");
+            role->setCurrentIndex(role->findData(static_cast<int>(Role::Mechanic)));
+            confirm->click();
+
+            auto* client = widget->findChild<QSpinBox*>("clientIdEdit");
+            auto* plate = widget->findChild<QLineEdit*>("plateEdit");
+            auto* diagnosis = widget->findChild<QPlainTextEdit*>("diagnosisEdit");
+            auto* deadline = widget->findChild<QSpinBox*>("deadlineEdit");
+            auto* addPart = widget->findChild<QPushButton*>("addPartButton");
+            auto* parts = widget->findChild<QTableWidget*>("partsTable");
+            auto* submit = widget->findChild<QPushButton*>("submitButton");
+            if (!client || !plate || !diagnosis || !deadline || !addPart || !parts || !submit) break;
             client->setValue(42);
             plate->setText("ABC1D23");
             diagnosis->setPlainText("Freios");
             deadline->setValue(3);
-            form->addPartRow("Pastilha", 2);
+            addPart->click();
+            auto* description = parts->item(0, 0);
+            auto* quantity = qobject_cast<QSpinBox*>(parts->cellWidget(0, 1));
+            if (!description || !quantity) break;
+            description->setText("Pastilha");
+            quantity->setValue(2);
             submit->click();
             submitted = true;
             break;

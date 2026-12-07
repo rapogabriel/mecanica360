@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include "ComponentExport.h"
 
 #include "IServiceOrderService.h"
 
@@ -32,7 +31,7 @@ namespace mecanica360 {
  * permissão, validade dos dados, existência da ordem, visibilidade e estado.
  * Exceções são reservadas a violações de contrato do domínio ou do repositório.
  */
-class M360_BUSINESS_API ServiceOrderService : public IServiceOrderService {
+class ServiceOrderService : public IServiceOrderService {
 public:
     /**
      * @brief Constrói o serviço associado a um repositório de ordens de serviço.

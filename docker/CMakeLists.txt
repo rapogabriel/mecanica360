@@ -12,13 +12,16 @@ find_package(Threads REQUIRED)
 
 function(configure_component target)
     target_include_directories(${target} PUBLIC "${PROJECT_ROOT}/include")
-    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(${target} PRIVATE
+        $<$<CXX_COMPILER_ID:MSVC>:/W4>
+        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>)
+    set_target_properties(${target} PROPERTIES
+        CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 endfunction()
 
 file(GLOB BUSINESS_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/src/logicaNegocio/*.cpp")
 add_library(logicaNegocio SHARED ${BUSINESS_SOURCES})
 configure_component(logicaNegocio)
-set_target_properties(logicaNegocio PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 target_link_libraries(logicaNegocio PRIVATE Threads::Threads)
 
 option(M360_BUSINESS_ONLY "Build and test the business module without SQLite or Qt" OFF)
@@ -33,7 +36,8 @@ if(M360_BUSINESS_ONLY)
             "${PROJECT_ROOT}/tests/unit/test_value_classes.cpp"
             "${PROJECT_ROOT}/tests/integration/test_service_construction.cpp"
             "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp")
-        target_compile_definitions(tests_business PRIVATE dataAccess_EXPORTS)
+        target_compile_definitions(tests_business PRIVATE M360_BUSINESS_ONLY)
+        target_include_directories(tests_business PRIVATE "${PROJECT_ROOT}/src/dataAccess")
         target_link_libraries(tests_business PRIVATE logicaNegocio Threads::Threads Catch2::Catch2WithMain)
         catch_discover_tests(tests_business)
     endif()
@@ -41,12 +45,17 @@ if(M360_BUSINESS_ONLY)
 endif()
 
 find_package(SQLite3 3.37 REQUIRED)
-file(GLOB DATA_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/src/dataAccess/*.cpp")
-add_library(dataAccess SHARED ${DATA_SOURCES})
+add_library(data_implementations OBJECT
+    "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp"
+    "${PROJECT_ROOT}/src/dataAccess/FileRepository.cpp"
+    "${PROJECT_ROOT}/src/dataAccess/SqliteRepository.cpp")
+configure_component(data_implementations)
+set_target_properties(data_implementations PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(data_implementations PRIVATE logicaNegocio SQLite::SQLite3 Threads::Threads)
+
+add_library(dataAccess SHARED "${PROJECT_ROOT}/src/dataAccess/RepositoryFactory.cpp")
 configure_component(dataAccess)
-set_target_properties(dataAccess PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
-# Persistência reutiliza os tipos de valor e a OS existentes do domínio.
-target_link_libraries(dataAccess PUBLIC logicaNegocio PRIVATE SQLite::SQLite3 Threads::Threads)
+target_link_libraries(dataAccess PUBLIC logicaNegocio PRIVATE data_implementations)
 
 add_custom_target(components DEPENDS dataAccess logicaNegocio)
 
@@ -56,13 +65,16 @@ if(GUI_SOURCES)
     file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/include/gui/*.h"
                                              "${M360_GUI_SOURCE_ROOT}/src/gui/*.h")
     find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-    add_library(gui SHARED ${GUI_SOURCES} ${GUI_HEADERS}
-        "${PROJECT_ROOT}/src/presentation/QtViewFactory.cpp")
+    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS})
+    configure_component(gui_widgets)
+    target_include_directories(gui_widgets PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
+    set_target_properties(gui_widgets PROPERTIES
+        AUTOMOC ON AUTORCC ON AUTOUIC ON POSITION_INDEPENDENT_CODE ON)
+    target_link_libraries(gui_widgets PUBLIC Qt6::Widgets logicaNegocio)
+
+    add_library(gui SHARED "${PROJECT_ROOT}/src/presentation/QtViewFactory.cpp")
     configure_component(gui)
-    target_include_directories(gui PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
-    set_target_properties(gui PROPERTIES AUTOMOC ON AUTORCC ON AUTOUIC ON
-                                         WINDOWS_EXPORT_ALL_SYMBOLS ON)
-    target_link_libraries(gui PUBLIC Qt6::Widgets logicaNegocio)
+    target_link_libraries(gui PUBLIC logicaNegocio PRIVATE gui_widgets)
     add_dependencies(components gui)
 endif()
 
@@ -77,12 +89,9 @@ if(BUILD_TESTING)
     function(add_test_suite suite_name)
         file(GLOB_RECURSE SUITE_SOURCES CONFIGURE_DEPENDS
             "${PROJECT_ROOT}/tests/${suite_name}/*.cpp")
+        list(REMOVE_ITEM SUITE_SOURCES "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
         add_executable(tests_${suite_name} ${SUITE_SOURCES})
-        target_link_libraries(tests_${suite_name} PRIVATE dataAccess logicaNegocio
-                                                       Catch2::Catch2WithMain)
-        if(TARGET gui)
-            target_link_libraries(tests_${suite_name} PRIVATE gui)
-        endif()
+        target_link_libraries(tests_${suite_name} PRIVATE logicaNegocio Catch2::Catch2WithMain)
         catch_discover_tests(tests_${suite_name}
             TEST_PREFIX "[${suite_name}] "
             PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -91,14 +100,36 @@ if(BUILD_TESTING)
     add_test_suite(unit)
     add_test_suite(func)
     add_test_suite(integration)
-    target_link_libraries(tests_integration PRIVATE Threads::Threads)
+    add_executable(tests_public_api "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
+    target_link_libraries(tests_public_api PRIVATE dataAccess logicaNegocio Catch2::Catch2WithMain)
+    catch_discover_tests(tests_public_api TEST_PREFIX "[api] " PROPERTIES LABELS integration)
+    add_dependencies(tests_integration tests_public_api)
+    target_link_libraries(tests_integration PRIVATE dataAccess Threads::Threads)
+    target_link_libraries(tests_func PRIVATE dataAccess)
+    target_include_directories(tests_unit PRIVATE "${PROJECT_ROOT}/src/dataAccess")
+    target_link_libraries(tests_unit PRIVATE data_implementations SQLite::SQLite3 Threads::Threads)
+
     if(TARGET gui)
+        target_link_libraries(tests_unit PRIVATE gui_widgets)
+        target_link_libraries(tests_func PRIVATE gui_widgets)
         add_executable(tests_gui_ioc "${PROJECT_ROOT}/tests/gui_ioc/test_gui_ioc.cpp")
-        target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Catch2::Catch2WithMain)
+        target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Qt6::Widgets Catch2::Catch2WithMain)
         catch_discover_tests(tests_gui_ioc PROPERTIES LABELS "gui;integration"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+        add_dependencies(tests_integration tests_gui_ioc)
+        set(gui_export_argument "-DGUI=$<TARGET_FILE:gui>")
     endif()
-    target_link_libraries(tests_unit PRIVATE SQLite::SQLite3)
+
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_NM)
+        add_test(NAME "[integration] símbolos públicos" COMMAND "${CMAKE_COMMAND}"
+            "-DNM=${CMAKE_NM}"
+            "-DDATA=$<TARGET_FILE:dataAccess>"
+            "-DBUSINESS=$<TARGET_FILE:logicaNegocio>"
+            ${gui_export_argument}
+            -P "${PROJECT_ROOT}/tests/integration/check_exports.cmake")
+        set_tests_properties("[integration] símbolos públicos" PROPERTIES LABELS integration)
+    endif()
+
     add_dependencies(tests_integration app)
     add_test(NAME "[integration] app convencional" COMMAND "${CMAKE_COMMAND}"
         "-DAPP=$<TARGET_FILE:app>" -P "${PROJECT_ROOT}/tests/integration/test_app.cmake")

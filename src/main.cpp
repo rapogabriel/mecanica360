@@ -1,14 +1,9 @@
 #include <iostream>
-#include <memory>
 #include <span>
 #include <stdexcept>
 #include <string_view>
 
-#include "AppConfig.h"
-#include "FakeRepository.h"
-#include "FileRepository.hpp"
-#include "ServiceOrderService.h"
-#include "SqliteRepository.h"
+#include "ServiceOrderApi.h"
 #include "presentation/Console.h"
 
 int main(int argc, char** argv) {
@@ -37,20 +32,9 @@ int main(int argc, char** argv) {
         AppConfig::instance().configure(std::move(settings));
         const auto configured = AppConfig::instance().snapshot();
 
-        std::unique_ptr<ServiceOrderRepository> repository;
-        switch (configured.repository) {
-            case RepositoryKind::File:
-                repository = std::make_unique<FileRepository>(configured.dataPath, configured.indexPath);
-                break;
-            case RepositoryKind::Sqlite:
-                repository = std::make_unique<SqliteRepository>(configured.sqlitePath);
-                break;
-            case RepositoryKind::Memory:
-                repository = std::make_unique<FakeRepository>();
-                break;
-        }
-        ServiceOrderService service(*repository);
-        return runConsole(service, args);
+        auto repository = defaultRepositoryFactory().create(configured);
+        auto service = defaultServiceFactory().create(*repository);
+        return runConsole(*service, args);
     } catch (const std::invalid_argument& error) {
         std::cerr << error.what() << '\n';
         return 2;
