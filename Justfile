@@ -47,7 +47,7 @@ teste branch='all':
     case "{{branch}}" in
         all)
             TARGETS=(tests_unit tests_func tests_integration)
-            LABELS="^(unit|func|integration)$"
+            LABELS="^(unit|func|integration|gui)$"
             ;;
         develop)
             TARGETS=(tests_unit tests_func)
@@ -55,16 +55,16 @@ teste branch='all':
             ;;
         staging)
             TARGETS=(tests_func tests_integration)
-            LABELS="^(func|integration)$"
+            LABELS="^(func|integration|gui)$"
             ;;
         main)
             TARGETS=(tests_integration)
-            LABELS="^integration$"
+            LABELS="^(integration|gui)$"
             ;;
         *)
             echo "Branch '{{branch}}' nao mapeada; executando todas as suites."
             TARGETS=(tests_unit tests_func tests_integration)
-            LABELS="^(unit|func|integration)$"
+            LABELS="^(unit|func|integration|gui)$"
             ;;
     esac
 
