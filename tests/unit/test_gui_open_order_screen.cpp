@@ -146,3 +146,51 @@ TEST_CASE("Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem se
     REQUIRE(table->rowCount() == 1);
     REQUIRE((screen.collect().parts.empty()));
 }
+
+TEST_CASE("Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico",
+          "[gui][open-order]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    gateway.openResult = 15;
+    ErrorPresenter errors(nullptr);
+    OpenOrderScreen screen(gateway, errors);
+    screen.setUser(User(7, "Carlos", Role::Mechanic));
+    fillForm(screen);
+    QString shown;
+    QObject::connect(&errors, &ErrorPresenter::errorShown, &errors,
+                     [&shown](const QString& message) { shown = message; });
+
+    SECTION("codigo do cliente zerado") {
+        screen.findChild<QSpinBox*>(QStringLiteral("clientIdEdit"))->setValue(0);
+    }
+    SECTION("placa so com espacos") {
+        screen.findChild<QLineEdit*>(QStringLiteral("plateEdit"))->setText(QStringLiteral("   "));
+    }
+    SECTION("modelo vazio") {
+        screen.findChild<QLineEdit*>(QStringLiteral("modelEdit"))->clear();
+    }
+    SECTION("diagnostico vazio") {
+        screen.findChild<QPlainTextEdit*>(QStringLiteral("diagnosisEdit"))->clear();
+    }
+
+    screen.findChild<QPushButton*>(QStringLiteral("submitButton"))->click();
+
+    REQUIRE((gateway.openCalls == 0));
+    REQUIRE((shown == QStringLiteral("Os dados informados são inválidos ou estão incompletos.")));
+    REQUIRE(screen.findChild<QTableWidget*>(QStringLiteral("partsTable"))->rowCount() == 1);
+}
+
+TEST_CASE("Abrir OS: sem pecas o formulario segue para o servico, que decide", "[gui][open-order]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    gateway.openResult = std::unexpected(OrderError::InvalidData);
+    ErrorPresenter errors(nullptr);
+    OpenOrderScreen screen(gateway, errors);
+    screen.setUser(User(7, "Carlos", Role::Mechanic));
+    fillForm(screen);
+    screen.findChild<QTableWidget*>(QStringLiteral("partsTable"))->setRowCount(0);
+
+    screen.findChild<QPushButton*>(QStringLiteral("submitButton"))->click();
+
+    REQUIRE((gateway.openCalls == 1));
+}

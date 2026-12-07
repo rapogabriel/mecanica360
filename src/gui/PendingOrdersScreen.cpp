@@ -155,6 +155,7 @@ void PendingOrdersScreen::rejectSelected() {
     const auto result = gateway_.rejectDueLackOfStock(*user_, orderId);
     if (!result) {
         errors_.show(result.error());
+        refresh();  // a OS pode ter mudado de estado: evita manter uma linha obsoleta
         return;
     }
     emit orderRejected(orderId);
