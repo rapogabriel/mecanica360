@@ -11,7 +11,7 @@ TEST_CASE("AppConfig tem instancia unica e padroes explicitos", "[config]") {
     static_assert(!std::is_copy_assignable_v<AppConfig>);
     CHECK(&AppConfig::instance() == &AppConfig::instance());
     const ApplicationSettings defaults;
-    CHECK(defaults.repository == RepositoryKind::File);
+    CHECK(defaults.repository == RepositoryKind::Sqlite);
     CHECK(defaults.sqlitePath == "mecanica360.db");
     CHECK(defaults.brand == "Mecânica360");
 }

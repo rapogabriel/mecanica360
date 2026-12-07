@@ -80,7 +80,7 @@ public:
 
 }  // namespace
 
-TEST_CASE("Fabricas da API criam repositorios em memoria, arquivo e SQLite", "[api][factory]") {
+TEST_CASE("Fabricas da API criam repositorios em memoria e SQLite", "[api][factory]") {
     static_assert(std::has_virtual_destructor_v<IServiceOrderService>);
     static_assert(std::has_virtual_destructor_v<ServiceOrderRepository>);
     static_assert(std::has_virtual_destructor_v<IServiceOrderView>);
@@ -88,11 +88,8 @@ TEST_CASE("Fabricas da API criam repositorios em memoria, arquivo e SQLite", "[a
 
     fx::TemporaryDirectory dir;
     ApplicationSettings settings;
-    settings.dataPath = (dir.path / "orders.dat").string();
-    settings.indexPath = (dir.path / "orders.index").string();
     settings.sqlitePath = (dir.path / "orders.sqlite").string();
     SECTION("Memória") { settings.repository = RepositoryKind::Memory; }
-    SECTION("Arquivo") { settings.repository = RepositoryKind::File; }
     SECTION("SQLite") { settings.repository = RepositoryKind::Sqlite; }
     int id;
     {
@@ -107,6 +104,34 @@ TEST_CASE("Fabricas da API criam repositorios em memoria, arquivo e SQLite", "[a
     }
     auto reopened = defaultRepositoryFactory().create(settings);
     CHECK(reopened->findById(id).has_value() == (settings.repository != RepositoryKind::Memory));
+}
+
+TEST_CASE("Fabrica padrão persiste em SQLite sem selecionar um backend", "[api][factory]") {
+    fx::TemporaryDirectory dir;
+    ApplicationSettings settings;
+    settings.sqlitePath = (dir.path / "default.sqlite").string();
+    int id;
+    {
+        auto repository = defaultRepositoryFactory().create(settings);
+        auto service = defaultServiceFactory().create(*repository);
+        const auto opened = service->openSO(mechanic, opening());
+        REQUIRE(opened);
+        id = *opened;
+    }
+    REQUIRE(std::filesystem::is_regular_file(settings.sqlitePath));
+    auto reopened = defaultRepositoryFactory().create(settings);
+    const auto order = reopened->findById(id);
+    REQUIRE(order);
+    CHECK(order->clientId() == opening().clientId);
+}
+
+TEST_CASE("Fabrica padrão rejeita o valor legado do backend de arquivo", "[api][factory]") {
+    fx::TemporaryDirectory dir;
+    ApplicationSettings settings;
+    settings.repository = static_cast<RepositoryKind>(0);
+    settings.sqlitePath = (dir.path / "orders.sqlite").string();
+    CHECK_THROWS_AS(defaultRepositoryFactory().create(settings), std::invalid_argument);
+    CHECK_FALSE(std::filesystem::exists(settings.sqlitePath));
 }
 
 TEST_CASE("Fabrica padrao rejeita repositorio desconhecido", "[api][factory]") {
@@ -302,9 +327,8 @@ TEST_CASE("IoC valida a configuracao e exige uma apresentacao", "[api][ioc]") {
 
 TEST_CASE("IoC delega a validação da persistência à fábrica fornecida", "[api][ioc][audit]") {
     ApplicationSettings settings;
-    settings.repository = RepositoryKind::File;
-    settings.dataPath.clear();
-    settings.indexPath.clear();
+    settings.repository = RepositoryKind::Sqlite;
+    settings.sqlitePath.clear();
     const CustomRepositoryFactory custom;
     const TestViewFactory view;
     CHECK(runApplication(view, settings, custom) == 42);
