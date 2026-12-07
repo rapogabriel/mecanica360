@@ -3,6 +3,7 @@
 #include <memory>
 
 #include "ComponentExport.h"
+#include "ServiceRules.h"
 
 namespace mecanica360 {
 
@@ -24,5 +25,9 @@ protected:
 
 /// @brief Fábrica do serviço com as regras padrão. A referência tem duração de processo.
 M360_BUSINESS_API const IServiceFactory& defaultServiceFactory();
+
+/// @brief Cria a fábrica do serviço padrão com regras fornecidas pelo cliente.
+/// @details Os serviços compartilham a posse das regras com a fábrica.
+M360_BUSINESS_API std::unique_ptr<IServiceFactory> makeServiceFactory(ServiceRules rules);
 
 }  // namespace mecanica360

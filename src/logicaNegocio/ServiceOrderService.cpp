@@ -9,6 +9,7 @@
 #include <cctype>
 #include <cmath>
 #include <string>
+#include <utility>
 
 namespace mecanica360 {
 
@@ -88,26 +89,58 @@ bool canSee(const User& user, const ServiceOrder& so) {
 
 }  // namespace
 
-ServiceOrderService::ServiceOrderService(ServiceOrderRepository& repository)
-    : repository_(repository) {}
+ServiceOrderService::ServiceOrderService(ServiceOrderRepository& repository, ServiceRules rules)
+    : repository_(repository), rules_(std::move(rules)) {}
+
+bool ServiceOrderService::allows(const User& user, Operation operation, bool defaultAllowed) const {
+    return rules_.accessPolicy ? rules_.accessPolicy->allows(user, operation) : defaultAllowed;
+}
+
+std::vector<ServiceOrder> ServiceOrderService::filterVisibility(
+    const User& user, std::vector<ServiceOrder> orders) const {
+    if (rules_.accessPolicy) {
+        std::erase_if(orders, [&](const ServiceOrder& order) {
+            return !rules_.accessPolicy->canView(user, order);
+        });
+    }
+    return orders;
+}
 
 std::expected<int, OrderError> ServiceOrderService::openSO(const User& user,
                                                            const OpeningData& data) {
-    if (user.role() != Role::Mechanic) return std::unexpected(OrderError::AcessDenied);
-    if (!validOpening(data)) return std::unexpected(OrderError::InvalidData);
+    if (!allows(user, Operation::Open, user.role() == Role::Mechanic)) {
+        return std::unexpected(OrderError::AcessDenied);
+    }
+    if (rules_.openingValidator) {
+        if (const auto result = rules_.openingValidator->validate(data); !result) {
+            return std::unexpected(result.error());
+        }
+    } else if (!validOpening(data)) {
+        return std::unexpected(OrderError::InvalidData);
+    }
     return repository_.insert(ServiceOrder{data, user.id()});
 }
 
 std::expected<std::vector<ServiceOrder>, OrderError> ServiceOrderService::searchNewSO(
     const User& user) {
-    if (user.role() != Role::Stockroom) return std::unexpected(OrderError::AcessDenied);
-    return repository_.listByState(OrderStatus::PendingBudget);
+    if (!allows(user, Operation::ListPending, user.role() == Role::Stockroom)) {
+        return std::unexpected(OrderError::AcessDenied);
+    }
+    return filterVisibility(user, repository_.listByState(OrderStatus::PendingBudget));
 }
 
 std::expected<void, OrderError> ServiceOrderService::sendBudget(const User& user, int soId,
                                                                 const Budget& budget) {
-    if (user.role() != Role::Stockroom) return std::unexpected(OrderError::AcessDenied);
-    if (!validBudget(budget)) return std::unexpected(OrderError::InvalidData);
+    if (!allows(user, Operation::SendBudget, user.role() == Role::Stockroom)) {
+        return std::unexpected(OrderError::AcessDenied);
+    }
+    if (rules_.budgetValidator) {
+        if (const auto result = rules_.budgetValidator->validate(budget); !result) {
+            return std::unexpected(result.error());
+        }
+    } else if (!validBudget(budget)) {
+        return std::unexpected(OrderError::InvalidData);
+    }
 
     auto found = repository_.findById(soId);
     if (!found) return std::unexpected(OrderError::ServiceOrderNotFound);
@@ -127,7 +160,9 @@ std::expected<void, OrderError> ServiceOrderService::sendBudget(const User& user
 
 std::expected<void, OrderError> ServiceOrderService::rejectDueLackOfStock(const User& user,
                                                                            int soId) {
-    if (user.role() != Role::Stockroom) return std::unexpected(OrderError::AcessDenied);
+    if (!allows(user, Operation::RejectLackOfStock, user.role() == Role::Stockroom)) {
+        return std::unexpected(OrderError::AcessDenied);
+    }
 
     auto found = repository_.findById(soId);
     if (!found) return std::unexpected(OrderError::ServiceOrderNotFound);
@@ -147,7 +182,10 @@ std::expected<ServiceOrder, OrderError> ServiceOrderService::checkSOById(const U
                                                                          int soId) {
     auto found = repository_.findById(soId);
     if (!found) return std::unexpected(OrderError::ServiceOrderNotFound);
-    if (!canSee(user, *found)) return std::unexpected(OrderError::AcessDenied);
+    const bool visible = rules_.accessPolicy
+        ? rules_.accessPolicy->allows(user, Operation::Find) && rules_.accessPolicy->canView(user, *found)
+        : canSee(user, *found);
+    if (!visible) return std::unexpected(OrderError::AcessDenied);
     return *found;
 }
 
@@ -158,6 +196,12 @@ std::expected<ServiceOrder, OrderError> ServiceOrderService::checkSO(const User&
 
 std::expected<std::vector<ServiceOrder>, OrderError> ServiceOrderService::checkSO(
     const User& user) {
+    if (rules_.accessPolicy) {
+        if (!rules_.accessPolicy->allows(user, Operation::List)) {
+            return std::unexpected(OrderError::AcessDenied);
+        }
+        return filterVisibility(user, repository_.listAll());
+    }
     switch (user.role()) {
         case Role::Manager:
             return repository_.listAll();
@@ -178,8 +222,10 @@ std::expected<std::vector<ServiceOrder>, OrderError> ServiceOrderService::checkS
 
 std::expected<std::vector<ServiceOrder>, OrderError>
 ServiceOrderService::listRejectedDueLackOfStock(const User& user) {
-    if (user.role() != Role::Manager) return std::unexpected(OrderError::AcessDenied);
-    return repository_.listByState(OrderStatus::RejectedLackOfStock);
+    if (!allows(user, Operation::ListRejected, user.role() == Role::Manager)) {
+        return std::unexpected(OrderError::AcessDenied);
+    }
+    return filterVisibility(user, repository_.listByState(OrderStatus::RejectedLackOfStock));
 }
 
 }  // namespace mecanica360

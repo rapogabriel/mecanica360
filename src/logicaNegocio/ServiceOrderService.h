@@ -7,6 +7,7 @@
 
 
 #include "IServiceOrderService.h"
+#include "ServiceRules.h"
 
 #include <expected>
 #include <vector>
@@ -38,7 +39,7 @@ public:
      *
      * @param repository Referência ao repositório concreto que armazenará as ordens.
      */
-    explicit ServiceOrderService(ServiceOrderRepository& repository);
+    ServiceOrderService(ServiceOrderRepository& repository, ServiceRules rules);
 
     std::expected<int, OrderError> openSO(const User& user, const OpeningData& data) override;
 
@@ -58,7 +59,11 @@ public:
     std::expected<std::vector<ServiceOrder>, OrderError> listRejectedDueLackOfStock(
         const User& user) override;
 private:
+    bool allows(const User& user, Operation operation, bool defaultAllowed) const;
+    std::vector<ServiceOrder> filterVisibility(const User& user, std::vector<ServiceOrder> orders) const;
+
     ServiceOrderRepository& repository_;
+    ServiceRules rules_;
 };
 
 }  // namespace mecanica360
