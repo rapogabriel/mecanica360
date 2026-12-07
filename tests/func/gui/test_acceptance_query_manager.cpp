@@ -463,7 +463,7 @@ SCENARIO("Operações negadas pelo serviço aparecem como mensagem em português
 
             THEN("o acesso é negado e nenhuma OS nova é criada") {
                 REQUIRE((spy.last == deniedMessage()));
-                REQUIRE((world.repository.listAll().size() == 2U));
+                REQUIRE((world.repository->listAll().size() == 2U));
             }
         }
     }
@@ -494,7 +494,7 @@ SCENARIO("Recusar uma OS que deixou de aguardar orçamento mostra erro de transi
 
             THEN("a GUI mostra o erro de transição inválida e a OS continua aguardando aceite") {
                 REQUIRE((spy.last == invalidTransitionMessage()));
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::PendingAcceptance));
             }
@@ -523,7 +523,7 @@ SCENARIO("Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de t
             THEN("a janela mostra o erro, permanece na tela e a OS continua recusada") {
                 REQUIRE((window.statusBar()->currentMessage() == invalidTransitionMessage()));
                 REQUIRE((window.currentScreen() == Screen::SendBudget));
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::RejectedLackOfStock));
                 REQUIRE_FALSE(stored->budget().has_value());
