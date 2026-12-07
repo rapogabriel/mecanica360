@@ -57,6 +57,10 @@ include(CTest)
 if(BUILD_TESTING)
     include(Catch)
 
+    # QtTest só para os testes de aceitação da GUI (tests/func): simula cliques e digitação.
+    # Não é dependência da biblioteca de produção (project_lib).
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+
     # Biblioteca auxiliar de testes (contém o FakeRepository, se existir)
     add_library(test_support INTERFACE)
     if(EXISTS "${FAKE_REPO_SOURCE}")
@@ -78,6 +82,9 @@ if(BUILD_TESTING)
                 test_support
                 Catch2::Catch2WithMain
             )
+            if(suite_name STREQUAL "func")
+                target_link_libraries(tests_${suite_name} PRIVATE Qt6::Test)
+            endif()
             catch_discover_tests(tests_${suite_name}
                 TEST_PREFIX "[${suite_name}] "
                 PROPERTIES LABELS "${suite_name}"
