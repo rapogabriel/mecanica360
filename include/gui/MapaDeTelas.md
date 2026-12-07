@@ -2,10 +2,14 @@
 
 @brief Mapa operação → tela → perfil, fluxo de navegação, interface `OrderGateway` e regra de exibição de erros.
 
-> **Status:** em revisão (issues #64 e #73), aguardando aprovação do grupo.
+> **Status:** em revisão (issues #64 e #73), aguardando validação do grupo.
 > Este documento não contém código Qt. A identidade visual (tema escuro com o laranja da logo)
 > está em `include/gui/Theme.h`; os nomes de telas, perfis e as regras de menu seguem
 > `include/gui/NavigationMap.h` e `src/gui/NavigationMap.cpp`.
+>
+> **Decisão de implementação:** a busca direta por número da OS na T4 (`checkSOById`) foi
+> decidida e implementada pela responsável pela GUI. A validação coletiva dessa decisão continua
+> sendo uma etapa de revisão do grupo.
 
 @section gui_escopo 1. Escopo
 
@@ -41,7 +45,7 @@ Só existem telas com operação correspondente. Ficam **fora** do escopo, por n
 | `sendBudget` | T3 Enviar orçamento (a partir de T2) | Almoxarife |
 | `rejectDueLackOfStock` | Ação "Recusar por falta de estoque" em T2, com confirmação | Almoxarife |
 | `checkSO` | T4 Ordens de serviço (listagem) | Mecânico, Cliente, Gerente |
-| `checkSOById` | T5 Detalhe da OS (dados, orçamento, histórico). Chamada internamente ao abrir a OS selecionada em T4 ou T6; na versão atual a tela não tem campo de busca (ver 5.1) | Mecânico, Cliente, Gerente |
+| `checkSOById` | T4 (campo "Número da OS" e botão "Buscar OS", ver 5.2) e T5 Detalhe da OS (dados, orçamento, histórico). Também chamada ao abrir a OS selecionada em T4 ou T6 | Mecânico, Cliente, Gerente |
 | `listRejectedDueLackOfStock` | T6 OS recusadas por falta de estoque | Gerente |
 
 Observações:
@@ -50,6 +54,8 @@ Observações:
   A GUI não exibe a entrada de menu, mas **a decisão de acesso continua sendo do serviço**.
 - A visibilidade das OS em T4/T5 (Gerente: todas; Cliente: próprias não recusadas;
   Mecânico: as que abriu) é aplicada pelo serviço. A GUI apenas exibe o resultado.
+- A busca por número na T4 também respeita a visibilidade: `AcessDenied` e `ServiceOrderNotFound`
+  são devolvidos pelo serviço e apenas apresentados.
 - T5 exibe o `StatusHistory` (estado anterior, novo, responsável, instante).
 
 @section gui_menu 4. Telas por perfil: menu lateral e navegação
@@ -83,7 +89,7 @@ digraph nav {
   T0 -> T2 [label="Almoxarife"];
   T0 -> T4 [label="Cliente / Gerente"];
   T2 -> T3 [label="selecionar"]; T3 -> T2 [label="enviado / cancelar"];
-  T4 -> T5 [label="ver detalhes"]; T6 -> T5 [label="ver detalhes"];
+  T4 -> T5 [label="ver detalhes / buscar por número"]; T6 -> T5 [label="ver detalhes"];
   T5 -> T4 [label="voltar (origem T4)", style=dashed];
   T5 -> T6 [label="voltar (origem T6)", style=dashed];
 }
@@ -101,16 +107,28 @@ Regras:
 
 @subsection gui_t5 5.1 Comportamento da T5 (Detalhe da OS)
 
-- A T5 recebe uma OS **já selecionada** em T4 ou T6, por "Ver detalhes" ou duplo clique na linha.
-  A janela principal registra a tela de origem e a abre em seguida.
-- Ao abrir, a tela chama `checkSOById` com o usuário atual e o identificador da OS selecionada.
-  Essa chamada é interna: na versão atual **não existe campo para digitar ou pesquisar um número
-  de OS** na T5 nem na T4. O serviço permite a consulta por identificador (`checkSOById`); incluir
-  ou não essa busca na interface é uma decisão ainda em aberto (issue #71).
+- A T5 recebe uma OS já localizada: selecionada em T4 ou T6, por "Ver detalhes" ou duplo clique
+  na linha, ou encontrada pela busca por número da T4 (5.2). A janela principal registra a tela
+  de origem e a abre em seguida.
+- Ao abrir, a tela chama `checkSOById` com o usuário atual e o identificador da OS.
 - A T5 não consta do menu lateral de nenhum perfil e é somente leitura.
 - Sem usuário definido, a tela mostra o erro `AcessDenied`; se o serviço devolver erro, o
   conteúdo anterior é limpo e a mensagem correspondente é exibida (seção 7).
 - "Voltar" devolve o usuário à tela de origem (T4 ou T6).
+
+@subsection gui_t4_busca 5.2 Busca por número da OS na T4
+
+A T4 tem o campo "Número da OS" e o botão "Buscar OS" (a tecla Enter no campo faz o mesmo).
+
+1. A entrada é validada antes de chamar o serviço: campo vazio, espaços em branco, texto não
+   numérico, zero, negativo ou fora do intervalo de `int` mostram `InvalidData`; o serviço não
+   é chamado.
+2. Com entrada válida, a tela chama `checkSOById` com o usuário atual.
+3. Se a OS for localizada, a T4 emite o mesmo pedido de detalhe usado pelo botão "Ver detalhes"
+   e a T5 mostra estado e histórico (o fluxo de detalhe não é duplicado).
+4. Se o serviço devolver `AcessDenied` ou `ServiceOrderNotFound` (ou outro erro do contrato), a
+   mensagem é exibida, a tela permanece na T4, nenhuma linha fica selecionada e a listagem
+   original continua funcional.
 
 @section gui_gateway 6. Interface `OrderGateway`
 
@@ -147,9 +165,11 @@ sucesso usam `ErrorPresenter::showInfo`. Textos em vigor (a validar pelo grupo):
 | `ServiceOrderNotFound` | Nenhuma ordem de serviço encontrada com esse número. |
 | `InvalidTransition` | Esta ordem não pode mudar para o estado solicitado. |
 
-A validação de campos obrigatórios antes da chamada é permitida na GUI (campos vazios), mas
-ainda não está implementada: hoje os campos vazios seguem para o serviço, que continua sendo a
-autoridade. O `InvalidData` retornado por ele é sempre exibido.
+A GUI faz uma validação mínima antes de chamar o serviço, só de campos obrigatórios ou mal
+formados: na abertura de OS (T1: código do cliente, placa, modelo e diagnóstico) e no número
+digitado na busca da T4 (5.2). Nesses casos exibe `InvalidData` sem chamar o serviço. O serviço
+continua sendo a autoridade: o `InvalidData` e os demais erros que ele devolver são sempre
+exibidos.
 
 @section gui_aprov 8. Aprovação
 
