@@ -16,8 +16,6 @@
 
 namespace mecanica360 {
 
-    static size_t batchSize = 20;
-
     FileRepository::FileRepository(const std::string& dataPath, const std::string& indexPath)
         : dataPath_(std::filesystem::weakly_canonical(dataPath).string()),
           indexPath_(std::filesystem::weakly_canonical(indexPath).string()) {}
@@ -27,22 +25,55 @@ namespace mecanica360 {
     namespace fs = std::filesystem;
     using Index = std::vector<FileRepository::IndexTuple>;
 
-    Index readIndex(const fs::path& path) {
+    std::ifstream openIndex(const fs::path& path) {
         if (!fs::exists(fs::symlink_status(path))) return {};
         if (!fs::is_regular_file(path)) throw std::runtime_error("Índice binário inválido");
-        const auto size = fs::file_size(path);
-        if (size % sizeof(FileRepository::IndexTuple) != 0 ||
-            size > static_cast<std::uintmax_t>(std::numeric_limits<std::streamsize>::max())) {
-            throw std::runtime_error("Índice binário truncado ou muito grande");
-        }
-        Index entries(size / sizeof(FileRepository::IndexTuple));
+
         std::ifstream input;
         input.exceptions(std::ios::failbit | std::ios::badbit);
-        input.open(path, std::ios::binary);
+        input.open(path, std::ios::binary | std::ios::ate);
+        return input;
+    }
+
+    std::streamsize indexSize(std::ifstream& input) {
+        if (!input.is_open()) return 0;
+        const auto size = static_cast<std::streamoff>(input.tellg());
+        if (size < 0 || size > std::numeric_limits<std::streamsize>::max() ||
+            size % sizeof(FileRepository::IndexTuple) != 0) {
+            throw std::runtime_error("Índice binário truncado ou muito grande");
+        }
+        input.seekg(0);
+        return static_cast<std::streamsize>(size);
+    }
+
+    Index readIndex(const fs::path& path) {
+        auto input = openIndex(path);
+        const auto size = indexSize(input);
+        Index entries(size / sizeof(FileRepository::IndexTuple));
         if (size != 0) {
-            input.read(reinterpret_cast<char*>(entries.data()), static_cast<std::streamsize>(size));
+            input.read(reinterpret_cast<char*>(entries.data()), size);
         }
         return entries;
+    }
+
+    ServiceOrder readOrder(std::ifstream& data, FileRepository::IndexTuple entry, int expectedId) {
+        if (entry.id != expectedId || entry.offset < 0) {
+            throw std::runtime_error("Entrada inválida no índice binário");
+        }
+        data.seekg(entry.offset);
+        ServiceOrder order;
+        order.deserialize(data);
+        if (order.id() != expectedId) {
+            throw std::runtime_error("Ordem binária divergente do índice");
+        }
+        return order;
+    }
+
+    std::ifstream openRecords(const fs::path& path) {
+        std::ifstream data;
+        data.exceptions(std::ios::failbit | std::ios::badbit);
+        data.open(path, std::ios::binary);
+        return data;
     }
 
     int nextId(const Index& index) {
@@ -125,8 +156,6 @@ namespace mecanica360 {
 
     }  // namespace
 
-    int FileRepository::creatNextId() const { return nextId(readIndex(indexPath_)); }
-
     int FileRepository::insert(ServiceOrder order) {
         const FileWriteLock lock(indexPath_);
         auto index = readIndex(indexPath_);
@@ -143,141 +172,63 @@ namespace mecanica360 {
     bool FileRepository::updateIfState(const ServiceOrder& order, OrderStatus expected) {
         const FileWriteLock lock(indexPath_);
         auto index = readIndex(indexPath_);
-        const auto current = findById(order.id());
-        if (!current || current->state() != expected) return false;
+        const auto id = order.id();
+        if (id <= 0 || static_cast<std::size_t>(id) > index.size()) return false;
+        auto data = openRecords(dataPath_);
+        if (readOrder(data, index[id - 1], id).state() != expected) return false;
+        data.close();
         publish(dataPath_, indexPath_, std::move(index), order, false);
         return true;
     }
 
     std::optional<ServiceOrder> FileRepository::findById(int id) const {
         if (id <= 0) return std::nullopt;
+        auto index = openIndex(indexPath_);
+        const auto size = indexSize(index);
+        const auto position = static_cast<std::streamoff>(id - 1) *
+                              static_cast<std::streamoff>(sizeof(IndexTuple));
+        if (position >= size) return std::nullopt;
 
-        std::ifstream indexFile(indexPath_, std::ios::binary | std::ios::ate);
-        if (!indexFile.is_open())
-            return std::nullopt;
+        IndexTuple entry{};
+        index.seekg(position);
+        index.read(reinterpret_cast<char*>(&entry), sizeof(entry));
+        auto data = openRecords(dataPath_);
+        return readOrder(data, entry, id);
+    }
 
-        if (static_cast<std::streamoff>(id * sizeof(IndexTuple)) > indexFile.tellg())
-            return std::nullopt;
-
-        IndexTuple tupla;
-        indexFile.seekg((id - 1) * sizeof(IndexTuple));
-        indexFile.read(reinterpret_cast<char*>(&tupla), sizeof(IndexTuple));
-        indexFile.close();
-
-        std::ifstream dataFile(dataPath_, std::ios::binary);
-        if (!dataFile.is_open())
-            return std::nullopt;
-
-        dataFile.seekg(tupla.offset);
-        ServiceOrder order;
-        dataFile.exceptions(std::ios::failbit | std::ios::badbit);
-        order.deserialize(dataFile);
-
-        return order;
+    std::vector<ServiceOrder> FileRepository::findBy(
+        const std::function<bool(const ServiceOrder&)>& predicate) const {
+        auto index = openIndex(indexPath_);
+        const auto count = indexSize(index) / sizeof(IndexTuple);
+        if (count == 0) return {};
+        if (count > std::numeric_limits<int>::max()) {
+            throw std::runtime_error("Índice binário com identificadores fora do intervalo");
+        }
+        auto data = openRecords(dataPath_);
+        std::vector<ServiceOrder> results;
+        for (std::size_t i = 0; i < count; ++i) {
+            IndexTuple entry{};
+            index.read(reinterpret_cast<char*>(&entry), sizeof(entry));
+            auto order = readOrder(data, entry, static_cast<int>(i + 1));
+            if (predicate(order)) results.push_back(std::move(order));
+        }
+        return results;
     }
 
     std::vector<ServiceOrder> FileRepository::listAll() const {
-        std::ifstream indexFile(indexPath_, std::ios::binary);
-        if (!indexFile.is_open())
-            return {};
-
-        std::vector<ServiceOrder> results;
-        std::streampos currentPos = 0;
-        BatchResult batch;
-        while (true) {
-            batch = readBatch(currentPos, 20);
-            results.insert(results.end(), batch.orders.begin(), batch.orders.end());
-
-            if (batch.reachEnd) break;
-            currentPos = batch.nextIdPos;
-        }
-        return results;
-    }
-
-    std::vector<ServiceOrder> FileRepository::findBy(std::function<bool(const ServiceOrder&)> predicate, size_t customBatchSize) const {
-        std::vector<ServiceOrder> results;
-        std::ifstream indexFile(indexPath_, std::ios::binary);
-        if (!indexFile.is_open()) return results;
-
-        std::streampos currentPos = 0;
-
-        while (true) {
-            BatchResult batch = readBatch(currentPos, customBatchSize);
-
-            for (const auto& order : batch.orders) {
-                if (predicate(order)) {
-                    results.push_back(order);
-                }
-            }
-
-            if (batch.reachEnd) break;
-            currentPos = batch.nextIdPos;
-        }
-
-        return results;
+        return findBy([](const ServiceOrder&) { return true; });
     }
 
     std::vector<ServiceOrder> FileRepository::listByCustomer(int clientId) const {
-        return findBy([clientId](const ServiceOrder& order) {
-            return order.clientId() == clientId;
-        }, batchSize);
+        return findBy([clientId](const ServiceOrder& order) { return order.clientId() == clientId; });
     }
 
     std::vector<ServiceOrder> FileRepository::listByMechanic(int mechanicId) const {
-        return findBy([mechanicId](const ServiceOrder& order) {
-            return order.mechanicId() == mechanicId;
-        }, batchSize);
+        return findBy([mechanicId](const ServiceOrder& order) { return order.mechanicId() == mechanicId; });
     }
 
     std::vector<ServiceOrder> FileRepository::listByState(OrderStatus status) const {
-        return findBy([status](const ServiceOrder& order) {
-            return order.state() == status;
-        }, batchSize);
-    }
-
-    FileRepository::BatchResult FileRepository::readBatch(std::streampos startOffset, size_t customBatchSize) const {
-        BatchResult result;
-        result.nextIdPos = startOffset;
-        result.reachEnd = true;
-
-        std::vector<IndexTuple> offsets(customBatchSize);
-        std::ifstream indexFile(indexPath_, std::ios::binary);
-
-        if (!indexFile.is_open()) {
-            result.reachEnd = true;
-            return result;
-        }
-
-        indexFile.seekg(startOffset);
-        indexFile.read(reinterpret_cast<char*>(offsets.data()), customBatchSize * sizeof(IndexTuple));
-        std::streamsize bytesRead = indexFile.gcount();
-        size_t quantityRead = bytesRead / sizeof(IndexTuple);
-
-        if (indexFile.eof() || indexFile.fail()) {
-            indexFile.clear();
-        }
-
-
-        result.nextIdPos = indexFile.tellg();
-        indexFile.close();
-
-        result.reachEnd = (quantityRead < customBatchSize);
-
-        std::ifstream dataFile(dataPath_, std::ios::binary);
-        if (!dataFile.is_open()) {
-            result.reachEnd = true;
-            return result;
-        }
-
-        dataFile.exceptions(std::ios::failbit | std::ios::badbit);
-        result.orders.resize(quantityRead);
-
-        for (size_t i = 0; i < quantityRead; i++) {
-            dataFile.seekg(offsets.at(i).offset, std::ios::beg);
-            result.orders.at(i).deserialize(dataFile);
-        }
-
-        return result;
+        return findBy([status](const ServiceOrder& order) { return order.state() == status; });
     }
 
 }  // namespace mecanica360
