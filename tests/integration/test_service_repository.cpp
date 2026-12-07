@@ -73,12 +73,12 @@ TEST_CASE("Integracao: consultas nao escrevem no repositorio", "[integration]") 
     const int id = seed(repo, 10, 7);
     const int ins0 = repo.inserts, upd0 = repo.updates;
     auto service = defaultServiceFactory().create(repo);
-    service->checkSO(manager());
-    service->checkSO(customer(10));
-    service->checkSO(mechanic(7));
-    service->checkSOById(manager(), id);
-    service->listRejectedDueLackOfStock(manager());
-    service->searchNewSO(stockroom());
+    CHECK(service->checkSO(manager()).has_value());
+    CHECK(service->checkSO(customer(10)).has_value());
+    CHECK(service->checkSO(mechanic(7)).has_value());
+    CHECK(service->checkSOById(manager(), id).has_value());
+    CHECK(service->listRejectedDueLackOfStock(manager()).has_value());
+    CHECK(service->searchNewSO(stockroom()).has_value());
     CHECK(repo.inserts == ins0);
     CHECK(repo.updates == upd0);
 }

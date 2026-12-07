@@ -311,3 +311,92 @@ TEST_CASE("IoC delega a validação da persistência à fábrica fornecida", "[a
     CHECK(custom.called);
     CHECK_THROWS_AS(runApplication(view, settings), std::invalid_argument);
 }
+
+namespace {
+
+class ClientOpeningValidator final : public IOpeningValidator {
+public:
+    std::expected<void, OrderError> validate(const OpeningData& data) const override {
+        if (data.clientId != 11) return std::unexpected(OrderError::InvalidData);
+        return {};
+    }
+};
+
+class ClientBudgetValidator final : public IBudgetValidator {
+public:
+    std::expected<void, OrderError> validate(const Budget& budget) const override {
+        if (budget.total() > 100.0) return std::unexpected(OrderError::InvalidData);
+        return {};
+    }
+};
+
+class ClientAccessPolicy final : public IAccessPolicy {
+public:
+    bool allows(const User& user, Operation operation) const override {
+        if (operation == Operation::Open || operation == Operation::List) {
+            return user.role() == Role::Manager;
+        }
+        return user.role() == Role::Stockroom;
+    }
+
+    bool canView(const User& user, const ServiceOrder& order) const override {
+        return user.role() == Role::Manager && order.clientId() == 11;
+    }
+};
+
+class ClientRulesView final : public IServiceOrderView {
+public:
+    int run(IServiceOrderService& service, const ApplicationSettings&) override {
+        const auto unauthorized = service.openSO(mechanic, opening());
+        REQUIRE_FALSE(unauthorized);
+        CHECK(unauthorized.error() == OrderError::AcessDenied);
+        const auto invalid = service.openSO(manager, opening());
+        REQUIRE_FALSE(invalid);
+        CHECK(invalid.error() == OrderError::InvalidData);
+        auto data = opening();
+        data.clientId = 11;
+        const auto opened = service.openSO(manager, data);
+        REQUIRE(opened.has_value());
+        const auto visible = service.checkSO(manager);
+        REQUIRE(visible.has_value());
+        REQUIRE(visible->size() == 1);
+        CHECK(visible->front().clientId() == 11);
+        const auto invalidBudget = service.sendBudget(stockroom, *opened, Budget(110, 0, 1));
+        REQUIRE_FALSE(invalidBudget);
+        CHECK(invalidBudget.error() == OrderError::InvalidData);
+        REQUIRE(service.sendBudget(stockroom, *opened, Budget(50, 0, 1)).has_value());
+        return 19;
+    }
+};
+
+class ClientRulesViewFactory final : public IViewFactory {
+    std::unique_ptr<IServiceOrderView> create(const ApplicationSettings&) const override {
+        return std::make_unique<ClientRulesView>();
+    }
+};
+
+}  // namespace
+
+TEST_CASE("Cliente injeta validadores e política no serviço padrão", "[api][ioc][rules]") {
+    const fx::TemporaryDirectory dir;
+    ApplicationSettings settings;
+    settings.repository = RepositoryKind::Sqlite;
+    settings.sqlitePath = (dir.path / "client.sqlite").string();
+
+    auto repository = defaultRepositoryFactory().create(settings);
+    REQUIRE(defaultServiceFactory().create(*repository)->openSO(mechanic, opening()).has_value());
+
+    const auto factory = makeServiceFactory({
+        std::make_shared<ClientOpeningValidator>(),
+        std::make_shared<ClientBudgetValidator>(),
+        std::make_shared<ClientAccessPolicy>(),
+    });
+    CHECK(runApplication(ClientRulesViewFactory{}, settings, defaultRepositoryFactory(), *factory) == 19);
+
+    const auto orders = repository->listAll();
+    REQUIRE(orders.size() == 2);
+    CHECK(orders.front().state() == OrderStatus::PendingBudget);
+    CHECK(orders.back().state() == OrderStatus::PendingAcceptance);
+    REQUIRE(orders.back().history().size() == 1);
+    CHECK(orders.back().history().front().responsibleId() == stockroom.id());
+}
