@@ -25,7 +25,7 @@ EXTRACT_PRIVATE        = YES
 #---------------------------------------------------------------------------
 # Inclua "src" para os .cpp (necessário para os grafos de chamada).
 # Se a pasta não existir, remova "src" daqui.
-INPUT                  = include src README.md tests doc/Arquitetura.md
+INPUT                  = include src README.md tests doc/Arquitetura.md doc/Integracao.md
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.h *.hpp *.cpp *.cc *.md
 RECURSIVE              = YES
@@ -85,7 +85,5 @@ GRAPHICAL_HIERARCHY    = YES
 DIRECTORY_GRAPH        = YES
 DOT_IMAGE_FORMAT       = svg
 INTERACTIVE_SVG        = YES
-DOT_TRANSPARENT        = YES
 DOT_GRAPH_MAX_NODES    = 100
-DOT_FONTNAME           = Helvetica
-DOT_FONTSIZE           = 10
+DOT_COMMON_ATTR        = "fontname=Helvetica,fontsize=10"

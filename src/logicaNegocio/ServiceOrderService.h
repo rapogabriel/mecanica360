@@ -38,6 +38,7 @@ public:
      * @brief Constrói o serviço associado a um repositório de ordens de serviço.
      *
      * @param repository Referência ao repositório concreto que armazenará as ordens.
+     * @param rules Validadores e política opcionais para as operações de negócio.
      */
     ServiceOrderService(ServiceOrderRepository& repository, ServiceRules rules);
 

@@ -22,23 +22,29 @@ porta abstrata.
 | Componente | Contratos e tipos | Símbolos produzidos para clientes da API |
 | --- | --- | --- |
 | `dataAccess` | `ServiceOrderRepository.h`, `IRepositoryFactory.h` | `defaultRepositoryFactory()` |
-| `logicaNegocio` | `IServiceOrderService.h`, `IServiceFactory.h`, `Application.h`, `AppConfig.h`, `OpeningData.h`, `ServiceOrder.h`, `ValueClasses.h`, `Types.h` | `defaultServiceFactory()`, `runApplication(...)`, `validateSettings(...)`, métodos de `AppConfig` e dos tipos de domínio |
+| `logicaNegocio` | `IServiceOrderService.h`, `IServiceFactory.h`, `ServiceRules.h`, `Application.h`, `AppConfig.h`, `OpeningData.h`, `ServiceOrder.h`, `ValueClasses.h`, `Types.h` | `defaultServiceFactory()`, `makeServiceFactory(...)`, `runApplication(...)`, `validateSettings(...)`, métodos de `AppConfig` e dos tipos de domínio |
 | Apresentação | `IServiceOrderView.h`, `IViewFactory.h` | `qtViewFactory()` em `GuiViewFactory.h`, quando a biblioteca é compilada com as fontes oficiais. |
 
 `ServiceOrderApi.h` agrega os contratos para um cliente. `ComponentExport.h`
 define `M360_DATA_API`, `M360_BUSINESS_API` e `M360_GUI_API` para compartilhamento
-dos símbolos por plataforma. O executável convencional e testes concretos
-existentes ainda usam `FakeRepository.h`, `FileRepository.hpp`,
-`SqliteRepository.h` e `ServiceOrderService.h`. Esses símbolos de compatibilidade
-permanecem exportados nas respectivas bibliotecas e os cabeçalhos ficam fora do
-agregador. As fábricas concretas, a conexão SQLite e o mapeamento de registros
-ficam privados.
+dos símbolos por plataforma. O executável convencional e os consumidores
+de negócio e apresentação usam as interfaces. Os cabeçalhos de
+`FakeRepository`, `FileRepository` e `SqliteRepository` ficam em `src/dataAccess`.
+O de `ServiceOrderService` fica em `src/logicaNegocio`. As implementações
+concretas, o Mapper e as telas Qt ficam ocultos por padrão nas bibliotecas.
+Os testes unitários de repositório e os testes diretos das telas ligam os
+objetos de implementação produzidos pelo mesmo build. Consumidores das
+bibliotecas usam as fábricas e os cabeçalhos públicos, sem os objetos internos.
 
 O contrato atual manipula `ServiceOrder` e `OpeningData` por valor e via
 referências constantes. Consultas produzem cópias independentes. Um ID ausente
 retorna `std::nullopt` no repositório. A API preserva dados de veículo e peças,
-erros de negócio e o formato binário existente. Consumidores C++ devem usar uma
-toolchain compatível com a usada para construir as bibliotecas.
+erros de negócio e o formato binário existente. `OpeningData` declara os seis
+membros especiais e pode ser preenchido campo a campo após construção padrão
+ou construído com `OpeningData(clientId, vehicle, diagnosis, parts, labor, deadline)`.
+Troque antigos inicializadores designados por uma dessas formas. Consumidores
+C++ devem usar uma toolchain compatível com a usada para construir as bibliotecas
+e recompilar após a migração dos cabeçalhos e da ABI do repositório.
 
 ## Criação e inversão de controle
 
@@ -59,9 +65,10 @@ carrega a seleção de persistência e os caminhos. A fábrica de dados padrão
 oferece memória, arquivo e SQLite. A de negócio cria um serviço com as regras
 existentes e aceita qualquer repositório pelo contrato. O cliente pode trocar
 essas fábricas e fornece a fábrica da vista. Cada fábrica valida os parâmetros
-de persistência que usa. Um cliente com políticas próprias
-pode fornecer uma fábrica do seu serviço. Interfaces separadas de política e
-validação dependem da #62.
+de persistência que usa. `makeServiceFactory(ServiceRules)` injeta validadores
+e política de acesso no serviço padrão. Um cliente também pode fornecer
+outra implementação de `IServiceFactory`. Os contratos e exemplos para a
+#62 estão no [guia de integração](Integracao.md).
 
 As fábricas recebem referências emprestadas e retornam `std::unique_ptr`.
 O framework mantém seus produtos vivos enquanto a vista roda. Fábrica que
@@ -72,6 +79,9 @@ ligados como bibliotecas compartilhadas. A API usa as fábricas tipadas das
 issues #80, #82 e #84.
 
 O aplicativo de console da #56 faz composição manual em `src/main.cpp`.
+Ele chama as fábricas para instanciar repositório e serviço, injeta o primeiro
+no segundo e passa o serviço a `runConsole`. O commit `eb45628` documenta a
+primeira versão da composição, com construção direta das classes concretas.
 `AppConfig::instance()` mantém só parâmetros de inicialização, com atualização
 validada e leitura por cópia. O serviço e os repositórios recebem as suas
 dependências explicitamente. O console recebe o perfil pela linha de comando
@@ -96,7 +106,9 @@ binário usa um bloqueio do sistema operacional no arquivo lateral `.lock`.
 As instâncias que compartilham o armazenamento devem usar o mesmo par de caminhos
 de dados e índice. Cada gravação prepara um índice inteiro temporário no mesmo
 sistema de arquivos, acrescenta dados e publica o índice por rename.
-Até essa publicação, leitores continuam usando o índice anterior.
+Cada consulta abre um único snapshot do índice publicado. Antes da publicação,
+leitores continuam usando o índice anterior. Entradas truncadas, inválidas ou
+divergentes do registro geram erro de infraestrutura.
 Falhas de I/O detectadas antes da publicação preservam o índice anterior e
 tentam remover o apêndice. Um encerramento abrupto pode deixar dados
 sem referência. Um arquivo com dados e índice ausente ou vazio exige recuperar
