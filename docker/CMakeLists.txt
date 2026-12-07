@@ -121,11 +121,14 @@ if(BUILD_TESTING)
     endif()
 
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_NM)
+        if(CMAKE_OBJDUMP)
+            set(dependency_check_argument "-DOBJDUMP=${CMAKE_OBJDUMP}")
+        endif()
         add_test(NAME "[integration] símbolos públicos" COMMAND "${CMAKE_COMMAND}"
             "-DNM=${CMAKE_NM}"
             "-DDATA=$<TARGET_FILE:dataAccess>"
             "-DBUSINESS=$<TARGET_FILE:logicaNegocio>"
-            ${gui_export_argument}
+            ${gui_export_argument} ${dependency_check_argument}
             -P "${PROJECT_ROOT}/tests/integration/check_exports.cmake")
         set_tests_properties("[integration] símbolos públicos" PROPERTIES LABELS integration)
     endif()
