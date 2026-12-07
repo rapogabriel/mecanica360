@@ -8,7 +8,7 @@
 using namespace fx;
 
 SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("uma OS em Orcamento pendente, sem orcamento, e o almoxarife constatou falta de pecas") {
         FunctionalContext context(backend);
@@ -41,7 +41,7 @@ SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
 }
 
 SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um mecanico autenticado que conhece uma OS em Orcamento pendente") {
         FunctionalContext context(backend);
@@ -62,7 +62,7 @@ SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
 }
 
 SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e uma OS inicialmente em Pendente aceitacao ou ja Recusada "
           "por falta de estoque") {
@@ -88,7 +88,7 @@ SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
 }
 
 SCENARIO("CT-03.4 - OS inexistente", "[func][cu03]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado que indica numero que nao corresponde a qualquer OS") {
         FunctionalContext context(backend);

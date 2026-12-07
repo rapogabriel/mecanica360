@@ -47,7 +47,6 @@ endif()
 find_package(SQLite3 3.37 REQUIRED)
 add_library(data_implementations OBJECT
     "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp"
-    "${PROJECT_ROOT}/src/dataAccess/FileRepository.cpp"
     "${PROJECT_ROOT}/src/dataAccess/SqliteRepository.cpp")
 configure_component(data_implementations)
 set_target_properties(data_implementations PROPERTIES POSITION_INDEPENDENT_CODE ON)

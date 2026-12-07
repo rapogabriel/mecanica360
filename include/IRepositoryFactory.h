@@ -23,7 +23,7 @@ protected:
     IRepositoryFactory() = default;
 };
 
-/// @brief Fábrica de memória, arquivo binário e SQLite. A referência tem duração de processo.
+/// @brief Fábrica de memória e SQLite. A referência tem duração de processo.
 M360_DATA_API const IRepositoryFactory& defaultRepositoryFactory();
 
 }  // namespace mecanica360

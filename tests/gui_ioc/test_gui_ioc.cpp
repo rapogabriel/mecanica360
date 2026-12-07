@@ -23,11 +23,7 @@ TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[
     static QApplication app(argc, argv);
     fx::TemporaryDirectory dir;
     ApplicationSettings settings;
-    SECTION("SQLite") { settings.repository = RepositoryKind::Sqlite; }
-    SECTION("Arquivo binário") { settings.repository = RepositoryKind::File; }
     settings.sqlitePath = (dir.path / "orders.db").string();
-    settings.dataPath = (dir.path / "orders.dat").string();
-    settings.indexPath = (dir.path / "orders.idx").string();
     settings.companyName = "Oficina de teste";
     settings.brand = "Marca de teste";
 
@@ -75,6 +71,7 @@ TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[
     CHECK(title.contains("Oficina de teste"));
     CHECK(title.contains("Marca de teste"));
     REQUIRE(submitted);
+    REQUIRE(std::filesystem::is_regular_file(settings.sqlitePath));
     auto repository = defaultRepositoryFactory().create(settings);
     const auto orders = repository->listAll();
     REQUIRE(orders.size() == 1);

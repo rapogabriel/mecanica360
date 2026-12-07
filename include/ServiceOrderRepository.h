@@ -19,7 +19,7 @@ enum class OrderStatus;
  * @brief Interface (contrato) para armazenamento e consulta de ordens de serviço.
  *
  * Define as operações básicas de persistência que devem ser implementadas por
- * repositórios concretos (ex.: em memória, arquivo ou banco de dados).
+ * repositórios concretos (ex.: em memória ou banco de dados).
  * As consultas devolvem cópias independentes e as listas seguem a ordem de inserção.
  */
 class ServiceOrderRepository {

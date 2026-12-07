@@ -8,7 +8,7 @@
 using namespace fx;
 
 SCENARIO("CT-02.1 - Pesquisa de OS pendentes", "[func][cu02]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e tres ordens: Orcamento pendente, Pendente aceitacao e "
           "Recusada por falta de estoque") {
@@ -32,7 +32,7 @@ SCENARIO("CT-02.1 - Pesquisa de OS pendentes", "[func][cu02]") {
 }
 
 SCENARIO("CT-02.2 - Orcamento valido", "[func][cu02]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e uma OS em Orcamento pendente com pecas R$ 800, mao de obra "
           "R$ 300 e prazo de tres dias") {
@@ -63,7 +63,7 @@ SCENARIO("CT-02.2 - Orcamento valido", "[func][cu02]") {
 }
 
 SCENARIO("CT-02.3 - Perfil indevido", "[func][cu02]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um gerente autenticado e uma OS pendente") {
         FunctionalContext context(backend);
@@ -87,7 +87,7 @@ SCENARIO("CT-02.3 - Perfil indevido", "[func][cu02]") {
 }
 
 SCENARIO("CT-02.4 - Dados do orcamento invalidos", "[func][cu02]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e uma OS em Orcamento pendente, com valor de pecas negativo, "
           "mao de obra negativa ou prazo zero") {
@@ -115,7 +115,7 @@ SCENARIO("CT-02.4 - Dados do orcamento invalidos", "[func][cu02]") {
 }
 
 SCENARIO("CT-02.5 - Numero inexistente", "[func][cu02]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autorizado e nenhuma OS de numero 999") {
         FunctionalContext context(backend);
@@ -137,7 +137,7 @@ SCENARIO("CT-02.5 - Numero inexistente", "[func][cu02]") {
 }
 
 SCENARIO("CT-02.6 - Estado incompativel", "[func][cu02]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e uma OS ja em Pendente aceitacao ou Recusada por falta de "
           "estoque") {

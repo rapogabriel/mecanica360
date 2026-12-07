@@ -60,7 +60,7 @@ void show(const ServiceOrder& order) {
 }  // namespace
 
 void printUsage() {
-    std::cout << "app [--file DADOS INDICE | --sqlite BANCO] COMANDO PERFIL USUARIO [ARGUMENTOS]\n"
+    std::cout << "app [--sqlite BANCO] COMANDO PERFIL USUARIO [ARGUMENTOS]\n"
                  "  open      CLIENTE PLACA MODELO ANO DIAGNOSTICO MAO_DE_OBRA PRAZO PECA QUANTIDADE [...]\n"
                  "  pending\n"
                  "  budget    OS VALOR_PECAS MAO_DE_OBRA PRAZO\n"

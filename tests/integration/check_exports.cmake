@@ -12,7 +12,7 @@ foreach(component IN ITEMS DATA BUSINESS GUI)
 
     if(component STREQUAL "DATA")
         set(required "mecanica360::defaultRepositoryFactory")
-        set(private "mecanica360::(FakeRepository|FileRepository|SqliteRepository)(::|\n)")
+        set(private "mecanica360::(FakeRepository|SqliteRepository)(::|\n)")
     elseif(component STREQUAL "BUSINESS")
         set(required "mecanica360::runApplication;mecanica360::defaultServiceFactory;mecanica360::makeServiceFactory")
         set(private "mecanica360::ServiceOrderService(::|\n)")

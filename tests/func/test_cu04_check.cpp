@@ -9,7 +9,7 @@
 using namespace fx;
 
 SCENARIO("CT-04.1 - Lista do gerente", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um gerente autenticado e ordens de clientes e mecanicos diferentes nos estados "
           "pendente, enviada e recusada") {
@@ -31,7 +31,7 @@ SCENARIO("CT-04.1 - Lista do gerente", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.2 - Lista do cliente", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("o cliente 10 com duas OS proprias nao recusadas, uma recusada e uma OS de outro "
           "cliente") {
@@ -58,7 +58,7 @@ SCENARIO("CT-04.2 - Lista do cliente", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.3 - Lista do mecanico", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("o mecanico 7 que abriu ordens em estados diferentes e outro mecanico que abriu outras "
           "OS") {
@@ -81,7 +81,7 @@ SCENARIO("CT-04.3 - Lista do mecanico", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.4 - Almoxarife na lista geral", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e ordens registradas") {
         FunctionalContext context(backend);
@@ -100,7 +100,7 @@ SCENARIO("CT-04.4 - Almoxarife na lista geral", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.5 - Numero visivel", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("uma OS do cliente 10, nao recusada") {
         FunctionalContext context(backend);
@@ -123,7 +123,7 @@ SCENARIO("CT-04.5 - Numero visivel", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.6 - Numero nao visivel", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um cliente que conhece o numero de uma OS de terceiro e da propria OS recusada por "
           "estoque") {
@@ -147,7 +147,7 @@ SCENARIO("CT-04.6 - Numero nao visivel", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.7 - Numero inexistente", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um gerente autenticado e nenhuma OS de numero 999") {
         FunctionalContext context(backend);
@@ -166,7 +166,7 @@ SCENARIO("CT-04.7 - Numero inexistente", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.8 - Relacao de recusas", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um gerente autenticado e ordens recusadas e em outros estados") {
         FunctionalContext context(backend);
@@ -189,7 +189,7 @@ SCENARIO("CT-04.8 - Relacao de recusas", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.9 - Recusas sem permissao", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um cliente autenticado") {
         FunctionalContext context(backend);
@@ -208,7 +208,7 @@ SCENARIO("CT-04.9 - Recusas sem permissao", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.10 - Somente leitura", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("uma OS que ja possui estado, orcamento e historico previamente registrados") {
         FunctionalContext context(backend);
@@ -235,7 +235,7 @@ SCENARIO("CT-04.10 - Somente leitura", "[func][cu04]") {
 }
 
 SCENARIO("CT-04.11 - Numero pelo almoxarife", "[func][cu04]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("um almoxarife autenticado e uma OS em Orcamento pendente e outra em Pendente "
           "aceitacao") {

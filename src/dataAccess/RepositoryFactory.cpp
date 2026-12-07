@@ -4,7 +4,6 @@
 
 #include "AppConfig.h"
 #include "FakeRepository.h"
-#include "FileRepository.hpp"
 #include "SqliteRepository.h"
 
 namespace mecanica360 {
@@ -16,8 +15,6 @@ class RepositoryFactory final : public IRepositoryFactory {
         switch (settings.repository) {
             case RepositoryKind::Memory:
                 return std::make_unique<FakeRepository>();
-            case RepositoryKind::File:
-                return std::make_unique<FileRepository>(settings.dataPath, settings.indexPath);
             case RepositoryKind::Sqlite:
                 return std::make_unique<SqliteRepository>(settings.sqlitePath);
         }

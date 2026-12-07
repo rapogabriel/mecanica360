@@ -9,7 +9,7 @@
 using namespace fx;
 
 SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("mecanico autenticado, cliente 10, veiculo Gol (placa ABC1D23), diagnostico freios "
           "desgastados, quatro pastilhas, mao de obra R$ 300 e prazo de tres dias") {
@@ -44,7 +44,7 @@ SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
 }
 
 SCENARIO("CT-01.2 - Unicidade", "[func][cu01]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("dois conjuntos independentes de informacoes validas, ainda que iguais") {
         FunctionalContext context(backend);
@@ -65,7 +65,7 @@ SCENARIO("CT-01.2 - Unicidade", "[func][cu01]") {
 }
 
 SCENARIO("CT-01.3 - Dados invalidos", "[func][cu01]") {
-    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::File, RepositoryKind::Sqlite);
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
     GIVEN("tentativas independentes com cliente nao positivo, placa ou diagnostico vazios, "
           "ausencia de pecas, peca sem descricao, quantidade zero, mao de obra negativa ou prazo "

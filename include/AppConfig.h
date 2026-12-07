@@ -7,14 +7,13 @@
 
 namespace mecanica360 {
 
-enum class RepositoryKind { File, Sqlite, Memory };
+/// @brief Backends disponíveis. O valor 0 pertencia ao backend binário aposentado.
+enum class RepositoryKind { Sqlite = 1, Memory = 2 };
 
 /// @brief Parâmetros de composição. O cliente pode fornecer uma cópia ao framework.
 struct ApplicationSettings {
-    RepositoryKind repository = RepositoryKind::File;
+    RepositoryKind repository = RepositoryKind::Sqlite;
     std::string sqlitePath = "mecanica360.db";
-    std::string dataPath = "service_orders.dat";
-    std::string indexPath = "index_id.idx";
     std::string companyName = "Oficina";
     std::string brand = "Mecânica360";
 };

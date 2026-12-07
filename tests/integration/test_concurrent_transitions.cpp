@@ -45,11 +45,8 @@ TEST_CASE("Transicoes concorrentes confirmam apenas um resultado", "[concurrency
     TemporaryDirectory dir;
     ApplicationSettings settings;
     settings.sqlitePath = (dir.path / "orders.db").string();
-    settings.dataPath = (dir.path / "orders.dat").string();
-    settings.indexPath = (dir.path / "orders.idx").string();
 
     SECTION("SQLite com conexoes independentes") { settings.repository = RepositoryKind::Sqlite; }
-    SECTION("Arquivo com instancias independentes") { settings.repository = RepositoryKind::File; }
     SECTION("Memoria com armazenamento compartilhado") { settings.repository = RepositoryKind::Memory; }
     auto first = defaultRepositoryFactory().create(settings);
     auto second = settings.repository == RepositoryKind::Memory

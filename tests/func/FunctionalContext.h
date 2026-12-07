@@ -14,8 +14,6 @@ public:
         ApplicationSettings settings;
         settings.repository = kind;
         settings.sqlitePath = (directory_.path / "orders.db").string();
-        settings.dataPath = (directory_.path / "orders.dat").string();
-        settings.indexPath = (directory_.path / "orders.idx").string();
         repository_ = defaultRepositoryFactory().create(settings);
         service_ = defaultServiceFactory().create(*repository_);
     }
