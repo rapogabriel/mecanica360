@@ -52,7 +52,7 @@ TEST_CASE("User expoe id, nome e perfil", "[unit][value_classes]") {
     CHECK(u.role() == Role::Mechanic);
 }
 
-TEST_CASE("OpeningData agrega os dados de abertura", "[unit][value_classes]") {
+TEST_CASE("OpeningData permite preencher os dados do formulario", "[unit][value_classes]") {
     OpeningData d;
     d.clientId = 10;
     d.vehicle = Vehicle("ABC1D23", "Gol", 2015);
@@ -125,11 +125,28 @@ TEST_CASE("Valores de dominio preservam os dados na copia, atribuicao e moviment
     });
 }
 
-TEST_CASE("OpeningData preserva o contrato de agregado sem conversão implícita de ID", "[canonical][audit]") {
-    CHECK(std::is_aggregate_v<OpeningData>);
+TEST_CASE("OpeningData preserva valores padrão e construção completa", "[canonical][audit]") {
+    CHECK_FALSE(std::is_aggregate_v<OpeningData>);
     CHECK_FALSE((std::is_convertible_v<int, OpeningData>));
-    const OpeningData data{.clientId = 10, .diagnosis = "freios"};
+
+    const OpeningData empty;
+    CHECK(empty.clientId == 0);
+    CHECK(empty.vehicle.plate().empty());
+    CHECK(empty.diagnosis.empty());
+    CHECK(empty.parts.empty());
+    CHECK(empty.labor == 0);
+    CHECK(empty.deadline == 0);
+
+    const OpeningData data{10, Vehicle{"ABC1D23", "Gol", 2015}, "freios",
+                           {NecessaryPart{"pastilha", 4}}, 125.5, 3};
     CHECK(data.clientId == 10);
+    CHECK(data.vehicle.plate() == "ABC1D23");
+    CHECK(data.vehicle.model() == "Gol");
+    CHECK(data.vehicle.year() == 2015);
     CHECK(data.diagnosis == "freios");
-    CHECK(data.parts.empty());
+    REQUIRE(data.parts.size() == 1);
+    CHECK(data.parts[0].description() == "pastilha");
+    CHECK(data.parts[0].quantity() == 4);
+    CHECK(data.labor == 125.5);
+    CHECK(data.deadline == 3);
 }
