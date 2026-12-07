@@ -7,6 +7,7 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QTableWidget>
+#include <QTest>
 #include <QTimer>
 
 #include "GuiViewFactory.h"
@@ -63,7 +64,7 @@ TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[
             if (!description || !quantity) break;
             description->setText("Pastilha");
             quantity->setValue(2);
-            submit->click();
+            QTest::mouseClick(submit, Qt::LeftButton);
             submitted = true;
             break;
         }
@@ -80,6 +81,9 @@ TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[
     CHECK(orders[0].clientId() == 42);
     CHECK(orders[0].mechanicId() == 7);
     CHECK(orders[0].state() == OrderStatus::PendingBudget);
+    REQUIRE(orders[0].parts().size() == 1);
+    CHECK(orders[0].parts().front().description() == "Pastilha");
+    CHECK(orders[0].parts().front().quantity() == 2);
 }
 
 TEST_CASE("Fabrica Qt rejeita execucao fora de uma QApplication", "[gui][ioc]") {
