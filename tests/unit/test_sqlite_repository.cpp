@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <sqlite3.h>
 
+#include <limits>
 #include <memory>
 #include <stdexcept>
 #include <type_traits>
@@ -240,4 +241,25 @@ TEST_CASE("SQLite reverte atualização quando trigger mantém dependente removi
     CHECK(saved.clientId() == 10);
     CHECK(saved.budget().has_value());
     CHECK(saved.history().size() == 1);
+}
+
+TEST_CASE("SQLite desfaz inserção que excederia o intervalo de IDs", "[sqlite][rollback]") {
+    TemporaryDirectory dir;
+    const auto path = (dir.path / "orders.db").string();
+    SqliteRepository repo(path);
+    REQUIRE(seed(repo, 10, 7) == 1);
+
+    sqlite3* db = nullptr;
+    const auto code = sqlite3_open(path.c_str(), &db);
+    const std::unique_ptr<sqlite3, decltype(&sqlite3_close)> connection(db, sqlite3_close);
+    REQUIRE(code == SQLITE_OK);
+    const auto sql = "UPDATE sqlite_sequence SET seq = " +
+        std::to_string(std::numeric_limits<int>::max()) + " WHERE name = 'orders'";
+    REQUIRE(sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr) == SQLITE_OK);
+
+    CHECK_THROWS_AS(seed(repo, 20, 7), std::runtime_error);
+    const auto stored = repo.listAll();
+    REQUIRE(stored.size() == 1);
+    CHECK(stored.front().id() == 1);
+    CHECK(stored.front().clientId() == 10);
 }
