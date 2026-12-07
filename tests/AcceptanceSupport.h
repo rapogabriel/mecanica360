@@ -78,7 +78,7 @@ struct AcceptanceWorld {
  * É chamada em quase todos os cenários; o grafo de chamadores (acima de `DOT_GRAPH_MAX_NODES`)
  * não agrega informação e por isso é omitido.
  *
- * \hidecallergraph
+ * @hidecallergraph
  */
 template <typename T>
 T* require(QObject* root, const char* objectName) {

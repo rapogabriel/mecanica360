@@ -10,15 +10,17 @@
 @section gui_escopo 1. Escopo
 
 A GUI conhece apenas a interface abstrata `OrderGateway` (`include/gui/OrderGateway.h`), cujas
-assinaturas espelham as 7 operações públicas de `ServiceOrderService`
-(`include/ServiceOrderService.h`). A adaptação para o serviço concreto fica fora do módulo `gui`.
+assinaturas espelham as 7 operações de `ServiceOrderService` (`include/ServiceOrderService.h`);
+a sobrecarga `checkSO(user, id)` é equivalente a `checkSOById` e não é repetida. A adaptação
+para o serviço concreto fica fora do módulo `gui`: hoje o único adaptador
+(`ServiceOrderGatewayAdapter`) existe apenas em `tests/`, e não há adaptador de produção até a
+integração (issue #75).
 Só existem telas com operação correspondente. Ficam **fora** do escopo, por não haver operação no serviço:
 
 - login/senha ou qualquer autenticação;
 - edição de ordem de serviço;
 - aprovação ou recusa do orçamento pelo cliente;
-- perfil Administrador (citado no README, inexistente em `Role`);
-- busca de uma OS digitando o seu número (ver seção 5.1).
+- perfil Administrador (citado no README, inexistente em `Role`).
 
 @section gui_perfis 2. Perfis
 
@@ -39,7 +41,7 @@ Só existem telas com operação correspondente. Ficam **fora** do escopo, por n
 | `sendBudget` | T3 Enviar orçamento (a partir de T2) | Almoxarife |
 | `rejectDueLackOfStock` | Ação "Recusar por falta de estoque" em T2, com confirmação | Almoxarife |
 | `checkSO` | T4 Ordens de serviço (listagem) | Mecânico, Cliente, Gerente |
-| `checkSOById` | T5 Detalhe da OS (dados, orçamento, histórico). Chamada internamente ao abrir a OS selecionada em T4 ou T6; a tela não tem campo de busca | Mecânico, Cliente, Gerente |
+| `checkSOById` | T5 Detalhe da OS (dados, orçamento, histórico). Chamada internamente ao abrir a OS selecionada em T4 ou T6; na versão atual a tela não tem campo de busca (ver 5.1) | Mecânico, Cliente, Gerente |
 | `listRejectedDueLackOfStock` | T6 OS recusadas por falta de estoque | Gerente |
 
 Observações:
@@ -102,8 +104,9 @@ Regras:
 - A T5 recebe uma OS **já selecionada** em T4 ou T6, por "Ver detalhes" ou duplo clique na linha.
   A janela principal registra a tela de origem e a abre em seguida.
 - Ao abrir, a tela chama `checkSOById` com o usuário atual e o identificador da OS selecionada.
-  Essa chamada é interna: **não existe campo para digitar ou pesquisar um número de OS** na T5
-  nem na T4.
+  Essa chamada é interna: na versão atual **não existe campo para digitar ou pesquisar um número
+  de OS** na T5 nem na T4. O serviço permite a consulta por identificador (`checkSOById`); incluir
+  ou não essa busca na interface é uma decisão ainda em aberto (issue #71).
 - A T5 não consta do menu lateral de nenhum perfil e é somente leitura.
 - Sem usuário definido, a tela mostra o erro `AcessDenied`; se o serviço devolver erro, o
   conteúdo anterior é limpo e a mensagem correspondente é exibida (seção 7).
@@ -144,8 +147,9 @@ sucesso usam `ErrorPresenter::showInfo`. Textos em vigor (a validar pelo grupo):
 | `ServiceOrderNotFound` | Nenhuma ordem de serviço encontrada com esse número. |
 | `InvalidTransition` | Esta ordem não pode mudar para o estado solicitado. |
 
-Validação de campos obrigatórios antes da chamada é permitida na GUI (campos vazios),
-mas o serviço continua sendo a autoridade: `InvalidData` retornado por ele é sempre exibido.
+A validação de campos obrigatórios antes da chamada é permitida na GUI (campos vazios), mas
+ainda não está implementada: hoje os campos vazios seguem para o serviço, que continua sendo a
+autoridade. O `InvalidData` retornado por ele é sempre exibido.
 
 @section gui_aprov 8. Aprovação
 
