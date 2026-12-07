@@ -1,175 +1,144 @@
-# Arquitetura e API C++ {#m360_arquitetura}
+# Arquitetura, padrões e persistência {#m360_arquitetura}
 
-## Camadas
+O núcleo implementa os casos de abertura, orçamento, recusa por falta de
+estoque e acompanhamento de ordens de serviço. O [contrato C++ e sua evolução](API.md)
+detalham a API. O [guia de integração](Integracao.md) descreve a composição
+pelos clientes e os procedimentos de build.
 
-@verbatim
-app  ── compõe ──┬─ apresentação ── IServiceOrderService
-                 ├─ logicaNegocio ── ServiceOrderRepository
-                 └─ dataAccess ──── memória | arquivo | SQLite
-@endverbatim
+## Camadas e contratos
 
-A interface `IServiceOrderView` define a execução da apresentação. Ela recebe
-o serviço por referência, limitada à duração de `run`. O serviço recebe
-`ServiceOrderRepository&` no construtor e usa apenas esse contrato.
-A implementação do repositório conhece os tipos de domínio necessários para
-reconstruir uma OS. Isso gera uma dependência de ligação de `dataAccess` para
-`logicaNegocio`, onde os tipos de valor são implementados. A lógica de negócio
-compila sem SQLite. A GUI é ligada ao Qt e ao domínio e usa o serviço por uma
-porta abstrata.
+```text
+                             cliente
+                     configuração + fábricas
+                                |
+                         runApplication
+         |                 chama create                 |
+ IRepositoryFactory       IServiceFactory         IViewFactory
+         |                      |                       |
+ ServiceOrderRepository <── IServiceOrderService <── IServiceOrderView
+         |                 referência emprestada          |
+    implementação        ServiceOrder e valores   na GUI: OrderGateway
+                                |
+                            ServiceRules
+                  IOpeningValidator · IBudgetValidator
+                              IAccessPolicy
+```
 
-## Cabeçalhos e símbolos
+As setas do serviço e da vista representam chamadas por contrato. A lógica de
+negócio inclui a interface do repositório para compilar. Durante a ligação,
+as bibliotecas concretas de apresentação e dados reutilizam o código de
+domínio que está em `logicaNegocio`.
 
-| Componente | Contratos e tipos | Símbolos produzidos para clientes da API |
-| --- | --- | --- |
-| `dataAccess` | `ServiceOrderRepository.h`, `IRepositoryFactory.h` | `defaultRepositoryFactory()` |
-| `logicaNegocio` | `IServiceOrderService.h`, `IServiceFactory.h`, `ServiceRules.h`, `Application.h`, `AppConfig.h`, `OpeningData.h`, `ServiceOrder.h`, `ValueClasses.h`, `Types.h` | `defaultServiceFactory()`, `makeServiceFactory(...)`, `runApplication(...)`, `validateSettings(...)`, métodos de `AppConfig` e dos tipos de domínio |
-| Apresentação | `IServiceOrderView.h`, `IViewFactory.h` | `qtViewFactory()` em `GuiViewFactory.h`, quando a biblioteca é compilada com as fontes oficiais. |
+```text
+Dependências de ligação no Linux
 
-`ServiceOrderApi.h` agrega os contratos para um cliente. `ComponentExport.h`
-define `M360_DATA_API`, `M360_BUSINESS_API` e `M360_GUI_API` para compartilhamento
-dos símbolos por plataforma. O executável convencional e os consumidores
-de negócio e apresentação usam as interfaces. Os cabeçalhos de
-`FakeRepository`, `FileRepository` e `SqliteRepository` ficam em `src/dataAccess`.
-O de `ServiceOrderService` fica em `src/logicaNegocio`. As implementações
-concretas, o Mapper e as telas Qt ficam ocultos por padrão nas bibliotecas.
-Os testes unitários de repositório e os testes diretos das telas ligam os
-objetos de implementação produzidos pelo mesmo build. Consumidores das
-bibliotecas usam as fábricas e os cabeçalhos públicos, sem os objetos internos.
+app (console convencional)
+ ├─ libdataAccess.so ──┬─ liblogicaNegocio.so
+ │                     └─ libsqlite3.so.0
+ └─ liblogicaNegocio.so
 
-O contrato atual manipula `ServiceOrder` e `OpeningData` por valor e via
-referências constantes. Consultas produzem cópias independentes. Um ID ausente
-retorna `std::nullopt` no repositório. A API preserva dados de veículo e peças,
-erros de negócio e o formato binário existente. `OpeningData` declara os seis
-membros especiais e pode ser preenchido campo a campo após construção padrão
-ou construído com `OpeningData(clientId, vehicle, diagnosis, parts, labor, deadline)`.
-Troque antigos inicializadores designados por uma dessas formas. Consumidores
-C++ devem usar uma toolchain compatível com a usada para construir as bibliotecas
-e recompilar após a migração dos cabeçalhos e da ABI do repositório.
+cliente Qt
+ ├─ libgui.so ─────────┬─ liblogicaNegocio.so
+ ├─ libdataAccess.so   └─ Qt6 Widgets, Gui e Core
+ ├─ liblogicaNegocio.so
+ └─ Qt6 Widgets
 
-## Criação e inversão de controle
+logicaNegocio ── biblioteca padrão C++ e suporte a threads da plataforma
+```
 
-@verbatim
-cliente ── runApplication(fábrica da vista, configuração, fábricas opcionais)
-              │
-              ├─ valida e copia configuração
-              ├─ IRepositoryFactory::create(settings) → repositório
-              ├─ IServiceFactory::create(repository) → serviço
-              ├─ IViewFactory::create(settings) → vista
-              └─ IServiceOrderView::run(service, settings) → código de saída
-                  destruição: vista → serviço → repositório
-@endverbatim
+`gui` é criada apenas quando as fontes oficiais estão acessíveis. `dataAccess`
+liga SQLite mesmo quando a aplicação seleciona memória ou arquivo.
+`logicaNegocio` compila e liga independentemente de SQLite e Qt.
+`runApplication` pertence a `logicaNegocio` e chama as fábricas recebidas por
+interfaces. Os argumentos opcionais no cabeçalho fazem o **cliente** que usa
+a fábrica de persistência padrão referenciar `dataAccess`. A GUI chama a
+porta `OrderGateway`. O adaptador traduz para `IServiceOrderService`, sem
+chamar o repositório.
 
-O nome Mecânica360 identifica o framework. A aplicação cliente escolhe
-`companyName` e `brand` enviados à apresentação. `ApplicationSettings` também
-carrega a seleção de persistência e os caminhos. A fábrica de dados padrão
-oferece memória, arquivo e SQLite. A de negócio cria um serviço com as regras
-existentes e aceita qualquer repositório pelo contrato. O cliente pode trocar
-essas fábricas e fornece a fábrica da vista. Cada fábrica valida os parâmetros
-de persistência que usa. `makeServiceFactory(ServiceRules)` injeta validadores
-e política de acesso no serviço padrão. Um cliente também pode fornecer
-outra implementação de `IServiceFactory`. Os contratos e exemplos para a
-#62 estão no [guia de integração](Integracao.md).
+O CMake aplica visibilidade restrita. `ComponentExport.h` marca os símbolos
+públicos das bibliotecas, inclusive na configuração de DLLs. As classes
+`ServiceOrderService`, `FakeRepository`, `FileRepository`, `SqliteRepository`
+e as telas Qt ficam internas. Os testes que exercitam diretamente as
+implementações reutilizam os objetos compilados pelos respectivos targets.
+Clientes públicos ligam as bibliotecas compartilhadas.
 
-As fábricas recebem referências emprestadas e retornam `std::unique_ptr`.
-O framework mantém seus produtos vivos enquanto a vista roda. Fábrica que
-retorna um produto nulo gera `std::logic_error`, e configuração inválida gera
-`std::invalid_argument`. Exceções de infraestrutura propagam-se ao cliente.
-A montagem é síncrona, com dependências em uma ordem fixa. Os módulos são
-ligados como bibliotecas compartilhadas. A API usa as fábricas tipadas das
-issues #80, #82 e #84.
+## Padrões implementados
 
-O aplicativo de console da #56 faz composição manual em `src/main.cpp`.
-Ele chama as fábricas para instanciar repositório e serviço, injeta o primeiro
-no segundo e passa o serviço a `runConsole`. O commit `eb45628` documenta a
-primeira versão da composição, com construção direta das classes concretas.
-`AppConfig::instance()` mantém só parâmetros de inicialização, com atualização
-validada e leitura por cópia. O serviço e os repositórios recebem as suas
-dependências explicitamente. O console recebe o perfil pela linha de comando
-para exercitar os serviços já existentes. O adaptador Qt consome `IServiceOrderService` e encaminha as chamadas do
-`OrderGateway` das telas oficiais. O cliente Qt cria `QApplication` e chama
-`runApplication(qtViewFactory(), settings)` na thread gráfica antes do loop
-de eventos. A vista constrói e destrói a janela e o gateway dentro de `run`.
-A composição de console continua disponível em `src/main.cpp`.
-
-## Concorrência e persistência binária
-
-`ServiceOrderRepository::updateIfState(order, expected)` devolve `false` quando
-a ordem está ausente ou seu estado diverge. A comparação e a gravação são
-atômicas perante outros escritores do mesmo armazenamento. O serviço converte
-a divergência em `OrderError::InvalidTransition`. Introduzir esse método virtual
-puro requer recompilar os clientes C++ e implementar a operação em repositórios
-externos. O teste usa duas leituras sincronizadas por barreira para reproduzir
-a disputa, com conexões e instâncias independentes nos backends persistentes.
-
-SQLite compara o estado dentro da transação `BEGIN IMMEDIATE`. O repositório
-binário usa um bloqueio do sistema operacional no arquivo lateral `.lock`.
-As instâncias que compartilham o armazenamento devem usar o mesmo par de caminhos
-de dados e índice. Cada gravação prepara um índice inteiro temporário no mesmo
-sistema de arquivos, acrescenta dados e publica o índice por rename.
-Cada consulta abre um único snapshot do índice publicado. Antes da publicação,
-leitores continuam usando o índice anterior. Entradas truncadas, inválidas ou
-divergentes do registro geram erro de infraestrutura.
-Falhas de I/O detectadas antes da publicação preservam o índice anterior e
-tentam remover o apêndice. Um encerramento abrupto pode deixar dados
-sem referência. Um arquivo com dados e índice ausente ou vazio exige recuperar
-o índice antes de voltar a gravar. Essas garantias cobrem I/O detectado e
-concorrência cooperativa, sem promessa de durabilidade contra perda de energia.
-
-## SQLite
-
-`SqliteRepository` é o Handle e `SqliteRepository::Body` mantém a conexão RAII.
-`SqliteOrderMapper` reconstrói os campos sem disparar transições de negócio ou
-alterar os instantes históricos. O formato binário continua sob FileRepository.
-
-| Tabela | Chave e relacionamentos |
+| Padrão ou mecanismo | Finalidade, classes e localização |
 | --- | --- |
-| `orders` | `id` autoincrementável. Guarda cliente, mecânico, veículo, diagnóstico, mão de obra, prazo e estado. |
-| `order_parts` | `(order_id, position)`, com FK para a OS. Guarda descrição e quantidade. |
-| `order_budgets` | `order_id` é chave e FK para a OS. Uma linha representa orçamento presente. |
-| `order_history` | `(order_id, position)`, com FK para a OS. Guarda estados anterior e novo, responsável e instante. |
+| Repository | `include/ServiceOrderRepository.h` define acesso e transição condicional. As três implementações em `src/dataAccess/` guardam o mesmo modelo. `src/logicaNegocio/ServiceOrderService.cpp` usa apenas a interface. |
+| Data Mapper | `SqliteOrderMapper`, em `src/dataAccess/SqliteRepository.cpp`, traduz linhas e coleções ordenadas em `ServiceOrder` e seus valores. A reconstrução preserva ID, estado, orçamento e histórico sem disparar transições. |
+| Singleton | `AppConfig::instance()` em `src/logicaNegocio/AppConfig.cpp` guarda uma instância por processo, com snapshot por valor e atualização protegida por mutex. O console usa a configuração para compor os componentes. |
+| Abstract Factory | `IRepositoryFactory`, `IServiceFactory` e `IViewFactory` em `include/` descrevem a criação de componentes compatíveis. Implementações padrão em `RepositoryFactory.cpp`, `ServiceFactory.cpp` e `QtViewFactory.cpp`. Cada fábrica entrega um `std::unique_ptr` da abstração. |
+| Handle-Body | `SqliteRepository` possui `std::unique_ptr<Body>`. O `Body` privado guarda a conexão RAII e o mutex. O handle é não copiável e não oferece movimentação. A fábrica transfere a posse do ponteiro, preservando a conexão no mesmo objeto. |
+| Injeção de dependências | A fábrica de serviço recebe `ServiceOrderRepository&`. A vista recebe `IServiceOrderService&`. As políticas de domínio podem entrar por `ServiceRules`. A composição convencional vive em `src/main.cpp`. |
+| Inversão de controle | `src/logicaNegocio/Application.cpp` implementa `runApplication`. O cliente fornece configurações e fábricas, e o framework decide quando produzir os objetos, executar a vista e encerrar seus ciclos de vida. |
 
-O esquema tem versão 1 em `PRAGMA user_version`. A criação é transacional e
-idempotente. Uma versão futura ou um banco sem versão com objetos homônimos
-aos do esquema é rejeitado. Índices de cliente, mecânico e
-estado suportam as consultas, que retornam ordens por ID crescente. Strings e
-números são vinculados a parâmetros SQLite. A leitura usa uma transação para
-obter um snapshot consistente da OS e dos filhos. Inserção e atualização usam
-`BEGIN IMMEDIATE`, com rollback automático em caso de exceção. O repositório detecta inserções
-ignoradas e dependentes que permaneceram após remoção. O repositório
-serializa as operações em cada conexão e ativa as chaves estrangeiras por
-conexão.
+## Escolha do armazenamento
 
-## Compilação e execução
+**A aplicação seleciona um repositório por composição.** O build completo
+contém os três backends, mas a fábrica padrão cria apenas aquele indicado em
+`ApplicationSettings::repository`. Os padrões da API e do console são
+`RepositoryKind::File`, `service_orders.dat` e `index_id.idx`. No console,
+`--file DADOS INDICE` troca os caminhos, e `--sqlite BANCO` muda o backend.
+A seleção de `RepositoryKind::Memory` está disponível pela API. O
+[exemplo compilável](exemplos/cliente.cpp) executa os três modos.
+As instâncias independentes podem selecionar backends distintos, como fazem
+os testes. A troca de backend envolve arquivos diferentes e não converte
+automaticamente os registros.
 
-```sh
-cmake -S docker -B build -G Ninja
-cmake --build build
-ctest --test-dir build --output-on-failure
-ctest --test-dir build -R SQLite --output-on-failure
-build/bin/app --help
-```
+| Backend | Armazenamento e concorrência | Limitações |
+| --- | --- | --- |
+| `FakeRepository` | Vetor por instância e contador iniciado em 1. Um mutex no módulo protege as operações, incluindo comparação e gravação. | Dados desaparecem ao destruir a instância. Consultas percorrem o vetor. |
+| `FileRepository` | Registros binários serializados por apêndice. Um segundo arquivo guarda ID e offset. Escritores cooperam pelo lock lateral `.lock` associado ao índice. | Instâncias que compartilham dados devem usar o mesmo par de caminhos. O arquivo cresce com as revisões. A recuperação do índice perdido é externa e não há garantia contra perda de energia. |
+| `SqliteRepository` | Banco relacional em arquivo, com `:memory:` disponível por conexão. O caminho vem de `sqlitePath`. O construtor abre ou cria o banco. A conexão tem mutex e espera de até 5 s por bloqueios do SQLite. | Pasta pai deve existir. Escritas disputam o bloqueio do SQLite. Esquema de versão incompatível é rejeitado. `:memory:` descarta os dados ao fechar a conexão. |
 
-São necessários C++23 com `std::expected`, CMake 3.25+, SQLite 3.37+ e Catch2 3
-para testes. Qt6 é necessário quando as fontes oficiais da GUI estiverem
-presentes em `src/gui`. O target `components` gera as bibliotecas que têm fontes
-disponíveis. Os cenários funcionais CU‑01 a CU‑04 usam as fábricas e repetem cada
-cenário em memória, arquivo binário e SQLite temporário. Os testes SQLite no
-disco fecham e reabrem a conexão após inserção e atualização, e um trigger de
-teste prova o rollback quando a gravação de dependentes falha.
+### Gravação atômica e integridade do arquivo
 
+O orçamento e a recusa são operações incompatíveis enquanto a mesma ordem
+está em `PendingBudget`. Cada serviço trabalha em uma cópia, aplica a
+transição e chama `updateIfState` com o estado que observou. Se outro serviço
+confirmou antes, a atualização condicional falha sem escrever o orçamento
+ou o histórico da tentativa perdedora. `update` continua sendo uma operação
+incondicional para quem já detém o controle da atualização. Dublês e
+implementações externas devem proteger a comparação e a substituição juntas.
 
-### Módulo de negócio e GUI isolada
+No arquivo binário, escritores mantêm o lock do índice durante verificação
+do estado, alocação do próximo ID, escrita e publicação. A gravação prepara
+um índice temporário no mesmo sistema de arquivos, acrescenta e fecha o
+registro de dados e publica o índice por rename. Antes da publicação, leitores
+continuam acessando a versão anterior. Uma consulta abre um único índice e
+verifica tamanho, ID, offset e correspondência com o registro quando o lê.
+Falhas de I/O antes da publicação preservam o índice anterior e a recuperação
+tenta remover o apêndice. Um encerramento abrupto pode deixar dados órfãos.
+Com dados presentes e índice ausente ou vazio, o backend recusa novas
+gravações até a recuperação. O formato de registros e índice foi preservado.
 
-```sh
-cmake -S docker -B build-business -G Ninja -DM360_BUSINESS_ONLY=ON
-cmake --build build-business
-ctest --test-dir build-business --output-on-failure
+### Esquema SQLite e transações
 
-cmake -S docker -B build-gui -G Ninja -DM360_GUI_SOURCE_ROOT=/caminho/para/fontes-oficiais
-cmake --build build-gui --target components tests_gui_ioc
-ctest --test-dir build-gui -L gui --output-on-failure
-```
+O schema usa tabelas `STRICT` e `PRAGMA user_version = 1`. A criação é
+transacional. Um banco sem versão com objetos homônimos ou de versão
+incompatível gera erro. A conexão ativa `PRAGMA foreign_keys = ON`.
 
-Para o segundo build, a árvore oficial deve ter `src/gui` e `include/gui`, como
-a revisão local de `origin/feat/gui`. O teste de IoC submete o formulário da
-janela oficial e reabre os backends binário e SQLite para verificar a gravação.
+| Tabela | Campos e chaves |
+| --- | --- |
+| `orders` | `id` inteiro autoincrementável, PK, de 1 a 2.147.483.647. Colunas `client_id`, `mechanic_id`, `plate`, `model`, `vehicle_year`, `diagnosis`, `labor`, `deadline` e `status`. Cliente e mecânico são IDs escalares do domínio. |
+| `order_parts` | PK `(order_id, position)`. Guarda `description` e `quantity`, na ordem da lista. |
+| `order_budgets` | `order_id` é PK. Guarda `parts_value`, `labor_value` e `deadline`. Uma linha equivale a um orçamento presente. |
+| `order_history` | PK `(order_id, position)`. Guarda `previous_status`, `new_status`, `responsible_id` e `instant`. |
+
+As tabelas filhas usam `order_id REFERENCES orders(id) ON DELETE CASCADE`.
+Os índices `orders_client(client_id, id)`, `orders_mechanic(mechanic_id, id)`
+e `orders_status(status, id)` atendem os filtros do repositório. As consultas
+retornam ordens por ID crescente. Os estados persistidos são
+`PendingBudget = 0`, `PendingAcceptance = 1` e `RejectedLackOfStock = 2`.
+
+O Mapper usa parâmetros vinculados e lê as linhas filhas ordenadas por
+`position`. Uma consulta usa `BEGIN` para ler ordem, peças, orçamento e
+histórico no mesmo snapshot. Inserção e atualização usam `BEGIN IMMEDIATE`.
+Na atualização condicional, o estado é consultado e comparado dentro dessa
+transação. Só então são gravados a ordem e seus dependentes. A operação
+valida o efeito dos comandos de escrita e confirma com `COMMIT` após gravar
+todos os dados. Em erro, o objeto da transação aplica rollback quando
+necessário. Gravações ignoradas, dependentes que não foram removidos e
+violações de integridade causam falha em vez de confirmar um registro parcial.

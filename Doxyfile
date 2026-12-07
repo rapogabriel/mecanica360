@@ -7,7 +7,7 @@
 #---------------------------------------------------------------------------
 DOXYFILE_ENCODING      = UTF-8
 PROJECT_NAME           = "Mecânica360"
-PROJECT_BRIEF          = "API da lógica de negócio da oficina mecânica"
+PROJECT_BRIEF          = "API C++ e guia de integração da oficina mecânica"
 OUTPUT_DIRECTORY       = doc
 OUTPUT_LANGUAGE        = Brazilian
 
@@ -25,11 +25,12 @@ EXTRACT_PRIVATE        = YES
 #---------------------------------------------------------------------------
 # Inclua "src" para os .cpp (necessário para os grafos de chamada).
 # Se a pasta não existir, remova "src" daqui.
-INPUT                  = include src README.md tests doc/Arquitetura.md doc/Integracao.md
+INPUT                  = include src tests doc/IndiceDoxygen.dox \
+                         doc/API.md doc/Arquitetura.md doc/Dependencias.md \
+                         doc/Integracao.md doc/Historico.md doc/exemplos
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.h *.hpp *.cpp *.cc *.md
 RECURSIVE              = YES
-USE_MDFILE_AS_MAINPAGE = README.md
 MARKDOWN_SUPPORT       = YES
 
 #---------------------------------------------------------------------------

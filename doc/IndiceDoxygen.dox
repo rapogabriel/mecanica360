@@ -1,0 +1,14 @@
+/**
+ * @mainpage Mecânica360
+ *
+ * Referência C++ e documentação de integração do núcleo de ordens de serviço.
+ *
+ * - @subpage m360_api
+ * - @subpage m360_arquitetura
+ * - @subpage m360_dependencias
+ * - @subpage m360_integracao
+ * - @subpage m360_historico
+ *
+ * Consulte também os arquivos @ref ServiceOrderApi.h "ServiceOrderApi.h",
+ * @ref cliente.cpp "cliente de console" e @ref cliente_qt.cpp "cliente Qt".
+ */
