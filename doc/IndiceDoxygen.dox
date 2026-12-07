@@ -1,7 +1,7 @@
 /**
  * @mainpage Mecânica360
  *
- * Referência C++ e documentação de integração do núcleo de ordens de serviço.
+ * Referência C++ do núcleo de ordens de serviço. A persistência em disco usa SQLite.
  *
  * - @subpage m360_api
  * - @subpage m360_arquitetura

@@ -50,7 +50,7 @@ podem propagar exceções. Uma transição que perdeu a disputa retorna
 | `std::optional<ServiceOrder> findById(int) const` | Preservada. ID ausente devolve `std::nullopt`. |
 | `std::vector<ServiceOrder> listByState(OrderStatus) const`, `listByCustomer(int) const`, `listByMechanic(int) const`, `listAll() const` | Preservadas, todas com retorno `std::vector<ServiceOrder>` e ordem de inserção. |
 | O cabeçalho do repositório incluía `ServiceOrder.h` | Usa declaração antecipada. Inclua `ServiceOrderApi.h` ou inclua explicitamente o cabeçalho do tipo completo. |
-| `FileRepository::readBatch(std::streampos, size_t) const -> BatchResult`, `int creatNextId() const` e `std::vector<ServiceOrder> findBy(std::function<bool(const ServiceOrder&)>, size_t) const` eram públicos na classe concreta | Os dois primeiros foram removidos. A filtragem passou a ser interna e recebe o predicado por referência constante. Use as consultas do contrato. |
+| `FileRepository::readBatch(std::streampos, size_t) const -> BatchResult`, `int creatNextId() const` e `std::vector<ServiceOrder> findBy(std::function<bool(const ServiceOrder&)>, size_t) const` eram públicos na classe concreta | A classe foi aposentada. Use as consultas do contrato por meio da fábrica padrão. |
 | `OpeningData` agregava seis campos públicos, sem construtores declarados | Campos e valores padrão preservados. Construtores e atribuições declarados. Use a construção completa ou preencha os campos após `OpeningData{}`. |
 | `ServiceOrder()`, `Vehicle()`, `NecessaryPart()`, `Budget()` e `StatusHistory()` declarados com definição fora da classe | Agora `= default` nas classes. Cópia, atribuição, movimentação e destruição foram declaradas explicitamente. `User()` segue indisponível, agora explícito com `= delete`. |
 
@@ -66,12 +66,6 @@ OpeningData& operator=(OpeningData&&) noexcept = default;
 OpeningData(int clientId, Vehicle vehicle, std::string diagnosis,
             std::vector<NecessaryPart> parts, double labor, int deadline);
 ```
-
-No backend binário, a antiga inserção podia devolver `-1` ao falhar na
-abertura dos dados, e a atualização podia encerrar silenciosamente sem
-encontrar o registro. Hoje, falhas de I/O propagam exceções e a atualização
-incondicional de um ID inexistente lança `std::out_of_range`. A atualização
-condicional usa `false` para ID ausente ou estado divergente.
 
 Uma cópia de `OpeningData` mantém suas próprias strings e peças. A validação de dados de
 abertura ocorre no serviço. Inicialização designada e listas parciais
@@ -90,10 +84,12 @@ herdadas do agregado precisam de migração. O construtor de seis argumentos
 | `Application.h` e `GuiViewFactory.h` | Sem ponto de entrada do framework ou fábrica Qt | `int runApplication(const IViewFactory&, const ApplicationSettings& = {}, const IRepositoryFactory& = defaultRepositoryFactory(), const IServiceFactory& = defaultServiceFactory())` e `const IViewFactory& qtViewFactory()` no módulo Qt. |
 | `ServiceRules.h` | Validações e permissões internas | `std::expected<void, OrderError> IOpeningValidator::validate(const OpeningData&) const`, `std::expected<void, OrderError> IBudgetValidator::validate(const Budget&) const`, `bool IAccessPolicy::allows(const User&, Operation) const` e `bool IAccessPolicy::canView(const User&, const ServiceOrder&) const`. |
 
-`ApplicationSettings` contém `repository = RepositoryKind::File`,
-`sqlitePath = "mecanica360.db"`, `dataPath = "service_orders.dat"`,
-`indexPath = "index_id.idx"`, `companyName = "Oficina"` e
-`brand = "Mecânica360"`. Os caminhos, o nome e a marca são strings.
+`ApplicationSettings` contém `repository = RepositoryKind::Sqlite`,
+`sqlitePath = "mecanica360.db"`, `companyName = "Oficina"` e
+`brand = "Mecânica360"`. Caminho, nome e marca são strings.
+`RepositoryKind::Sqlite = 1` e `Memory = 2` conservam os valores anteriores.
+O valor 0 do antigo `File` é rejeitado pela configuração e pela fábrica
+padrão. Os campos `dataPath` e `indexPath` foram removidos.
 O console atualiza `AppConfig::instance()` e obtém um snapshot protegido por
 mutex. Uma configuração inválida preserva a anterior. `runApplication` trabalha
 com uma cópia dos parâmetros recebidos e valida nome e marca antes das
@@ -123,7 +119,7 @@ com adaptador `OrderGateway`. `User`, `Vehicle`, `NecessaryPart`, `Budget`,
 
 - Consumidores que incluíam `ServiceOrderService.h`, `FakeRepository.h`,
   `FileRepository.hpp` ou `SqliteRepository.h` devem migrar para o agregador
-  e as fábricas. Os cabeçalhos concretos ficam em `src/`. Os testes unitários
+  e as fábricas. Os cabeçalhos concretos ativos ficam em `src/`. Os testes unitários
   específicos compartilham os objetos de implementação pelo CMake.
 - Repositórios externos, dublês e decoradores devem implementar o novo método
   virtual. Comparar e atualizar sob a mesma seção crítica ou transação faz
@@ -135,8 +131,12 @@ com adaptador `OrderGateway`. `User`, `Vehicle`, `NecessaryPart`, `Budget`,
   GUI, ferramentas e testes que ligavam a classe anterior precisam relinkar.
 - A API troca objetos C++ e tipos da biblioteca padrão entre bibliotecas.
   Recompile em conjunto usando compilador, biblioteca padrão e configurações
-  de ABI compatíveis. A compatibilidade do formato binário de dados do
-  `FileRepository` é independente da compatibilidade binária C++.
+  de ABI compatíveis. A remoção de dois campos de `ApplicationSettings`
+  altera o layout da estrutura. Recompile também os clientes, as
+  implementações de fábricas e vistas externas e quaisquer componentes que
+  trocam essa estrutura por valor ou referência. O layout e os slots de
+  `IServiceOrderService` e `ServiceOrderRepository` permanecem os mesmos
+  nesta etapa da aposentadoria.
 - `OpeningData` mantém os seis campos. Construção designada e construção
   parcial são alterações de compatibilidade de fonte.
 

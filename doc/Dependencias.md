@@ -22,6 +22,13 @@ ou disponibilize versões compatíveis antes de configurar CMake.
 | Sanitizers | Toolchain com `-fsanitize=address,undefined` e suporte a LSan. | ASan, LSan e UBSan do GCC 16.2.0 (Docker) | Validação local adicionada durante o trabalho. Ausente como requisito do build, Dockerfile e pipeline. | Diagnóstico opcional de memória e comportamento indefinido. | `sudo apt install g++`; GCC traz os runtimes correspondentes como dependências. |
 | Binutils | Sem versão fixada. | `nm`, `objdump` e `readelf` da toolchain Linux de validação | Novos usos na auditoria ELF, sem pacote de runtime acrescentado. | Auditoria Linux de exportação e dependências. CTest habilita a inspeção quando `CMAKE_NM` está disponível. | `sudo apt install binutils` |
 
+A aposentadoria do `FileRepository` removeu o código de armazenamento e de
+lock binários, sem remover pacotes externos. SQLite já fazia parte do build
+completo e agora é o backend padrão. O build independente do negócio e a
+GUI continuam sem depender diretamente da implementação SQLite. Docker,
+CI e Just mantêm a configuração de ferramentas. As receitas passam a rodar
+as suítes do CMake sem o backend aposentado.
+
 ## Docker e CI
 
 O [Dockerfile](../docker/Dockerfile) contém CMake, Ninja, `pkg-config`, Qt6

@@ -1,18 +1,17 @@
 # Histórico das issues e evidências {#m360_historico}
 
-O comparativo parte de `f723cf0`. As revisões de código validadas são
-`66285d8` na branch de trabalho e `56b9aba` na integração. Os commits de
-documentação posteriores não alteram os contratos. A análise também
-considerou os dois diagramas do documento acadêmico da Sprint 6, que
-permanece como referência da equipe.
+O comparativo parte de `f723cf0`. A tabela registra a entrega das dez issues
+e a evolução até a aposentadoria do `FileRepository`. A análise considera os
+dois diagramas do documento acadêmico da Sprint 6, que permanece como referência
+da equipe.
 
 | Issue | Entrega, arquivos e mudança de API | Dependências e impacto | Commits |
 | --- | --- | --- | --- |
 | S6-E1-02 (#44) | Forma canônica em `ValueClasses.h`, `ServiceOrder.h` e `OpeningData.h`. Construção padrão ou completa para os dados de abertura. | GUI conserva preenchimento campo a campo. Chamadas com inicialização designada ou parcial requerem migração. | `7f680fa`, `103535d`, `ad162e1` |
 | S7-E1-01 (#54) | `IServiceOrderService.h`, `ServiceOrderRepository.h` e contrato de apresentação. `updateIfState` exige gravação condicional atômica. | Serviços, repositórios da equipe e testes precisam adotar as interfaces. Recompilação de implementações externas. | `ab3c78e`, `298f00e`, `e8b9b3b` |
 | S7-E3-01 (#55) | `src/dataAccess` e `src/logicaNegocio` com targets próprios no CMake. Modo de build independente. | Uso explícito de `Threads::Threads`. Negócio independente de SQLite e Qt. | `eb45628`, `4804b20` |
-| S7-E3-02 (#56) | `src/main.cpp` e `src/presentation/Console.cpp`. Composição convencional e seleção de arquivo/SQLite pela CLI. | Entrega a base para S10-E3-08. Fábricas substituem a inclusão direta de repositórios concretos. | `eb45628`, `9c53774`, `ed05d53`, `e9c5031`, `e8b9b3b` |
-| S10-E3-01 (#60) | SQLite e Data Mapper em `src/dataAccess/SqliteRepository.cpp`. Transações, histórico, verificações de integridade e compatibilidade do arquivo binário. | SQLite ≥ 3.37 entra no módulo completo, no Docker e no CI. Reusa domínio por valor e habilita evolução versionada para Composite. | `efe3c3c`, `a2d0251`, `298f00e`, `e9c5031` |
+| S7-E3-02 (#56) | `src/main.cpp` e `src/presentation/Console.cpp`. Composição convencional. SQLite padrão e seleção de caminho pela CLI. | Entrega a base para S10-E3-08. Fábricas substituem a inclusão direta de repositórios concretos. | `eb45628`, `9c53774`, `ed05d53`, `e9c5031`, `e8b9b3b`, `a5ac888` |
+| S10-E3-01 (#60) | SQLite e Data Mapper em `src/dataAccess/SqliteRepository.cpp`. Transações, histórico, verificações de integridade. SQLite passa a ser a única persistência em disco. | SQLite ≥ 3.37 entra no módulo completo, no Docker e no CI. Reusa domínio por valor e habilita evolução versionada para Composite. | `efe3c3c`, `a2d0251`, `298f00e`, `e9c5031`, `a5ac888` |
 | S10-E3-02 (#61) | `AppConfig.h` e `AppConfig.cpp`. Singleton e snapshot por valor. | Console, fábricas e apresentação compartilham `ApplicationSettings`. | `d481633`, `1698b7a` |
 | S10-E1-02 (#80) | `ServiceOrderApi.h`, `ComponentExport.h` e cabeçalhos de extensão. Símbolos concretos ocultos, contratos públicos disponíveis. | Clientes migram para as fábricas. O Assembler polimórfico do diagrama posterior exige migração coordenada. | `8617fac`, `3456158`, `1698b7a`, `e8b9b3b`, `9296a2b` |
 | S10-E3-05 (#82) | Fábricas de repositório, serviço e vista. `makeServiceFactory(ServiceRules)` com extensão individual de regras. | GUI e persistência independem dos validadores específicos da #62. | `8617fac`, `a1df3ce`, `9296a2b` |
@@ -25,11 +24,56 @@ idênticas à revisão `3d7310d` e `471a2ea` registrou os testes oficiais com
 as adaptações de contrato. `da39000`, `e653664` e `56b9aba` são as
 reaplicações locais dos ajustes de QTest/Just, seleção da suíte Qt e documentação.
 
-## Validações registradas
+## Aposentadoria do backend binário
+
+Os commits `a5ac888` (trabalho) e `09790e6` (integração) removeram
+`FileRepository.cpp`, `FileRepository.hpp`, `FileWriteLock.h` e os três casos
+exclusivos de `test_file_repository.cpp`. O requisito acadêmico é persistência
+em banco de dados. SQLite tornou-se padrão para o console, as fábricas e a
+configuração. O CMake monta `dataAccess` apenas com memória e SQLite.
+Serialização do domínio, Data Mapper, Singleton, Handle-Body, Abstract Factory,
+injeção e IoC permanecem disponíveis.
+
+A mudança afeta o uso de configuração e os exemplos para a GUI e para a
+futura main cliente. A ABI de `ApplicationSettings` mudou, e componentes que
+a usam precisam ser recompilados em conjunto. A interface de serviço e o
+contrato de atualização condicional foram preservados nesta etapa. A extensão
+de regras e os pontos para a evolução de Handle-Body e Composite continuam
+no [guia de integração](Integracao.md). As dependências externas do build
+completo continuam as mesmas.
+
+A linha de base desta etapa passou com **96/96** na branch de trabalho e
+**160/160** na integração. Em RED, testes falharam ao exigir SQLite como
+padrão, confirmar o banco no caminho configurado, rejeitar o valor legado 0
+e rejeitar `--file` com caminhos válidos. Em GREEN, a fábrica passou a
+persistir em SQLite e a CLI repetiu abertura, orçamento, consulta e recusa
+com caminho implícito e explícito, reabrindo o armazenamento entre processos.
+Os testes funcionais, as disputas concorrentes e as fábricas continuam
+cobrindo os dois backends ativos. A IoC Qt reabre o SQLite para conferir a
+ordem do formulário. Foram removidos três casos binários e acrescentados
+dois de API. As adaptações dos cenários existentes mantiveram suas asserções
+de negócio e integridade.
+
+## Validação após a aposentadoria
+
+| Verificação | Branch de trabalho | Integração Qt |
+| --- | --- | --- |
+| CTest, Just e `just test-docker` | **95/95** | **159/159** |
+| ASan, LSan e UBSan | **95/95** | **159/159** |
+| Negócio independente | **26/26** | Mesmo módulo |
+| Concorrência | Memória e conexões SQLite independentes cobertas | Caso repetido 30 vezes, sem falhas |
+| Doxygen e exemplos | Índice e guias gerados. Cliente executado com memória e SQLite. | Índice e guias gerados. Cliente Qt offscreen criou o banco. Houve um aviso de limite de nós para o grafo de um helper de teste da GUI. |
+
+A inspeção ELF confirmou `libdataAccess.so`, `liblogicaNegocio.so` e
+`libgui.so`. SQLite está ligado a `dataAccess`. A GUI depende dos tipos de
+negócio e de Qt. As fontes de tela seguem idênticas à revisão oficial
+`3d7310d`. A validação executada é Linux e local.
+
+## Validações históricas anteriores à aposentadoria
 
 | Verificação | Trabalho | Integração |
 | --- | --- | --- |
-| CTest, Just e build Docker | **96/96**. A responsável pela entrega também confirmou pessoalmente os 96 testes no Ubuntu e no Docker. | **160/160** na última execução registrada, com unitários, funcionais, aceitação oficial e IoC Qt. |
+| CTest, Just e build Docker | **96/96**. A responsável pela entrega também confirmou pessoalmente os 96 testes no Ubuntu e no Docker. | **160/160** na revisão anterior à aposentadoria, com unitários, funcionais, aceitação oficial e IoC Qt. |
 | Negócio independente | **26/26** com `M360_BUSINESS_ONLY=ON`. | Mesmo módulo de negócio. |
 | ASan, LSan e UBSan | **96/96** | **160/160** |
 | Concorrência e persistência | Disputas atômicas entre orçamento e recusa, reconstrução, integridade e rollback. | A disputa foi repetida 30 vezes no caso que cobre os três backends. A GUI persistiu pelo arquivo e pelo SQLite. |
@@ -45,7 +89,7 @@ inspeciona símbolos e dependências. A inspeção e as suítes Qt validadas
 são Linux. O pipeline GitLab e a build Windows não fizeram parte das
 execuções registradas.
 
-Na revisão dos guias, uma compilação limpa nativa no Ubuntu confirmou
+Na revisão dos guias antes da aposentadoria, uma compilação limpa nativa no Ubuntu confirmou
 novamente **96/96**. O exemplo externo executou nos três modos de repositório.
 O cliente Qt compilou e executou em modo `offscreen`, com criação do arquivo
 SQLite. Doxygen gerou as páginas dos cinco guias nas duas árvores. Na

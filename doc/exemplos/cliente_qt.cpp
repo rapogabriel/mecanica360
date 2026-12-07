@@ -14,7 +14,6 @@ int main(int argc, char** argv) {
     }
 
     mecanica360::ApplicationSettings settings;
-    settings.repository = mecanica360::RepositoryKind::Sqlite;
     settings.sqlitePath = "oficina-qt.db";
     return mecanica360::runApplication(mecanica360::qtViewFactory(), settings);
 }

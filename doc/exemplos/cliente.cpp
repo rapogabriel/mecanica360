@@ -54,7 +54,7 @@ class DemoViewFactory final : public IViewFactory {
 
 int main(int argc, char** argv) {
     if (argc != 2) {
-        std::cerr << "Uso: m360_cliente memory|file|sqlite\n";
+        std::cerr << "Uso: m360_cliente memory|sqlite\n";
         return 2;
     }
 
@@ -62,12 +62,7 @@ int main(int argc, char** argv) {
     const std::string_view mode = argv[1];
     if (mode == "memory") {
         settings.repository = RepositoryKind::Memory;
-    } else if (mode == "file") {
-        settings.repository = RepositoryKind::File;
-        settings.dataPath = "exemplo.dat";
-        settings.indexPath = "exemplo.idx";
     } else if (mode == "sqlite") {
-        settings.repository = RepositoryKind::Sqlite;
         settings.sqlitePath = "exemplo.db";
     } else {
         std::cerr << "Backend desconhecido\n";

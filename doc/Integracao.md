@@ -45,10 +45,10 @@ usa `QTest::mouseClick`. Os filtros do CI localmente reproduzíveis são
 (funcionais, integração e IoC Qt) e `just teste main` (integração e IoC Qt).
 Na árvore de trabalho, sem GUI, as receitas selecionam os casos disponíveis.
 
-### Console com arquivo binário e SQLite
+### Console com SQLite
 
 Execute em uma pasta temporária para evitar gravar em dados de trabalho.
-O arquivo e o índice gerados são relativos ao diretório de execução.
+O caminho padrão é `mecanica360.db`, relativo ao diretório de execução.
 
 ```sh
 m360_app="$PWD/build/bin/app"
@@ -57,12 +57,40 @@ m360_demo="$(mktemp -d)"
   cd "$m360_demo"
   "$m360_app" open mechanic 7 42 ABC1D23 Gol 2015 Freios 100 3 Pastilha 2
   "$m360_app" list manager 1
-  "$m360_app" --file alternativa.dat alternativa.idx open mechanic 7 42 ABC1D23 Gol 2015 Freios 100 3 Pastilha 2
   "$m360_app" --sqlite oficina.db open mechanic 7 42 ABC1D23 Gol 2015 Freios 100 3 Pastilha 2
   "$m360_app" --sqlite oficina.db budget stockroom 5 1 90 100 3
   "$m360_app" --sqlite oficina.db show manager 1 1
 )
 ```
+
+### Migração de dados binários
+
+O `FileRepository`, `RepositoryKind::File`, `dataPath`, `indexPath` e
+`--file` foram aposentados. Para o fluxo atual, escolha um caminho SQLite e
+use `--sqlite CAMINHO` ou `ApplicationSettings::sqlitePath`. Os contratos
+públicos de serialização de domínio foram preservados nesta mudança.
+
+Se houver um par legado de dados e índice, interrompa gravações do aplicativo
+antigo, faça cópias verificadas dos dois arquivos e preserve os originais.
+Os nomes padrão antigos eram `service_orders.dat` e `index_id.idx`.
+Use um worktree separado da revisão `2de7cbb` para ler **as cópias** pela
+implementação anterior. Se o índice estiver ausente ou inválido, interrompa
+a migração para recuperar o par antes de exportar. Exporte apenas a versão
+de cada ordem apontada pelo índice, com ID, partes ordenadas, orçamento e
+todo o histórico com seus instantes originais.
+
+Importe para **um novo banco** SQLite de versão 1 em uma única transação
+com chaves estrangeiras habilitadas. Preserve os IDs explicitamente nas
+linhas de `orders` e nas dependentes, e valide a sequência para as próximas
+inserções. A API normal de `insert` gera IDs novos, por isso o importador
+precisa tratar essa etapa separadamente. Compare contagens, IDs, campos,
+ordem das peças, valores e histórico após reabrir o banco. Execute
+`PRAGMA integrity_check` e `PRAGMA foreign_key_check`, e aponte o aplicativo
+ao novo banco só após a conferência. Guarde o par original para recuperação.
+
+A busca por arquivos de dados e índice nos dois worktrees não encontrou
+pares legados. A estratégia é para uso se tais arquivos forem localizados
+em outro ambiente. Nenhuma conversão foi executada.
 
 ### Negócio independente, sanitizers e Doxygen
 
@@ -126,7 +154,6 @@ m360_demo="$(mktemp -d)"
 (
   cd "$m360_demo"
   "$m360_cliente" memory
-  "$m360_cliente" file
   "$m360_cliente" sqlite
 )
 ```
@@ -152,11 +179,11 @@ sem `--smoke` e sem a variável `QT_QPA_PLATFORM=offscreen`.
 | Issue | Arquivos a conhecer | Como integrar |
 | --- | --- | --- |
 | S6-E1-01 (#43) | `include/IServiceOrderService.h`, `include/ServiceOrderApi.h` | Use as oito assinaturas do [contrato](API.md). Implemente a interface em serviços próprios e forneça uma fábrica. Substitua construções de `ServiceOrderService` por `defaultServiceFactory().create(*repository)` onde o padrão servir. |
-| Repositórios externos e dublês (#54, #60) | `include/ServiceOrderRepository.h`, `include/IRepositoryFactory.h`, `tests/integration/test_concurrent_transitions.cpp` | Implemente `updateIfState` atomicamente e recompile. Faça `IRepositoryFactory::create(settings)` devolver seu backend e passe a fábrica como terceiro argumento de `runApplication`. Para os três backends existentes, basta escolher `RepositoryKind`. |
+| Repositórios externos e dublês (#54, #60) | `include/ServiceOrderRepository.h`, `include/IRepositoryFactory.h`, `tests/integration/test_concurrent_transitions.cpp` | Implemente `updateIfState` atomicamente e recompile. Faça `IRepositoryFactory::create(settings)` devolver seu backend e passe a fábrica como terceiro argumento de `runApplication`. Para usar memória ou SQLite, basta escolher `RepositoryKind`. |
 | GUI (#64–#72), adaptador #75 e testes #76–#77 | `include/gui/OrderGateway.h`, `src/presentation/QtViewFactory.cpp`, `tests/AcceptanceSupport.h` na integração | Reuse a porta da GUI. Trabalho visual fica nas telas. Lógica de casos de uso continua no serviço. Para escrita e leitura, o adaptador recebe o serviço e encaminha erros e resultados. Fixtures criam memória/serviço pelas fábricas. |
 | S10-E3-03 (#62) | `include/ServiceRules.h`, `include/IServiceFactory.h`, `tests/integration/test_public_api.cpp` | Implemente as regras desejadas e use `makeServiceFactory(rules)` como quarta dependência de `runApplication`. Validadores de entrada e política de acesso são extensões do serviço. A seleção da fábrica em execução e a escolha de políticas C++ em compilação são decisões distintas. |
 | S10-E3-08 | `src/main.cpp`, `include/Application.h`, `doc/exemplos/cliente_qt.cpp` | A composição convencional continua explícita. A futura aplicação cliente fornece configurações e fábricas. Para Qt, crie `QApplication` na thread gráfica e chame `runApplication(qtViewFactory(), settings)` antes do loop de eventos. |
-| S8-E2-01 e S8-E3-01 | `src/dataAccess/SqliteRepository.cpp`, `include/ServiceOrder.h`, `include/OpeningData.h` | O handle SQLite já preserva a posse e a conexão em `Body`. O template da equipe não aparece nas referências locais. Ao migrar os tipos de domínio, preserve cópias independentes, serialização binária, IDs, orçamento e histórico. Reavalie os contratos que hoje retornam ordens por valor. |
+| S8-E2-01 e S8-E3-01 | `src/dataAccess/SqliteRepository.cpp`, `include/ServiceOrder.h`, `include/OpeningData.h` | O handle SQLite já preserva a posse e a conexão em `Body`. O template da equipe não aparece nas referências locais. Ao migrar os tipos de domínio, preserve cópias independentes, os contratos de serialização ainda públicos, IDs, orçamento e histórico. Reavalie os contratos que hoje retornam ordens por valor. |
 | S9-E3-01 | `SqliteOrderMapper` em `src/dataAccess/SqliteRepository.cpp` | Se Composite for adotado, desenhe uma migração de esquema versionada após definir a relação entre peças e itens. Uma representação relacional pode usar ordem, nó pai, posição e tipo, com validação de referências e ciclos. Preserve leitura e migração do esquema de versão 1. A implementação do Composite não está nas referências locais conferidas. |
 
 O documento original da Sprint 6 apresenta primeiro o modelo com objetos

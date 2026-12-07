@@ -57,7 +57,7 @@ chamar o repositório.
 
 O CMake aplica visibilidade restrita. `ComponentExport.h` marca os símbolos
 públicos das bibliotecas, inclusive na configuração de DLLs. As classes
-`ServiceOrderService`, `FakeRepository`, `FileRepository`, `SqliteRepository`
+`ServiceOrderService`, `FakeRepository`, `SqliteRepository`
 e as telas Qt ficam internas. Os testes que exercitam diretamente as
 implementações reutilizam os objetos compilados pelos respectivos targets.
 Clientes públicos ligam as bibliotecas compartilhadas.
@@ -76,24 +76,20 @@ Clientes públicos ligam as bibliotecas compartilhadas.
 
 ## Escolha do armazenamento
 
-**A aplicação seleciona um repositório por composição.** O build completo
-contém os três backends, mas a fábrica padrão cria apenas aquele indicado em
-`ApplicationSettings::repository`. Os padrões da API e do console são
-`RepositoryKind::File`, `service_orders.dat` e `index_id.idx`. No console,
-`--file DADOS INDICE` troca os caminhos, e `--sqlite BANCO` muda o backend.
-A seleção de `RepositoryKind::Memory` está disponível pela API. O
-[exemplo compilável](exemplos/cliente.cpp) executa os três modos.
-As instâncias independentes podem selecionar backends distintos, como fazem
-os testes. A troca de backend envolve arquivos diferentes e não converte
-automaticamente os registros.
+**A aplicação seleciona um repositório por composição.** A fábrica padrão
+cria a implementação indicada em `ApplicationSettings::repository`.
+`RepositoryKind::Sqlite` é o padrão e a única opção que persiste em disco.
+O caminho padrão é `mecanica360.db`, relativo ao diretório de execução.
+O console aceita `--sqlite BANCO` para trocar o caminho. Selecione
+`RepositoryKind::Memory` pela API para usar o backend em memória.
+O [exemplo compilável](exemplos/cliente.cpp) exercita as duas opções.
 
 | Backend | Armazenamento e concorrência | Limitações |
 | --- | --- | --- |
 | `FakeRepository` | Vetor por instância e contador iniciado em 1. Um mutex no módulo protege as operações, incluindo comparação e gravação. | Dados desaparecem ao destruir a instância. Consultas percorrem o vetor. |
-| `FileRepository` | Registros binários serializados por apêndice. Um segundo arquivo guarda ID e offset. Escritores cooperam pelo lock lateral `.lock` associado ao índice. | Instâncias que compartilham dados devem usar o mesmo par de caminhos. O arquivo cresce com as revisões. A recuperação do índice perdido é externa e não há garantia contra perda de energia. |
-| `SqliteRepository` | Banco relacional em arquivo, com `:memory:` disponível por conexão. O caminho vem de `sqlitePath`. O construtor abre ou cria o banco. A conexão tem mutex e espera de até 5 s por bloqueios do SQLite. | Pasta pai deve existir. Escritas disputam o bloqueio do SQLite. Esquema de versão incompatível é rejeitado. `:memory:` descarta os dados ao fechar a conexão. |
+| `SqliteRepository` | Banco relacional em arquivo, com `:memory:` disponível por conexão. A conexão tem mutex e espera de até 5 s por bloqueios do SQLite. | A pasta pai deve existir. Escritas disputam o bloqueio do SQLite. Esquema de versão incompatível é rejeitado. `:memory:` descarta os dados ao fechar a conexão. |
 
-### Gravação atômica e integridade do arquivo
+### Atualização atômica
 
 O orçamento e a recusa são operações incompatíveis enquanto a mesma ordem
 está em `PendingBudget`. Cada serviço trabalha em uma cópia, aplica a
@@ -103,16 +99,10 @@ ou o histórico da tentativa perdedora. `update` continua sendo uma operação
 incondicional para quem já detém o controle da atualização. Dublês e
 implementações externas devem proteger a comparação e a substituição juntas.
 
-No arquivo binário, escritores mantêm o lock do índice durante verificação
-do estado, alocação do próximo ID, escrita e publicação. A gravação prepara
-um índice temporário no mesmo sistema de arquivos, acrescenta e fecha o
-registro de dados e publica o índice por rename. Antes da publicação, leitores
-continuam acessando a versão anterior. Uma consulta abre um único índice e
-verifica tamanho, ID, offset e correspondência com o registro quando o lê.
-Falhas de I/O antes da publicação preservam o índice anterior e a recuperação
-tenta remover o apêndice. Um encerramento abrupto pode deixar dados órfãos.
-Com dados presentes e índice ausente ou vazio, o backend recusa novas
-gravações até a recuperação. O formato de registros e índice foi preservado.
+A implementação binária foi aposentada pelo requisito de usar banco de
+dados. Sua contribuição permanece no Git. O
+[guia de integração](Integracao.md#migração-de-dados-binários) descreve como
+tratar arquivos legados encontrados fora das árvores ativas.
 
 ### Esquema SQLite e transações
 

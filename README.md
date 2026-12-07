@@ -115,9 +115,11 @@ ctest --test-dir build --output-on-failure
 build/bin/app --help
 ```
 
-O console usa arquivo binário por padrão. Para SQLite, adicione
-`--sqlite CAMINHO` antes do comando. Clientes C++ também podem selecionar
-o backend em memória. A integração com a GUI exige Qt6. Consulte os comandos
+O console usa SQLite e cria `mecanica360.db` no diretório de execução.
+Para trocar o caminho, adicione `--sqlite CAMINHO` antes do comando.
+Clientes C++ também podem selecionar o backend em memória.
+O `FileRepository` foi aposentado após a definição acadêmica de usar um
+banco de dados. A integração com a GUI exige Qt6. Consulte os comandos
 completos, inclusive para Just, Docker, Doxygen e sanitizers, no guia abaixo.
 
 ## Documentação técnica
