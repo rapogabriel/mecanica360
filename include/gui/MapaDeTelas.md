@@ -1,6 +1,6 @@
 @page gui_contrato Contrato da GUI: mapa de telas por perfil e navegação
 
-@brief Mapa operação → tela → perfil, fluxo de navegação, interface `OrderGateway` e regra de exibição de erros.
+@brief Mapa operação → tela → perfil, fluxo de navegação, interface `OrderGateway`, `IServiceOrderView` e regra de exibição de erros.
 
 > **Status:** em revisão (issues #64 e #73), aguardando validação do grupo.
 > Este documento não contém código Qt. A identidade visual (tema escuro com o laranja da logo)
@@ -14,11 +14,12 @@
 @section gui_escopo 1. Escopo
 
 A GUI conhece apenas a interface abstrata `OrderGateway` (`include/gui/OrderGateway.h`), cujas
-assinaturas espelham as 7 operações de `ServiceOrderService` (`include/ServiceOrderService.h`);
-a sobrecarga `checkSO(user, id)` é equivalente a `checkSOById` e não é repetida. A adaptação
-para o serviço concreto fica fora do módulo `gui`: hoje o único adaptador
-(`ServiceOrderGatewayAdapter`) existe apenas em `tests/`, e não há adaptador de produção até a
-integração (issue #75).
+assinaturas espelham as 7 operações da interface pública `IServiceOrderService`
+(`include/IServiceOrderService.h`); a sobrecarga `checkSO(user, id)` dessa interface é
+equivalente a `checkSOById` e não é repetida no `OrderGateway`. A adaptação para o serviço fica
+fora do módulo `gui`: em produção, `OrderGatewayAdapter` (`src/presentation/QtViewFactory.cpp`)
+delega cada operação a `IServiceOrderService`; nos testes de aceitação,
+`ServiceOrderGatewayAdapter` (`tests/`) liga as telas ao serviço real.
 Só existem telas com operação correspondente. Ficam **fora** do escopo, por não haver operação no serviço:
 
 - login/senha ou qualquer autenticação;
@@ -146,10 +147,23 @@ validade dos dados é o serviço, e a GUI só apresenta o resultado.
 | `checkSOById(user, soId)` | consulta uma OS, respeitando a visibilidade do perfil | Mecânico, Cliente, Gerente |
 | `listRejectedDueLackOfStock(user)` | lista as OS recusadas por falta de estoque | Gerente |
 
-A porta é provisória: quando a interface pública `IServiceOrderService` (issue #43) existir na
-`develop`, ela a substitui, com as mesmas operações e tipos (ver issue #75).
+`IServiceOrderService` (`include/IServiceOrderService.h`) já existe na `develop`, e
+`OrderGatewayAdapter` (`src/presentation/QtViewFactory.cpp`) adapta uma à outra, com as mesmas
+operações e tipos. O cabeçalho `OrderGateway.h` ainda prevê a substituição da porta pela
+interface pública; manter a porta ou removê-la é decisão do grupo.
 
 A GUI **não** implementa regra de negócio nem acessa persistência.
+
+@subsection gui_view 6.1 Contrato `IServiceOrderView`
+
+`IServiceOrderView` (`include/IServiceOrderView.h`) existe na `develop`, mas é a fronteira entre a
+apresentação e o ponto de composição, não uma interface de exibição por tela. Seu único método,
+`run(service, settings)`, executa a apresentação até o encerramento e devolve o código de saída.
+
+- `qtViewFactory()` (`src/presentation/QtViewFactory.cpp`) entrega a implementação Qt, que
+  exige uma `QApplication` na thread atual, cria a `MainWindow`, liga o `OrderGatewayAdapter` e
+  entra no loop de eventos.
+- `runApplication` (`include/Application.h`) compõe repositório, serviço e vista.
 
 @section gui_erros 7. Regra de exibição de erros
 
