@@ -111,3 +111,26 @@ TEST_CASE("ServiceOrder: copia e independente da original", "[unit][service_orde
     CHECK(a.state() == OrderStatus::PendingBudget);
     CHECK(a.history().empty());
 }
+TEST_CASE("ServiceOrder preserva valores compostos ao copiar, atribuir e mover", "[canonical]") {
+    ServiceOrder original(validOpening(), 7);
+    original.assignId(42);
+    original.attachBudget(Budget(2.5, 3.25, 4));
+    original.transition(OrderStatus::PendingAcceptance, 5);
+    ServiceOrder copied(original);
+    ServiceOrder assigned;
+    assigned = copied;
+    const auto& alias = assigned;
+    assigned = alias;
+    ServiceOrder moved(std::move(assigned));
+    assigned = std::move(moved);
+    REQUIRE(assigned.budget());
+    CHECK(assigned.budget()->total() == 5.75);
+    REQUIRE(assigned.history().size() == 1);
+    CHECK(assigned.history().front().instant() == original.history().front().instant());
+    CHECK(assigned.history().front().responsibleId() == 5);
+    CHECK(assigned.parts().front().description() == original.parts().front().description());
+    CHECK(assigned.parts().data() != original.parts().data());
+    CHECK(assigned.history().data() != original.history().data());
+    assigned.assignId(11);
+    CHECK(original.id() == 42);
+}

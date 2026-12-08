@@ -16,22 +16,17 @@ namespace mecanica360 {
  * no estado `PendingBudget`. O uso de `std::nullopt` sinaliza a ausência explícita 
  * de valores orçamentários nesta fase.
  */
-ServiceOrder::ServiceOrder(const OpeningData& data, int mechanicId) {
-    this->data = data;
-    mechanicId_ = mechanicId;
-    state_ = OrderStatus::PendingBudget;
-    budget_ = std::nullopt;
-}
-ServiceOrder::ServiceOrder()=default;
+ServiceOrder::ServiceOrder(const OpeningData& data, int mechanicId)
+    : mechanicId_(mechanicId), data_(data) {}
 
 int ServiceOrder::id() const { return id_; }
-int ServiceOrder::clientId() const { return data.clientId; }
+int ServiceOrder::clientId() const { return data_.clientId; }
 int ServiceOrder::mechanicId() const { return mechanicId_; }
-const Vehicle& ServiceOrder::vehicle() const { return data.vehicle; }
-const std::string& ServiceOrder::diagnosis() const { return data.diagnosis; }
-const std::vector<NecessaryPart>& ServiceOrder::parts() const { return data.parts; }
-double ServiceOrder::labor() const { return data.labor; }
-int ServiceOrder::deadline() const { return data.deadline; }
+const Vehicle& ServiceOrder::vehicle() const { return data_.vehicle; }
+const std::string& ServiceOrder::diagnosis() const { return data_.diagnosis; }
+const std::vector<NecessaryPart>& ServiceOrder::parts() const { return data_.parts; }
+double ServiceOrder::labor() const { return data_.labor; }
+int ServiceOrder::deadline() const { return data_.deadline; }
 OrderStatus ServiceOrder::state() const { return state_; }
 std::optional<Budget> ServiceOrder::budget() const { return budget_; }
 const std::vector<StatusHistory>& ServiceOrder::history() const { return history_; }
@@ -80,22 +75,22 @@ void ServiceOrder::serialize(std::ofstream& out) const {
     using namespace serialization_utils;
 
     writePrimitive(out, id_);
-    writePrimitive(out, data.clientId);
+    writePrimitive(out, data_.clientId);
     writePrimitive(out, mechanicId_);
 
-    data.vehicle.serialize(out);
+    data_.vehicle.serialize(out);
 
-    writeString(out, data.diagnosis);
+    writeString(out, data_.diagnosis);
 
     // Serializando vetor de peças
-    size_t partsCount = data.parts.size();
+    size_t partsCount = data_.parts.size();
     writePrimitive(out, partsCount);
-    for (const auto& part : data.parts) {
+    for (const auto& part : data_.parts) {
         part.serialize(out);
     }
 
-    writePrimitive(out, data.labor);
-    writePrimitive(out, data.deadline);
+    writePrimitive(out, data_.labor);
+    writePrimitive(out, data_.deadline);
     writePrimitive(out, state_);
 
     // Serializando std::optional<Budget>
@@ -117,24 +112,24 @@ void ServiceOrder::deserialize(std::ifstream& in) {
     using namespace serialization_utils;
 
     readPrimitive(in, id_);
-    readPrimitive(in, data.clientId);
+    readPrimitive(in, data_.clientId);
     readPrimitive(in, mechanicId_);
 
-    data.vehicle.deserialize(in);
+    data_.vehicle.deserialize(in);
 
-    readString(in, data.diagnosis);
+    readString(in, data_.diagnosis);
 
     // Desserializando vetor de peças
     size_t partsCount = 0;
     readPrimitive(in, partsCount);
     
-    data.parts.resize(partsCount);
+    data_.parts.resize(partsCount);
     for (size_t i = 0; i < partsCount; ++i) {
-        data.parts[i].deserialize(in);
+        data_.parts[i].deserialize(in);
     }
 
-    readPrimitive(in, data.labor);
-    readPrimitive(in, data.deadline);
+    readPrimitive(in, data_.labor);
+    readPrimitive(in, data_.deadline);
     readPrimitive(in, state_);
 
     // Desserializando std::optional<Budget>

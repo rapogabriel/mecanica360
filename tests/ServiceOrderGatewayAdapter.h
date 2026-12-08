@@ -5,9 +5,8 @@
  * Permite que os testes de aceitação da GUI usem as regras de negócio reais (permissões,
  * validações, máquina de estados) sem depender do dublê `StubOrderGateway`.
  *
- * @note Existe apenas para os testes. O adaptador de produção pertence à integração
- *       (issue #75) e fica fora do módulo `gui`; quando `IServiceOrderService` (issue #43)
- *       estiver disponível na `develop`, este adaptador deve ser substituído por ela.
+ * @note Este suporte de aceitação consome o contrato público `IServiceOrderService` (#43).
+ *       A composição de produção usa `qtViewFactory()`.
  */
 
 #pragma once
@@ -17,7 +16,7 @@
 
 #include "OpeningData.h"
 #include "ServiceOrder.h"
-#include "ServiceOrderService.h"
+#include "IServiceOrderService.h"
 #include "Types.h"
 #include "ValueClasses.h"
 #include "gui/OrderGateway.h"
@@ -33,7 +32,7 @@ public:
     using Orders = std::vector<mecanica360::ServiceOrder>;
 
     /// @param service Serviço de negócio; precisa viver mais que o adaptador.
-    explicit ServiceOrderGatewayAdapter(mecanica360::ServiceOrderService& service)
+    explicit ServiceOrderGatewayAdapter(mecanica360::IServiceOrderService& service)
         : service_(service) {}
 
     std::expected<int, Error> openSO(const mecanica360::User& user,
@@ -70,5 +69,5 @@ public:
     }
 
  private:
-    mecanica360::ServiceOrderService& service_;
+    mecanica360::IServiceOrderService& service_;
 };

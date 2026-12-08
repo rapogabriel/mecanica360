@@ -1,17 +1,19 @@
 // CU-03 (rejectDueLackOfStock): Cenarios CT-03.1 a CT-03.4.
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <ctime>
 
-#include "../Fixtures.h"
-#include "ServiceOrderService.h"
+#include "FunctionalContext.h"
 
 using namespace fx;
 
 SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("uma OS em Orcamento pendente, sem orcamento, e o almoxarife constatou falta de pecas") {
-        FakeRepository repo;
-        const int id = seed(repo, 10, 7);
-        ServiceOrderService service(repo);
+        FunctionalContext context(backend);
+        auto& service = context.service();
+        const int id = seed(service, 10, 7);
 
         WHEN("o almoxarife confirma a recusa") {
             const std::time_t before = std::time(nullptr);
@@ -22,7 +24,7 @@ SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
                  "uma mudanca com responsavel e instante") {
                 REQUIRE(r.has_value());
 
-                auto so = repo.findById(id);
+                auto so = service.checkSOById(manager(), id);
                 REQUIRE(so.has_value());
                 CHECK(so->state() == OrderStatus::RejectedLackOfStock);
                 CHECK(!so->budget().has_value());
@@ -39,11 +41,13 @@ SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
 }
 
 SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("um mecanico autenticado que conhece uma OS em Orcamento pendente") {
-        FakeRepository repo;
-        const int id = seed(repo, 10, 7);
-        const auto before = snapOf(repo, id);
-        ServiceOrderService service(repo);
+        FunctionalContext context(backend);
+        auto& service = context.service();
+        const int id = seed(service, 10, 7);
+        const auto before = snapOf(service, id);
 
         WHEN("o mecanico tenta recusa-la por falta de estoque") {
             auto r = service.rejectDueLackOfStock(mechanic(7), id);
@@ -51,13 +55,15 @@ SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
             THEN("a operacao e negada e estado e historico da OS nao mudam") {
                 REQUIRE(!r.has_value());
                 CHECK(r.error() == OrderError::AcessDenied);
-                CHECK(snapOf(repo, id) == before);
+                CHECK(snapOf(service, id) == before);
             }
         }
     }
 }
 
 SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("um almoxarife autenticado e uma OS inicialmente em Pendente aceitacao ou ja Recusada "
           "por falta de estoque") {
         const OrderStatus states[] = {OrderStatus::PendingAcceptance,
@@ -66,15 +72,15 @@ SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
         WHEN("o almoxarife solicita nova recusa") {
             THEN("a transicao e rejeitada e nao se acrescenta registro de historico") {
                 for (OrderStatus s : states) {
-                    FakeRepository repo;
-                    const int id = seed(repo, 10, 7, s);
-                    const auto before = snapOf(repo, id);
-                    ServiceOrderService service(repo);
+                    FunctionalContext context(backend);
+                    auto& service = context.service();
+                    const int id = seed(service, 10, 7, s);
+                    const auto before = snapOf(service, id);
                     auto r = service.rejectDueLackOfStock(stockroom(), id);
                     REQUIRE(!r.has_value());
                     CHECK(r.error() == OrderError::InvalidTransition);
-                    CHECK(snapOf(repo, id) == before);
-                    CHECK(snapOf(repo, id).historySize == 1);
+                    CHECK(snapOf(service, id) == before);
+                    CHECK(snapOf(service, id).historySize == 1);
                 }
             }
         }
@@ -82,11 +88,13 @@ SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
 }
 
 SCENARIO("CT-03.4 - OS inexistente", "[func][cu03]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("um almoxarife autenticado que indica numero que nao corresponde a qualquer OS") {
-        FakeRepository repo;
-        const int id = seed(repo, 10, 7);
-        const auto before = snapOf(repo, id);
-        ServiceOrderService service(repo);
+        FunctionalContext context(backend);
+        auto& service = context.service();
+        const int id = seed(service, 10, 7);
+        const auto before = snapOf(service, id);
 
         WHEN("ele solicita a recusa por falta de estoque") {
             auto r = service.rejectDueLackOfStock(stockroom(), 999);
@@ -94,8 +102,8 @@ SCENARIO("CT-03.4 - OS inexistente", "[func][cu03]") {
             THEN("o sistema informa que a OS nao existe e nao altera qualquer registro") {
                 REQUIRE(!r.has_value());
                 CHECK(r.error() == OrderError::ServiceOrderNotFound);
-                CHECK(repo.listAll().size() == 1);
-                CHECK(snapOf(repo, id) == before);
+                CHECK(service.checkSO(manager()).value().size() == 1);
+                CHECK(snapOf(service, id) == before);
             }
         }
     }

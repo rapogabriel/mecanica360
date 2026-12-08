@@ -4,97 +4,138 @@ project(MeuProjeto LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
-
-# Resolve o diretório raiz do projeto (pasta pai de onde está este CMakeLists.txt)
 cmake_path(GET CMAKE_CURRENT_SOURCE_DIR PARENT_PATH PROJECT_ROOT)
+find_package(Threads REQUIRED)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-find_package(Catch2 3 REQUIRED)
+function(configure_component target)
+    target_include_directories(${target} PUBLIC "${PROJECT_ROOT}/include")
+    target_compile_options(${target} PRIVATE
+        $<$<CXX_COMPILER_ID:MSVC>:/W4>
+        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>)
+    set_target_properties(${target} PROPERTIES
+        CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+endfunction()
 
-# Fontes e headers
-file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS
-    "${PROJECT_ROOT}/src/*.cpp"
-)
-file(GLOB_RECURSE PROJECT_HEADERS CONFIGURE_DEPENDS
-    "${PROJECT_ROOT}/include/*.h"
-    "${PROJECT_ROOT}/include/*.hpp"
-)
+file(GLOB BUSINESS_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/src/logicaNegocio/*.cpp")
+add_library(logicaNegocio SHARED ${BUSINESS_SOURCES})
+configure_component(logicaNegocio)
+target_link_libraries(logicaNegocio PRIVATE Threads::Threads)
 
-# Retira main.cpp (quando existir) e o FakeRepository da biblioteca principal
-set(MAIN_SOURCE "${PROJECT_ROOT}/src/main.cpp")
-set(FAKE_REPO_SOURCE "${PROJECT_ROOT}/src/FakeRepository.cpp")
-list(REMOVE_ITEM PROJECT_SOURCES "${MAIN_SOURCE}" "${FAKE_REPO_SOURCE}")
-
-add_library(project_lib STATIC
-    ${PROJECT_SOURCES}
-    ${PROJECT_HEADERS}
-)
-
-target_include_directories(project_lib PUBLIC
-    "${PROJECT_ROOT}/include"
-)
-
-target_link_libraries(project_lib PUBLIC
-    Qt6::Core
-    Qt6::Gui
-    Qt6::Widgets
-)
-
-target_compile_options(project_lib PRIVATE -Wall -Wextra -Wpedantic)
-
-# Executável principal (só é criado quando src/main.cpp existir)
-if(EXISTS "${MAIN_SOURCE}")
-    add_executable(app "${MAIN_SOURCE}")
-    target_link_libraries(app PRIVATE project_lib)
+option(M360_BUSINESS_ONLY "Build and test the business module without SQLite or Qt" OFF)
+if(M360_BUSINESS_ONLY)
+    include(CTest)
+    if(BUILD_TESTING)
+        find_package(Catch2 3 REQUIRED)
+        include(Catch)
+        add_executable(tests_business
+            "${PROJECT_ROOT}/tests/unit/test_app_config.cpp"
+            "${PROJECT_ROOT}/tests/unit/test_service_order.cpp"
+            "${PROJECT_ROOT}/tests/unit/test_value_classes.cpp"
+            "${PROJECT_ROOT}/tests/integration/test_service_construction.cpp"
+            "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp")
+        target_compile_definitions(tests_business PRIVATE M360_BUSINESS_ONLY)
+        target_include_directories(tests_business PRIVATE "${PROJECT_ROOT}/src/dataAccess")
+        target_link_libraries(tests_business PRIVATE logicaNegocio Threads::Threads Catch2::Catch2WithMain)
+        catch_discover_tests(tests_business)
+    endif()
+    return()
 endif()
 
-# Testes separados por subpasta (unit, func, integration)
+find_package(SQLite3 3.37 REQUIRED)
+add_library(data_implementations OBJECT
+    "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp"
+    "${PROJECT_ROOT}/src/dataAccess/SqliteRepository.cpp")
+configure_component(data_implementations)
+set_target_properties(data_implementations PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(data_implementations PRIVATE logicaNegocio SQLite::SQLite3 Threads::Threads)
+
+add_library(dataAccess SHARED "${PROJECT_ROOT}/src/dataAccess/RepositoryFactory.cpp")
+configure_component(dataAccess)
+target_link_libraries(dataAccess PUBLIC logicaNegocio PRIVATE data_implementations)
+
+add_custom_target(components DEPENDS dataAccess logicaNegocio)
+
+set(M360_GUI_SOURCE_ROOT "${PROJECT_ROOT}" CACHE PATH "Tree containing the official Qt GUI")
+file(GLOB GUI_SOURCES CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/src/gui/*.cpp")
+if(GUI_SOURCES)
+    file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/include/gui/*.h"
+                                             "${M360_GUI_SOURCE_ROOT}/src/gui/*.h")
+    find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS})
+    configure_component(gui_widgets)
+    target_include_directories(gui_widgets PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
+    set_target_properties(gui_widgets PROPERTIES
+        AUTOMOC ON AUTORCC ON AUTOUIC ON POSITION_INDEPENDENT_CODE ON)
+    target_link_libraries(gui_widgets PUBLIC Qt6::Widgets logicaNegocio)
+
+    add_library(gui SHARED "${PROJECT_ROOT}/src/presentation/QtViewFactory.cpp")
+    configure_component(gui)
+    target_link_libraries(gui PUBLIC logicaNegocio PRIVATE gui_widgets)
+    add_dependencies(components gui)
+endif()
+
+add_executable(app "${PROJECT_ROOT}/src/main.cpp" "${PROJECT_ROOT}/src/presentation/Console.cpp")
+target_link_libraries(app PRIVATE dataAccess logicaNegocio)
+
 include(CTest)
 if(BUILD_TESTING)
+    find_package(Catch2 3 REQUIRED)
     include(Catch)
-
-    # QtTest só para os testes de aceitação da GUI (tests/func): simula cliques e digitação.
-    # Não é dependência da biblioteca de produção (project_lib).
-    find_package(Qt6 REQUIRED COMPONENTS Test)
-
-    # Biblioteca auxiliar de testes (contém o FakeRepository, se existir)
-    add_library(test_support INTERFACE)
-    if(EXISTS "${FAKE_REPO_SOURCE}")
-        add_library(fake_repo_lib STATIC "${FAKE_REPO_SOURCE}")
-        target_link_libraries(fake_repo_lib PUBLIC project_lib)
-        target_link_libraries(test_support INTERFACE fake_repo_lib)
-    endif()
 
     function(add_test_suite suite_name)
         file(GLOB_RECURSE SUITE_SOURCES CONFIGURE_DEPENDS
-            "${PROJECT_ROOT}/tests/${suite_name}/*.cpp"
-        )
-
-        # Só cria o target se houver arquivos .cpp na pasta
-        if(SUITE_SOURCES)
-            add_executable(tests_${suite_name} ${SUITE_SOURCES})
-            target_link_libraries(tests_${suite_name} PRIVATE
-                project_lib
-                test_support
-                Catch2::Catch2WithMain
-            )
-            if(suite_name STREQUAL "func")
-                target_link_libraries(tests_${suite_name} PRIVATE Qt6::Test)
-            endif()
-            catch_discover_tests(tests_${suite_name}
-                TEST_PREFIX "[${suite_name}] "
-                PROPERTIES LABELS "${suite_name}"
-            )
-        else()
-            message(WARNING "Nenhum .cpp encontrado em ${PROJECT_ROOT}/tests/${suite_name}")
-        endif()
+            "${PROJECT_ROOT}/tests/${suite_name}/*.cpp")
+        list(REMOVE_ITEM SUITE_SOURCES "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
+        add_executable(tests_${suite_name} ${SUITE_SOURCES})
+        target_link_libraries(tests_${suite_name} PRIVATE logicaNegocio Catch2::Catch2WithMain)
+        catch_discover_tests(tests_${suite_name}
+            TEST_PREFIX "[${suite_name}] "
+            PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     endfunction()
 
     add_test_suite(unit)
     add_test_suite(func)
     add_test_suite(integration)
+    add_executable(tests_public_api "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
+    target_link_libraries(tests_public_api PRIVATE dataAccess logicaNegocio Catch2::Catch2WithMain)
+    catch_discover_tests(tests_public_api TEST_PREFIX "[api] " PROPERTIES LABELS integration)
+    add_dependencies(tests_integration tests_public_api)
+    target_link_libraries(tests_integration PRIVATE dataAccess Threads::Threads)
+    target_link_libraries(tests_func PRIVATE dataAccess)
+    target_include_directories(tests_unit PRIVATE "${PROJECT_ROOT}/src/dataAccess")
+    target_link_libraries(tests_unit PRIVATE data_implementations SQLite::SQLite3 Threads::Threads)
+
+    if(TARGET gui)
+        find_package(Qt6 REQUIRED COMPONENTS Test)
+        target_link_libraries(tests_unit PRIVATE gui_widgets)
+        target_link_libraries(tests_func PRIVATE gui_widgets Qt6::Test)
+        add_executable(tests_gui_ioc "${PROJECT_ROOT}/tests/gui_ioc/test_gui_ioc.cpp")
+        target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Qt6::Widgets Qt6::Test
+                                                 Catch2::Catch2WithMain)
+        catch_discover_tests(tests_gui_ioc PROPERTIES LABELS gui
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+        add_dependencies(tests_integration tests_gui_ioc)
+        set(gui_export_argument "-DGUI=$<TARGET_FILE:gui>")
+    endif()
+
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_NM)
+        if(CMAKE_OBJDUMP)
+            set(dependency_check_argument "-DOBJDUMP=${CMAKE_OBJDUMP}")
+        endif()
+        add_test(NAME "[integration] símbolos públicos" COMMAND "${CMAKE_COMMAND}"
+            "-DNM=${CMAKE_NM}"
+            "-DDATA=$<TARGET_FILE:dataAccess>"
+            "-DBUSINESS=$<TARGET_FILE:logicaNegocio>"
+            ${gui_export_argument} ${dependency_check_argument}
+            -P "${PROJECT_ROOT}/tests/integration/check_exports.cmake")
+        set_tests_properties("[integration] símbolos públicos" PROPERTIES LABELS integration)
+    endif()
+
+    add_dependencies(tests_integration app)
+    add_test(NAME "[integration] app convencional" COMMAND "${CMAKE_COMMAND}"
+        "-DAPP=$<TARGET_FILE:app>" -P "${PROJECT_ROOT}/tests/integration/test_app.cmake")
+    set_tests_properties("[integration] app convencional" PROPERTIES LABELS integration)
 endif()

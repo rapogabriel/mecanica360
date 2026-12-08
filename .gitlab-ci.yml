@@ -33,7 +33,8 @@ variables:
         qt6-base-dev
         qt6-base-dev-tools
         libgl1-mesa-dev
-        catch2
+        libcatch2-dev
+        libsqlite3-dev
         curl
     - curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to /usr/local/bin
 

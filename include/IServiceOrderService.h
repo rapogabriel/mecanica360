@@ -1,41 +1,22 @@
-/**
- * @file ServiceOrderService.h
- * @brief Define o serviço de regras de negócio para gerenciamento de ordens de serviço.
- */
-
 #pragma once
 
 #include <expected>
 #include <vector>
 
-#include "OpeningData.h"
-#include "ServiceOrder.h"
-#include "ServiceOrderRepository.h"
-#include "Types.h"
-#include "ValueClasses.h"
-
 namespace mecanica360 {
 
-/**
- * @brief Serviço responsável pela lógica de negócio das ordens de serviço.
- *
- * Depende da abstração `ServiceOrderRepository`, injetada por referência.
- * O repositório fornecido deve permanecer válido durante todo o ciclo de vida
- * da instância deste serviço.
- *
- * Erros de negócio (`OrderError`) são retornados via `std::expected` sem
- * alterar nenhum registro persistido. As verificações seguem a ordem:
- * permissão, validade dos dados, existência da ordem, visibilidade e estado.
- * Exceções são reservadas a violações de contrato do domínio ou do repositório.
- */
-class ServiceOrderService {
+class User;
+class Budget;
+class ServiceOrder;
+struct OpeningData;
+enum class OrderError;
+
+/// @brief Operações dos casos de uso de ordens de serviço.
+/// @details Erros de negócio são retornados por std::expected e preservam os registros.
+/// Falhas de infraestrutura podem propagar exceções do repositório.
+class IServiceOrderService {
 public:
-    /**
-     * @brief Constrói o serviço associado a um repositório de ordens de serviço.
-     *
-     * @param repository Referência ao repositório concreto que armazenará as ordens.
-     */
-    explicit ServiceOrderService(ServiceOrderRepository& repository);
+    virtual ~IServiceOrderService() = default;
 
     /**
      * @brief Abre uma nova ordem de serviço no estado `PendingBudget`.
@@ -47,7 +28,7 @@ public:
      * @return Identificador único da ordem criada ou `OrderError`
      *         (`AcessDenied`, `InvalidData`).
      */
-    std::expected<int, OrderError> openSO(const User& user, const OpeningData& data);
+    virtual std::expected<int, OrderError> openSO(const User& user, const OpeningData& data) = 0;
 
     /**
      * @brief Lista todas as ordens de serviço no estado `PendingBudget`.
@@ -58,7 +39,7 @@ public:
      * @return Vetor com as ordens pendentes de orçamento ou `OrderError`
      *         (`AcessDenied`).
      */
-    std::expected<std::vector<ServiceOrder>, OrderError> searchNewSO(const User& user);
+    virtual std::expected<std::vector<ServiceOrder>, OrderError> searchNewSO(const User& user) = 0;
 
     /**
      * @brief Anexa um orçamento a uma ordem de serviço e altera seu estado para `PendingAcceptance`.
@@ -71,8 +52,8 @@ public:
      * @return `void` em caso de sucesso ou `OrderError`
      *         (`AcessDenied`, `InvalidData`, `ServiceOrderNotFound`, `InvalidTransition`).
      */
-    std::expected<void, OrderError> sendBudget(const User& user, int soId,
-                                               const Budget& budget);
+    virtual std::expected<void, OrderError> sendBudget(const User& user, int soId,
+                                               const Budget& budget) = 0;
 
     /**
      * @brief Recusa uma ordem de serviço por falta de estoque, alterando seu estado para `RejectedLackOfStock`.
@@ -84,7 +65,7 @@ public:
      * @return `void` em caso de sucesso ou `OrderError`
      *         (`AcessDenied`, `ServiceOrderNotFound`, `InvalidTransition`).
      */
-    std::expected<void, OrderError> rejectDueLackOfStock(const User& user, int soId);
+    virtual std::expected<void, OrderError> rejectDueLackOfStock(const User& user, int soId) = 0;
 
     /**
      * @brief Consulta uma ordem de serviço específica conforme a visibilidade do usuário.
@@ -96,7 +77,7 @@ public:
      * @return A ordem de serviço encontrada ou `OrderError`
      *         (`AcessDenied`, `ServiceOrderNotFound`).
      */
-    std::expected<ServiceOrder, OrderError> checkSO(const User& user, int soId);
+    virtual std::expected<ServiceOrder, OrderError> checkSO(const User& user, int soId) = 0;
 
     /**
      * @brief Lista as ordens de serviço visíveis para o perfil do usuário.
@@ -111,7 +92,7 @@ public:
      * @return Vetor com as ordens acessíveis ao usuário ou `OrderError`
      *         (`AcessDenied`).
      */
-    std::expected<std::vector<ServiceOrder>, OrderError> checkSO(const User& user);
+    virtual std::expected<std::vector<ServiceOrder>, OrderError> checkSO(const User& user) = 0;
 
     /**
      * @brief Consulta uma ordem de serviço pelo seu identificador, respeitando a visibilidade do perfil.
@@ -121,7 +102,7 @@ public:
      * @return A ordem de serviço encontrada ou `OrderError`
      *         (`AcessDenied`, `ServiceOrderNotFound`).
      */
-    std::expected<ServiceOrder, OrderError> checkSOById(const User& user, int soId);
+    virtual std::expected<ServiceOrder, OrderError> checkSOById(const User& user, int soId) = 0;
 
     /**
      * @brief Lista todas as ordens de serviço no estado `RejectedLackOfStock`.
@@ -132,11 +113,13 @@ public:
      * @return Vetor com as ordens recusadas por falta de estoque ou `OrderError`
      *         (`AcessDenied`).
      */
-    std::expected<std::vector<ServiceOrder>, OrderError> listRejectedDueLackOfStock(
-        const User& user);
+    virtual std::expected<std::vector<ServiceOrder>, OrderError> listRejectedDueLackOfStock(
+        const User& user) = 0;
 
-private:
-    ServiceOrderRepository& repository_;
+protected:
+    IServiceOrderService() = default;
+    IServiceOrderService(const IServiceOrderService&) = default;
+    IServiceOrderService& operator=(const IServiceOrderService&) = default;
 };
 
 }  // namespace mecanica360

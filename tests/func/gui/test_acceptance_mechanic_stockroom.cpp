@@ -89,7 +89,7 @@ SCENARIO("Mecânico abre uma ordem de serviço pela GUI", "[acceptance][gui][mec
             require<QPushButton>(form, "submitButton")->click();
 
             THEN("a OS é criada aguardando orçamento e vinculada ao mecânico") {
-                const auto orders = world.repository.listAll();
+                const auto orders = world.repository->listAll();
                 REQUIRE((orders.size() == 1U));
                 const ServiceOrder& order = orders.front();
                 REQUIRE((order.state() == OrderStatus::PendingBudget));
@@ -117,7 +117,7 @@ SCENARIO("Mecânico abre uma ordem de serviço pela GUI", "[acceptance][gui][mec
             require<QPushButton>(form, "submitButton")->click();
 
             THEN("o serviço recusa os dados, nada é gravado e o formulário é mantido") {
-                REQUIRE(world.repository.listAll().empty());
+                REQUIRE(world.repository->listAll().empty());
                 REQUIRE((window.statusBar()->currentMessage() ==
                          QStringLiteral("Os dados informados são inválidos ou estão incompletos.")));
                 REQUIRE((window.currentScreen() == Screen::OpenOrder));
@@ -214,7 +214,7 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
             require<QPushButton>(budget, "sendButton")->click();
 
             THEN("a OS passa a aguardar o aceite do cliente com o orçamento e o histórico") {
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::PendingAcceptance));
                 REQUIRE(stored->budget().has_value());
@@ -244,7 +244,7 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
             require<QPushButton>(budget, "sendButton")->click();
 
             THEN("o serviço recusa os dados, a OS segue aguardando orçamento e a tela é mantida") {
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::PendingBudget));
                 REQUIRE_FALSE(stored->budget().has_value());
@@ -260,7 +260,7 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
 
             THEN("nada é alterado e a lista de pendentes é exibida de novo") {
                 REQUIRE((window.currentScreen() == Screen::PendingOrders));
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::PendingBudget));
             }
@@ -302,14 +302,14 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
                 REQUIRE(question.contains(QString::number(second)));
                 REQUIRE((rejectedId == second));
 
-                const auto rejected = world.repository.findById(second);
+                const auto rejected = world.repository->findById(second);
                 REQUIRE(rejected.has_value());
                 REQUIRE((rejected->state() == OrderStatus::RejectedLackOfStock));
                 REQUIRE((rejected->history().size() == 1U));
                 REQUIRE((rejected->history()[0].newState() == OrderStatus::RejectedLackOfStock));
                 REQUIRE((rejected->history()[0].responsibleId() == 3));
 
-                const auto untouched = world.repository.findById(first);
+                const auto untouched = world.repository->findById(first);
                 REQUIRE(untouched.has_value());
                 REQUIRE((untouched->state() == OrderStatus::PendingBudget));
 
@@ -329,7 +329,7 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
             THEN("nenhuma OS é alterada") {
                 REQUIRE((rejectedId == 0));
                 for (const int id : {first, second}) {
-                    const auto stored = world.repository.findById(id);
+                    const auto stored = world.repository->findById(id);
                     REQUIRE(stored.has_value());
                     REQUIRE((stored->state() == OrderStatus::PendingBudget));
                 }
@@ -349,7 +349,7 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
             THEN("a confirmação não é pedida e nada é alterado") {
                 REQUIRE_FALSE(asked);
                 REQUIRE((rejectedId == 0));
-                REQUIRE((world.repository.listByState(OrderStatus::RejectedLackOfStock).empty()));
+                REQUIRE((world.repository->listByState(OrderStatus::RejectedLackOfStock).empty()));
             }
         }
     }
