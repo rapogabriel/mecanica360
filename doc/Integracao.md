@@ -9,13 +9,13 @@ armazenamento. O [histórico](Historico.md) registra commits e evidências.
 
 | Árvore | O que compila |
 | --- | --- |
-| `feat/persistencia-sqlite-arquitetura-rayssa` | Console, `dataAccess`, `logicaNegocio`, testes do núcleo e da API. |
-| `integration/m360-gui-oficial` | Os mesmos componentes, mais `gui`, os testes Qt de IoC e as suítes unitárias e de aceitação da GUI oficial em `3d7310d`. Continua disponível o executável de console. |
+| `revisao/rayssa-feature` | Console, `dataAccess`, `logicaNegocio`, testes do núcleo e da API. |
+| `revisao/rayssa-integracao` | Os mesmos componentes, mais `gui`, os testes Qt de IoC e as suítes unitárias e de aceitação da GUI oficial até `536e488`. Continua disponível o executável de console. |
 
 Em um repositório que já contém a branch local de integração, use
 `git worktree list` para localizar a árvore existente. Para criar outra
 cópia da revisão sem mudar a branch atual, execute
-`git worktree add --detach ../m360-gui integration/m360-gui-oficial`.
+`git worktree add --detach ../m360-gui revisao/rayssa-integracao`.
 Esse comando requer que os commits da integração já estejam presentes no
 repositório usado. A integração foi organizada em commits locais.
 
@@ -73,7 +73,7 @@ públicos de serialização de domínio foram preservados nesta mudança.
 Se houver um par legado de dados e índice, interrompa gravações do aplicativo
 antigo, faça cópias verificadas dos dois arquivos e preserve os originais.
 Os nomes padrão antigos eram `service_orders.dat` e `index_id.idx`.
-Use um worktree separado da revisão `2de7cbb` para ler **as cópias** pela
+Use um worktree separado da revisão `6c5595b` para ler **as cópias** pela
 implementação anterior. Se o índice estiver ausente ou inválido, interrompa
 a migração para recuperar o par antes de exportar. Exporte apenas a versão
 de cada ordem apontada pelo índice, com ID, partes ordenadas, orçamento e
@@ -117,7 +117,7 @@ fica em `doc/html/index.html`.
 
 ### GUI e bibliotecas compartilhadas
 
-Na árvore `integration/m360-gui-oficial`, instale os pacotes Qt6 antes de
+Na árvore `revisao/rayssa-integracao`, instale os pacotes Qt6 antes de
 configurar. As fontes oficiais já estão em `include/gui` e `src/gui`.
 
 ```sh

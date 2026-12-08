@@ -24,6 +24,14 @@ idênticas à revisão `3d7310d` e `471a2ea` registrou os testes oficiais com
 as adaptações de contrato. `da39000`, `e653664` e `56b9aba` são as
 reaplicações locais dos ajustes de QTest/Just, seleção da suíte Qt e documentação.
 
+Os hashes acima registram as revisões anteriores à revisão de atomicidade.
+Elas estão nas branches locais de segurança
+`backup/rayssa-feature-antes-da-revisao` e
+`backup/rayssa-integracao-antes-da-revisao`. Para consultar a sequência revisada,
+use `git log --first-parent --reverse --oneline f723cf0..HEAD`. Cada mensagem
+da entrega começa com o código da issue. As evidências de TDD a seguir
+descrevem execuções registradas durante a implementação.
+
 ## Aposentadoria do backend binário
 
 Os commits `a5ac888` (trabalho) e `09790e6` (integração) removeram
