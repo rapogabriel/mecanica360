@@ -88,6 +88,10 @@ void OrderListScreen::setUser(const User& user) {
     user_ = user;
 }
 
+void OrderListScreen::clearSearch() {
+    searchEdit_->clear();
+}
+
 int OrderListScreen::orderCount() const {
     return static_cast<int>(orders_.size());
 }
