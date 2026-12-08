@@ -44,14 +44,17 @@ TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[
 
             auto* client = widget->findChild<QSpinBox*>("clientIdEdit");
             auto* plate = widget->findChild<QLineEdit*>("plateEdit");
+            auto* model = widget->findChild<QLineEdit*>("modelEdit");
             auto* diagnosis = widget->findChild<QPlainTextEdit*>("diagnosisEdit");
             auto* deadline = widget->findChild<QSpinBox*>("deadlineEdit");
             auto* addPart = widget->findChild<QPushButton*>("addPartButton");
             auto* parts = widget->findChild<QTableWidget*>("partsTable");
             auto* submit = widget->findChild<QPushButton*>("submitButton");
-            if (!client || !plate || !diagnosis || !deadline || !addPart || !parts || !submit) break;
+            if (!client || !plate || !model || !diagnosis || !deadline || !addPart || !parts ||
+                !submit) break;
             client->setValue(42);
             plate->setText("ABC1D23");
+            model->setText("Gol");
             diagnosis->setPlainText("Freios");
             deadline->setValue(3);
             addPart->click();
