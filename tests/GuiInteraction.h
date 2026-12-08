@@ -26,7 +26,7 @@
 /// @brief Exibe o widget (offscreen) e espera a exposição, para o layout ser ativado.
 inline void showExposed(QWidget& widget) {
     widget.show();
-    QTest::qWaitForWindowExposed(&widget);
+    REQUIRE(QTest::qWaitForWindowExposed(&widget));
 }
 
 /// @brief Digita `text` no widget, caractere a caractere, como o usuário faria.
