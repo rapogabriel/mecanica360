@@ -1,0 +1,52 @@
+/**
+ * @file test_gui_error_messages.cpp
+ * @brief Testes do mapeamento OrderError -> mensagem em português (sem abrir janela).
+ */
+
+#include <catch2/catch_test_macros.hpp>
+
+#include <cstddef>
+#include <iterator>
+
+#include <QString>
+
+#include "Types.h"
+#include "gui/ErrorMessages.h"
+
+using mecanica360::OrderError;
+using mecanica360::gui::errorMessage;
+
+namespace {
+constexpr OrderError kAll[] = {OrderError::AcessDenied, OrderError::InvalidData,
+                               OrderError::ServiceOrderNotFound, OrderError::InvalidTransition};
+}
+
+TEST_CASE("Cada OrderError tem mensagem definida", "[gui][errors]") {
+    for (OrderError e : kAll) {
+        INFO("OrderError = " << static_cast<int>(e));
+        REQUIRE_FALSE(errorMessage(e).isEmpty());
+    }
+}
+
+TEST_CASE("As mensagens de erro sao distintas entre si", "[gui][errors]") {
+    for (std::size_t i = 0; i < std::size(kAll); ++i) {
+        for (std::size_t j = i + 1; j < std::size(kAll); ++j) {
+            REQUIRE((errorMessage(kAll[i]) != errorMessage(kAll[j])));
+        }
+    }
+}
+
+TEST_CASE("As mensagens estao em portugues conforme o contrato da GUI", "[gui][errors]") {
+    REQUIRE((errorMessage(OrderError::AcessDenied) ==
+             QStringLiteral("Você não tem permissão para executar esta operação.")));
+    REQUIRE((errorMessage(OrderError::InvalidData) ==
+             QStringLiteral("Os dados informados são inválidos ou estão incompletos.")));
+    REQUIRE((errorMessage(OrderError::ServiceOrderNotFound) ==
+             QStringLiteral("Nenhuma ordem de serviço encontrada com esse número.")));
+    REQUIRE((errorMessage(OrderError::InvalidTransition) ==
+             QStringLiteral("Esta ordem não pode mudar para o estado solicitado.")));
+}
+
+TEST_CASE("Valor fora do enum resulta em mensagem generica", "[gui][errors]") {
+    REQUIRE_FALSE(errorMessage(static_cast<OrderError>(99)).isEmpty());
+}
