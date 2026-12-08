@@ -15,6 +15,8 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QLabel>
+#include <QLineEdit>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QDoubleSpinBox>
@@ -456,9 +458,16 @@ SCENARIO("Operações negadas pelo serviço aparecem como mensagem em português
             }
         }
 
-        WHEN("o Almoxarife tenta abrir uma OS pelo formulário") {
+        WHEN("o Almoxarife tenta abrir uma OS pelo formulário com todos os campos obrigatórios preenchidos") {
             OpenOrderScreen screen(world.gateway, errors);
             screen.setUser(User(3, "Ana", Role::Stockroom));
+            // O formulário é preenchido para passar pela validação de campos da GUI (P3) e
+            // exercitar a negativa de permissão que vem do serviço.
+            require<QSpinBox>(&screen, "clientIdEdit")->setValue(10);
+            require<QLineEdit>(&screen, "plateEdit")->setText(QStringLiteral("DDD4D44"));
+            require<QLineEdit>(&screen, "modelEdit")->setText(QStringLiteral("Fiat Uno"));
+            require<QPlainTextEdit>(&screen, "diagnosisEdit")
+                ->setPlainText(QStringLiteral("Freio com ruído"));
             require<QPushButton>(&screen, "submitButton")->click();
 
             THEN("o acesso é negado e nenhuma OS nova é criada") {

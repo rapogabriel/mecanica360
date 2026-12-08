@@ -28,10 +28,11 @@ class OrderGateway;
 /**
  * @brief Formulário que reúne os dados de abertura e chama `OrderGateway::openSO`.
  *
- * A tela não valida regras de negócio: apenas converte os campos em `OpeningData`.
- * Dados incompletos ou inválidos são rejeitados pelo serviço e exibidos pelo
- * `ErrorPresenter` (formulário preservado para correção). Em caso de sucesso o
- * formulário é limpo e `orderOpened` é emitido.
+ * A tela só confere o preenchimento dos campos obrigatórios (código do cliente, placa, modelo
+ * e diagnóstico): se algum estiver vazio, mostra `InvalidData` sem chamar o serviço. As regras
+ * de negócio continuam sendo do serviço, cujos erros são exibidos pelo `ErrorPresenter`
+ * (formulário preservado para correção). Em caso de sucesso o formulário é limpo e
+ * `orderOpened` é emitido.
  */
 class OpenOrderScreen : public QWidget {
     Q_OBJECT

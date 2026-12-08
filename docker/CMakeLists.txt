@@ -111,7 +111,7 @@ if(BUILD_TESTING)
     if(TARGET gui)
         find_package(Qt6 REQUIRED COMPONENTS Test)
         target_link_libraries(tests_unit PRIVATE gui_widgets)
-        target_link_libraries(tests_func PRIVATE gui_widgets)
+        target_link_libraries(tests_func PRIVATE gui_widgets Qt6::Test)
         add_executable(tests_gui_ioc "${PROJECT_ROOT}/tests/gui_ioc/test_gui_ioc.cpp")
         target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Qt6::Widgets Qt6::Test
                                                  Catch2::Catch2WithMain)
