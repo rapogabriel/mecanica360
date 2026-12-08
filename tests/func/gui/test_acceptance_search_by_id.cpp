@@ -76,6 +76,9 @@ struct ErrorSpy {
 void signIn(MainWindow& window, AcceptanceWorld& world, const User& user) {
     window.setOrderGateway(&world.gateway);
     window.setCurrentUser(user);
+    // Janela exibida (offscreen) para que o layout seja ativado e o QTest acerte os widgets.
+    window.show();
+    QTest::qWaitForWindowExposed(&window);
 }
 
 /// Digita o número no campo de busca da T4 e clica em "Buscar OS".
