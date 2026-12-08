@@ -4,8 +4,10 @@
  *
  * Cada cenário (Catch2 `SCENARIO`/`GIVEN`/`WHEN`/`THEN`) usa a GUI real sobre o
  * `ServiceOrderService` real e o `FakeRepository`, ligados por `ServiceOrderGatewayAdapter`.
- * A interação é simulada por `QAbstractButton::click()` e pelos setters dos campos, na
- * plataforma Qt offscreen. Não há `main` próprio.
+ * A interação é simulada com o QTest (`QTest::mouseClick` e `QTest::keyClicks`, pelos helpers
+ * de `GuiInteraction.h`) sobre janelas exibidas na plataforma Qt offscreen: decisão híbrida da
+ * issue #76, em que o Catch2 estrutura os testes e o QTest simula o usuário. Não há `main`
+ * próprio.
  *
  * Operações cobertas:
  * - Mecânico: abertura de OS (`openSO`), com sucesso e com dados inválidos.
@@ -25,8 +27,10 @@
 #include <QStatusBar>
 #include <QString>
 #include <QTableWidget>
+#include <QTest>
 
 #include "../../AcceptanceSupport.h"
+#include "../../GuiInteraction.h"
 #include "../../GuiTestApp.h"
 #include "Types.h"
 #include "ValueClasses.h"
@@ -46,25 +50,24 @@ using mecanica360::gui::SendBudgetScreen;
 
 namespace {
 
-/// Preenche o formulário de abertura; `withPart` controla se há uma peça na tabela.
+/// Preenche o formulário de abertura digitando nos campos; `withPart` controla se há uma peça.
 void fillOpenOrderForm(OpenOrderScreen& form, int clientId, const QString& plate, bool withPart) {
-    require<QSpinBox>(&form, "clientIdEdit")->setValue(clientId);
-    require<QLineEdit>(&form, "plateEdit")->setText(plate);
-    require<QLineEdit>(&form, "modelEdit")->setText(QStringLiteral("Fiat Uno"));
-    require<QSpinBox>(&form, "yearEdit")->setValue(2015);
-    require<QPlainTextEdit>(&form, "diagnosisEdit")
-        ->setPlainText(QStringLiteral("Freio com ruído"));
-    require<QDoubleSpinBox>(&form, "laborEdit")->setValue(150.5);
-    require<QSpinBox>(&form, "deadlineEdit")->setValue(3);
+    typeInteger(&form, "clientIdEdit", clientId);
+    typeInto(&form, "plateEdit", plate);
+    typeInto(&form, "modelEdit", QStringLiteral("Fiat Uno"));
+    typeInteger(&form, "yearEdit", 2015);
+    typeIntoPlain(&form, "diagnosisEdit", QStringLiteral("Freio com ruído"));
+    typeDecimal(&form, "laborEdit", 150.5);
+    typeInteger(&form, "deadlineEdit", 3);
     if (withPart) {
         form.addPartRow(QStringLiteral("Pastilha de freio"), 2);
     }
 }
 
-/// Seleciona a linha da tabela de pendentes e clica em "Enviar orçamento".
+/// Clica na linha da tabela de pendentes e no botão "Enviar orçamento".
 void openBudgetFor(MainWindow& window, int row) {
-    require<QTableWidget>(&window, "ordersTable")->setCurrentCell(row, 0);
-    require<QPushButton>(&window, "budgetButton")->click();
+    clickRow(require<QTableWidget>(&window, "ordersTable"), row);
+    clickButton(&window, "budgetButton");
 }
 
 }  // namespace
@@ -80,13 +83,14 @@ SCENARIO("Mecânico abre uma ordem de serviço pela GUI", "[acceptance][gui][mec
         MainWindow window(QStringLiteral("Oficina Teste"));
         window.setOrderGateway(&world.gateway);
         window.setCurrentUser(User(7, "Carlos", Role::Mechanic));
+        showExposed(window);
         REQUIRE((window.currentScreen() == Screen::OpenOrder));
         auto* form = window.findChild<OpenOrderScreen*>();
         REQUIRE(form != nullptr);
 
         WHEN("ele preenche os dados completos e confirma") {
             fillOpenOrderForm(*form, 42, QStringLiteral(" ABC1D23 "), true);
-            require<QPushButton>(form, "submitButton")->click();
+            clickButton(form, "submitButton");
 
             THEN("a OS é criada aguardando orçamento e vinculada ao mecânico") {
                 const auto orders = world.repository->listAll();
@@ -114,7 +118,7 @@ SCENARIO("Mecânico abre uma ordem de serviço pela GUI", "[acceptance][gui][mec
 
         WHEN("ele confirma sem informar nenhuma peça") {
             fillOpenOrderForm(*form, 42, QStringLiteral("ABC1D23"), false);
-            require<QPushButton>(form, "submitButton")->click();
+            clickButton(form, "submitButton");
 
             THEN("o serviço recusa os dados, nada é gravado e o formulário é mantido") {
                 REQUIRE(world.repository->listAll().empty());
@@ -145,6 +149,7 @@ SCENARIO("Almoxarife lista as OS pendentes de orçamento", "[acceptance][gui][st
             MainWindow window(QStringLiteral("Oficina Teste"));
             window.setOrderGateway(&world.gateway);
             window.setCurrentUser(User(3, "Ana", Role::Stockroom));
+            showExposed(window);
 
             THEN("a tela de pendentes mostra somente as duas OS aguardando orçamento") {
                 REQUIRE((window.currentScreen() == Screen::PendingOrders));
@@ -167,6 +172,7 @@ SCENARIO("Almoxarife lista as OS pendentes de orçamento", "[acceptance][gui][st
             MainWindow window(QStringLiteral("Oficina Teste"));
             window.setOrderGateway(&world.gateway);
             window.setCurrentUser(User(3, "Ana", Role::Stockroom));
+            showExposed(window);
 
             THEN("a tabela fica vazia e a mensagem de lista vazia é exibida") {
                 REQUIRE((require<QTableWidget>(&window, "ordersTable")->rowCount() == 0));
@@ -188,6 +194,7 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
         MainWindow window(QStringLiteral("Oficina Teste"));
         window.setOrderGateway(&world.gateway);
         window.setCurrentUser(User(3, "Ana", Role::Stockroom));
+        showExposed(window);
         REQUIRE((window.currentScreen() == Screen::PendingOrders));
 
         WHEN("ele seleciona a OS e abre a tela de orçamento") {
@@ -208,10 +215,10 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
             openBudgetFor(window, 0);
             auto* budget = window.findChild<SendBudgetScreen*>();
             REQUIRE(budget != nullptr);
-            require<QDoubleSpinBox>(budget, "partsValueEdit")->setValue(250.5);
-            require<QSpinBox>(budget, "deadlineEdit")->setValue(5);
+            typeDecimal(budget, "partsValueEdit", 250.5);
+            typeInteger(budget, "deadlineEdit", 5);
             REQUIRE((require<QLabel>(budget, "totalLabel")->text() == QStringLiteral("R$ 350.50")));
-            require<QPushButton>(budget, "sendButton")->click();
+            clickButton(budget, "sendButton");
 
             THEN("a OS passa a aguardar o aceite do cliente com o orçamento e o histórico") {
                 const auto stored = world.repository->findById(orderId);
@@ -239,9 +246,9 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
             openBudgetFor(window, 0);
             auto* budget = window.findChild<SendBudgetScreen*>();
             REQUIRE(budget != nullptr);
-            require<QDoubleSpinBox>(budget, "partsValueEdit")->setValue(250.5);
-            require<QSpinBox>(budget, "deadlineEdit")->setValue(0);
-            require<QPushButton>(budget, "sendButton")->click();
+            typeDecimal(budget, "partsValueEdit", 250.5);
+            typeInteger(budget, "deadlineEdit", 0);
+            clickButton(budget, "sendButton");
 
             THEN("o serviço recusa os dados, a OS segue aguardando orçamento e a tela é mantida") {
                 const auto stored = world.repository->findById(orderId);
@@ -256,7 +263,7 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
 
         WHEN("ele abre a tela de orçamento e volta sem enviar") {
             openBudgetFor(window, 0);
-            require<QPushButton>(&window, "backButton")->click();
+            clickButton(&window, "backButton");
 
             THEN("nada é alterado e a lista de pendentes é exibida de novo") {
                 REQUIRE((window.currentScreen() == Screen::PendingOrders));
@@ -282,6 +289,7 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
         PendingOrdersScreen screen(world.gateway, errors);
         screen.setUser(User(3, "Ana", Role::Stockroom));
         screen.refresh();
+        showExposed(screen);
         REQUIRE((screen.orderCount() == 2));
 
         QString question;
@@ -295,8 +303,8 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
                 question = text;
                 return true;
             });
-            table->setCurrentCell(1, 0);
-            require<QPushButton>(&screen, "rejectButton")->click();
+            clickRow(table, 1);
+            clickButton(&screen, "rejectButton");
 
             THEN("a confirmação cita a OS e somente ela passa a recusada por falta de estoque") {
                 REQUIRE(question.contains(QString::number(second)));
@@ -323,8 +331,8 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
 
         WHEN("ele clica em recusar mas não confirma") {
             screen.setConfirmation([](const QString&) { return false; });
-            table->setCurrentCell(0, 0);
-            require<QPushButton>(&screen, "rejectButton")->click();
+            clickRow(table, 0);
+            clickButton(&screen, "rejectButton");
 
             THEN("nenhuma OS é alterada") {
                 REQUIRE((rejectedId == 0));
@@ -344,7 +352,7 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
                 return true;
             });
             table->setCurrentCell(-1, -1);
-            require<QPushButton>(&screen, "rejectButton")->click();
+            clickButton(&screen, "rejectButton");
 
             THEN("a confirmação não é pedida e nada é alterado") {
                 REQUIRE_FALSE(asked);
