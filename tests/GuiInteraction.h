@@ -12,6 +12,7 @@
 
 #include <QAbstractButton>
 #include <QAbstractSpinBox>
+#include <QChar>
 #include <QDoubleSpinBox>
 #include <QLineEdit>
 #include <QPlainTextEdit>
@@ -28,6 +29,32 @@ inline void showExposed(QWidget& widget) {
     QTest::qWaitForWindowExposed(&widget);
 }
 
+/// @brief Digita `text` no widget, caractere a caractere, como o usuário faria.
+///
+/// `QTest::keyClicks(QWidget*, QString)` converte cada caractere com `toLatin1()` e aborta
+/// (`ASSERT` em `qasciikey.cpp`) diante de caracteres não ASCII, como "í" ou "ç". Por isso o
+/// trecho ASCII segue por `QTest::keyClicks` e cada caractere não ASCII é enviado como evento
+/// de tecla com o próprio texto (`QTest::sendKeyEvent`).
+inline void typeText(QWidget* widget, const QString& text) {
+    QString ascii;
+    const auto flushAscii = [&]() {
+        if (!ascii.isEmpty()) {
+            QTest::keyClicks(widget, ascii);
+            ascii.clear();
+        }
+    };
+    for (const QChar character : text) {
+        if (character.unicode() < 0x80) {
+            ascii += character;
+        } else {
+            flushAscii();
+            QTest::sendKeyEvent(QTest::Click, widget, Qt::Key_unknown, QString(character),
+                                Qt::NoModifier);
+        }
+    }
+    flushAscii();
+}
+
 /// @brief Clica com o botão esquerdo no botão `objectName` de `root`.
 inline void clickButton(QObject* root, const char* objectName) {
     QTest::mouseClick(require<QAbstractButton>(root, objectName), Qt::LeftButton);
@@ -37,14 +64,14 @@ inline void clickButton(QObject* root, const char* objectName) {
 inline void typeInto(QObject* root, const char* objectName, const QString& text) {
     auto* edit = require<QLineEdit>(root, objectName);
     edit->clear();
-    QTest::keyClicks(edit, text);
+    typeText(edit, text);
 }
 
 /// @brief Limpa o campo de texto multilinha `objectName` e digita `text`.
 inline void typeIntoPlain(QObject* root, const char* objectName, const QString& text) {
     auto* edit = require<QPlainTextEdit>(root, objectName);
     edit->clear();
-    QTest::keyClicks(edit, text);
+    typeText(edit, text);
 }
 
 /// @brief Seleciona todo o conteúdo do campo numérico inteiro `objectName` e digita `value`.
