@@ -10,6 +10,14 @@ Antes de executar qualquer ação, leia integralmente o relatório técnico `REL
 
 Mecânica360 (UFOP, Engenharia de Software), repositório GitLab `ufop-software-engineering/mecanica360`. C++23, Qt 6, Catch2, SQLite, Just. Objetivo desta frente: concluir as issues do GitLab, auditar cada uma, corrigir o que a auditoria achar e manter o relatório de continuidade atualizado.
 
+## ESCOPO (vigente desde 08/12/2026, noite)
+
+Somente duas categorias: **A** = issues com assignee `agsturn_` (Ana Gabriela; conta inferida, confirmar) e **B** = issues relacionadas à GUI, de qualquer responsável. Não ampliar para issues de outras pessoas sem relação direta com a GUI.
+
+**23 issues únicas**: #15, #16, #17, #19, #22, #23, #26 (declarações antigas, fechadas); #64, #65, #66–#72, #73, #74, #75, #76, #77 (GUI, A e B); #78 e #85 (B, sem responsável, inclusão por conteúdo, confirmar).
+
+**A confirmar**: #80, #83, #84, #86 (framework com componente de GUI), provisoriamente fora. **Fora**: as demais 43. Detalhe e motivos: relatório, seções 1.1 e 5.3. Esse escopo substitui o "todas as issues" do prompt anterior.
+
 ## Estado
 
 - `develop` @ `08fc0d81`. MRs abertas e **sem merge, sem aprovação**: !37 (docs), !39 (QTest, #76), !40 (rascunho, P7/#71, commit `7b7c57e7`, pipeline #61 verde 133/133). Mescladas: !36 (GUI), !38 (SQLite/IoC).
@@ -36,6 +44,8 @@ P1-C (Catch2 + QTest; `Qt6::Test` só nos alvos de teste), P2-B (busca por núme
 Rodar comandos no WSL e informar resultados; validação manual da GUI; decisões sobre merge/aprovação das MRs; confirmação do grupo.
 
 ## Próximas ações exatas
+
+0. (Escopo) Pedir confirmação da conta, de #78 e #85 dentro do escopo e de #80, #83, #84, #86 fora. Depois ler descrição, critérios e comentários de #64, #65, #73, #74, #76, #77 e das 7 declarações antigas, e registrar no relatório.
 
 1. Pedir o resultado do experimento do SegFault: trocar a `QApplication` estática por `new QApplication` sem `delete` em `tests/GuiTestApp.h` e rodar só o teste de busca #105; pedir também `git status` e `git log -1 --oneline`.
 2. Conforme o resultado, preparar a correção (listener Catch2 chamando `destroyApp()` em `testRunEnded`, ou ASan em build separado). Branch própria; não tocar em `develop`.

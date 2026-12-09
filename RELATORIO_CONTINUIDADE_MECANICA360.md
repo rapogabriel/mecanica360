@@ -13,6 +13,72 @@
 | Última atualização | 08/12/2026, ~21h (BRT) / 09/12/2026 00h UTC |
 | Autoria | Claude (Fase 0 — levantamento). Sem acesso a checkout, build nem WSL nesta sessão. |
 
+## 1.1 ESCOPO VIGENTE (substitui o escopo "todas as issues" da rodada anterior)
+
+Por instrução de 08/12/2026 (noite), o trabalho cobre **somente** dois grupos:
+
+- **Grupo A**: issues em que a responsável é assignee, GUI ou não.
+- **Grupo B**: issues relacionadas à GUI, de qualquer responsável (critério: objetivo e critérios de aceitação, não só a menção a biblioteca visual).
+
+Issues fora desse escopo não recebem implementação, auditoria nem alteração. O inventário completo da seção 5 continua como referência histórica; a seção 5.3 abaixo é a lista que vale.
+
+**Conta**: a conta autenticada nas ferramentas do GitLab é `agsturn_` (Ana Gabriela, `gabrielaana36473@gmail.com`). Indicações de que é a pessoa solicitante: os comentários e commits desta frente saem com esse autor e o diretório local `C:\Users\gabri` é compatível. É uma inferência: **confirmar com a responsável**.
+
+### Contagens (conferidas em 08/12/2026 noite)
+
+| Item | Total |
+|---|---|
+| Issues no projeto | 70 (41 fechadas, 29 abertas) |
+| Grupo A (assignee `agsturn_`) | 21 |
+| Grupo B (GUI, qualquer responsável) | 16 |
+| Em A e B ao mesmo tempo | 14 (#64–#77) |
+| **Issues únicas no escopo** | **23** (21 de A + #78 e #85) |
+| Excluídas definitivamente | 43 |
+| Excluídas provisoriamente, classificação a confirmar | 4 (#80, #83, #84, #86) |
+
+### 5.3 Issues do escopo
+
+| Issue | Título | Responsável | GUI? | Motivo da inclusão | Situação no GitLab |
+|---|---|---|---|---|---|
+| 15 | "#1" Declarar OrderStatus, OrderError e Role | agsturn_ | Não | Grupo A | Fechada (11/11) |
+| 16 | "#2" Declarar classes de valor e User | agsturn_ | Não | Grupo A | Fechada (11/11) |
+| 17 | "#3" Declarar struct OpeningData | agsturn_ | Não | Grupo A | Fechada (11/11) |
+| 19 | "#5" Declarar ServiceOrder e atribuição do ID | agsturn_ | Não | Grupo A | Fechada (11/11) |
+| 22 | "#8" Declarar interface ServiceOrderRepository | agsturn_ | Não | Grupo A | Fechada (11/11) |
+| 23 | "#9" Declarar FakeRepository | agsturn_ | Não | Grupo A | Fechada (11/11) |
+| 26 | "#12" Declarar ServiceOrderService com as 7 operações | agsturn_ | Não | Grupo A | Fechada (17/11) |
+| 64 | [S10-E1-03] Contrato da GUI: mapa de telas e navegação | agsturn_ | Sim | A e B | Aberta; ligação com !37 |
+| 65 | [S10-E3-04] Estrutura da aplicação gráfica e navegação | agsturn_ | Sim | A e B | Aberta |
+| 66 | [S10-E3-09] Identificação do usuário e perfil | agsturn_ | Sim | A e B | Fechada; auditada (seção 6) |
+| 67 | [S10-E3-15] Erros (OrderError) | agsturn_ | Sim | A e B | Fechada; auditada |
+| 68 | [S10-E3-10] Mecânico abre OS | agsturn_ | Sim | A e B | Fechada; auditada |
+| 69 | [S10-E3-11] Almoxarife lista e envia orçamento | agsturn_ | Sim | A e B | Fechada; auditada |
+| 70 | [S10-E3-12] Almoxarife recusa OS | agsturn_ | Sim | A e B | Fechada; auditada |
+| 71 | [S10-E3-13] Consulta de OS por perfil | agsturn_ | Sim | A e B | Fechada; auditada; P7 (!40) |
+| 72 | [S10-E3-14] Gerente lista recusadas | agsturn_ | Sim | A e B | Fechada; auditada |
+| 73 | [S10-E4-02] Revisão visual, usabilidade e doc da GUI | agsturn_ | Sim | A e B | Aberta; exige validação visual |
+| 74 | [S10-CP4] Checkpoint 4 – GUI concluída | agsturn_ | Sim (checkpoint da GUI) | A e B | Aberta |
+| 75 | [S10-E3-16] Integração da GUI com negócio e persistência | agsturn_ | Sim | A e B | Aberta; sem evidência registrada |
+| 76 | [S10-E2-01] Aceitação GUI (Catch2+QTest): Mecânico e Almoxarife | agsturn_ | Sim | A e B | Aberta; !39 |
+| 77 | [S10-E2-02] Aceitação GUI: consulta, Gerente e erros | agsturn_ | Sim | A e B | Aberta |
+| 78 | [S10-CP5] Checkpoint 5 – Integração GUI, negócio e persistência | (ninguém) | Sim | B: integração da GUI com serviços e persistência; testes de aceitação; depende de #74–#77 | Aberta |
+| 85 | [S10-E3-08] Converter main.cpp em aplicação cliente do framework | (ninguém) | Sim | B: critérios exigem operações pela GUI com persistência, aceitação com o cliente e marca alterando a GUI; inicialização da app gráfica | Aberta |
+
+Notas: #78 e #85 não têm o label `GUI` (têm `Checkpoint`/`Etapa4` e `Persistência-Framework`); entraram pelo critério de conteúdo. **Confirmar com a responsável.** Nenhuma delas tem responsável: não assumir que é dela fora do Grupo B.
+
+### Excluídas provisoriamente (a confirmar)
+
+| Issue | Motivo da dúvida |
+|---|---|
+| 80 [S10-E1-02] API pública, contrato das fábricas e ponto de entrada da IoC | Framework (Rayssa). Pode envolver a fábrica da GUI; critérios não lidos |
+| 83 [S10-E3-06] Três bibliotecas dinâmicas (dataAccess, logicaNegocio, gui) | Framework; inclui a biblioteca `gui`; critérios não lidos |
+| 84 [S10-E3-07] IoC como mecanismo do framework | Framework; o teste IoC #163 abre a GUI oficial; critérios não lidos |
+| 86 [S10-CP8] Checkpoint 8 – DLLs, API pública, IoC e cliente | Checkpoint de framework; depende de #85 |
+
+### Excluídas definitivamente (43)
+
+Issues antigas de domínio e testes (iid 18, 20, 21, 24, 25, 27, 29–38, 40, 41), arquitetura e testes da Sprint 6–9 (43–53, 54–59), regras e persistência (56, 60, 61, 62), checkpoints sem GUI (52, 53, 63, 79, 81), doc final (87) e demais fora da GUI, todas atribuídas a outras pessoas ou sem responsável e sem relação direta com a GUI. Aviso: a lista por iid acima é uma síntese; a conta correta é 70 − 23 − 4 = 43. **Não reauditar nem alterar essas issues.**
+
 ## 2. Fases
 
 | Fase | Descrição | Estado |
@@ -177,3 +243,4 @@ WSL Ubuntu 24.04, CMake 3.28.3, Ninja 1.11.1, GCC 13.3.0, Qt 6.4.2, Catch2, SQLi
 | Data | Autor | Mudança |
 |---|---|---|
 | 08/12/2026 noite | Claude | Criação. Fase 0 parcial: 70 work items, 5 MRs, branches, CI. Diagnóstico S1 (hipótese), S2 confirmado, S3–S6 registrados. Nenhum código de produção alterado. |
+| 08/12/2026 noite (2) | Claude | Escopo reduzido: Grupo A (assignee `agsturn_`, 21) + Grupo B (GUI, 16); 23 issues únicas. Seção 1.1 e 5.3 criadas. Conta inferida, a confirmar. 4 issues a confirmar (#80, #83, #84, #86). Fase 0 do escopo: classificação feita; leitura dos critérios de #64, #65, #73, #74, #76, #77 e das 7 declarações antigas ainda pendente. |
