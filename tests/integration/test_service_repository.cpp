@@ -94,6 +94,7 @@ TEST_CASE("Integracao: fluxo completo - abrir, listar, enviar orcamento e acompa
     auto novas = service->searchNewSO(stockroom());
     REQUIRE(novas.has_value());
     CHECK((ids(*novas) == std::vector<int>{*id}));
+    CHECK(service->checkSOById(stockroom(), *id).has_value());
 
     REQUIRE(service->sendBudget(stockroom(5), *id, Budget(800.0, 300.0, 3)).has_value());
     CHECK(service->searchNewSO(stockroom()).value().empty());

@@ -115,6 +115,21 @@ ctest --test-dir build --output-on-failure
 build/bin/app --help
 ```
 
+As regras do serviço são selecionadas na compilação com
+`-DM360_SERVICE_POLICY=default` (padrão) ou
+`-DM360_SERVICE_POLICY=example`. A política padrão preserva permissões por
+perfil e validação atual. A política `example` permite acesso e aceita os
+dados sem validação, apenas para demonstrar como um cliente pode substituir
+as regras; não a use como configuração de produção. O contrato
+`ServicePolicy` em `include/ServiceRules.h` define os quatro métodos exigidos
+para uma política própria. A seleção vale para a biblioteca `logicaNegocio`,
+portanto reconfigure e recompile-a ao trocar a opção:
+
+```sh
+cmake -S docker -B build-cliente -G Ninja -DM360_SERVICE_POLICY=example
+cmake --build build-cliente --target app
+```
+
 O console usa SQLite e cria `mecanica360.db` no diretório de execução.
 Para trocar o caminho, adicione `--sqlite CAMINHO` antes do comando.
 Clientes C++ também podem selecionar o backend em memória.
