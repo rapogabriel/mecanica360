@@ -52,28 +52,30 @@ Resultado: marcar **OK** ou **FALHA** (e anotar o que aconteceu). "Captura" é a
 
 | ID | Ação | Resultado esperado | Captura | Resultado |
 |---|---|---|---|---|
-| M-1 | Em "Abrir ordem de serviço", preencher cliente 10, placa AAA1A11, modelo Fiat Uno, ano 2015, diagnóstico "Freio com ruído", mão de obra 100, prazo 3, e uma peça (Pastilha de freio, qtd 2); confirmar. | Barra de status: "Ordem de serviço #N aberta com sucesso." O formulário é limpo. Anotar o N: ____. | S04 | |
-| M-2 | Repetir com cliente 11, placa BBB2B22 (mesmos demais dados). | Mensagem de sucesso com novo número. Anotar: ____. | | |
-| M-3 | Tentar confirmar com a placa vazia. | Mensagem: "Os dados informados são inválidos ou estão incompletos." Nenhuma OS criada. | S05 | |
-| M-4 | Tentar confirmar sem nenhuma peça. | A mesma mensagem de dados inválidos; formulário mantido. | | |
+| M-1 | Em "Abrir ordem de serviço", preencher código do cliente 10, placa AAA1A11, modelo Fiat Uno, ano 2015, diagnóstico "Freio com ruído", mão de obra estimada 100 e prazo estimado 3. Clicar em "Adicionar peça", editar o nome da peça na tabela (Pastilha de freio) e ajustar a quantidade para 2. Clicar em "Abrir ordem de serviço". | Barra de status: "Ordem de serviço #N aberta com sucesso." O formulário é limpo. Anotar o N: ____. | S04 | |
+| M-2 | Repetir com código do cliente 11, placa BBB2B22 (mesmos demais dados, inclusive a peça). | Mensagem de sucesso com novo número. Anotar: ____. | | |
+| M-3 | Com o formulário preenchido e a peça informada, apagar a placa e clicar em "Abrir ordem de serviço". | Mensagem: "Os dados informados são inválidos ou estão incompletos." Nenhuma OS criada. | S05 | |
+| M-4 | Preencher todos os campos, sem nenhuma peça na tabela, e clicar em "Abrir ordem de serviço". | A mesma mensagem de dados inválidos; formulário mantido. | | |
 | M-5 | Abrir "Ordens de serviço". | Lista só as OS abertas pelo código 7 (M-1 e M-2), com estado "Aguardando orçamento". | S06 | |
 | M-6 | Selecionar a OS de M-1 e clicar em "Ver detalhes". | Detalhe com veículo, diagnóstico, peças, "Orçamento: ainda não enviado" e histórico vazio. | S07 | |
 | M-7 | Voltar; no campo "Número da OS", digitar o número de M-1 e clicar em "Buscar OS". | Abre o detalhe da OS. | | |
 | M-8 | Buscar 999. | Mensagem: "Nenhuma ordem de serviço encontrada com esse número." Permanece na lista. | S08 | |
 | M-9 | Buscar "abc", depois campo vazio, depois 0. | Mensagem de dados inválidos nos três casos. | | |
 | M-10 | Digitar um número no campo de busca e clicar em "Trocar usuário"; escolher o Mecânico 8 e abrir "Ordens de serviço". | O campo de busca está vazio. A lista do usuário 8 não mostra as OS do 7. | S09 | |
+| M-11 | Em "Abrir ordem de serviço", preencher alguns campos e adicionar duas peças; selecionar uma peça e clicar em "Remover peça selecionada"; depois clicar em "Limpar". | A peça selecionada some e a outra permanece; "Limpar" zera todos os campos e a tabela de peças. | | |
 
 ### 2.3 Almoxarife (código 3)
 
 | ID | Ação | Resultado esperado | Captura | Resultado |
 |---|---|---|---|---|
 | A-1 | Identificar-se como Almoxarife (3, Ana). | Menu só com "OS pendentes de orçamento"; as OS de M-1 e M-2 aparecem. | S10 | |
-| A-2 | Selecionar a OS de M-1 e abrir o envio de orçamento. | Tela de orçamento com mão de obra e prazo preenchidos e total calculado. | S11 | |
-| A-3 | Informar peças 250,50 e prazo 0; enviar. | Mensagem de dados inválidos; permanece na tela; a OS continua pendente. | S12 | |
-| A-4 | Informar peças 250,50 e prazo 5; enviar. | Total R$ 350.50. Volta à lista de pendentes sem a OS de M-1 e mostra "Orçamento da OS #N enviado com sucesso." | S13 | |
-| A-5 | Selecionar a OS de M-2 e clicar em "Recusar por falta de estoque"; no pedido de confirmação, cancelar. | Nada muda; a OS continua na lista. | | |
-| A-6 | Repetir e confirmar. | A OS sai da lista de pendentes. | S14 | |
+| A-2 | Selecionar a OS de M-1 e clicar em "Enviar orçamento". | Tela de orçamento com mão de obra e prazo preenchidos e total calculado. | S11 | |
+| A-3 | Informar "Valor das peças" 250,50 e "Prazo" 0; clicar em "Enviar orçamento". | Mensagem de dados inválidos; permanece na tela; a OS continua pendente. | S12 | |
+| A-4 | Informar "Valor das peças" 250,50 e "Prazo" 5; clicar em "Enviar orçamento". | Total R$ 350.50. Volta à lista de pendentes sem a OS de M-1 e mostra "Orçamento da OS #N enviado com sucesso." | S13 | |
+| A-5 | Selecionar a OS de M-2 e clicar em "Recusar por falta de estoque"; no diálogo "Confirmar", responder "No" (não). | Nada muda; a OS continua na lista. | | |
+| A-6 | Repetir e, no diálogo "Confirmar", responder "Yes" (sim). | A OS sai da lista de pendentes. | S14 | |
 | A-7 | Tentar chegar às telas de consulta de OS. | O menu não oferece essas telas. | | |
+| A-8 | Com uma OS nova criada por outro usuário durante a sessão, clicar em "Atualizar lista". | A lista passa a incluir a OS nova. | | |
 
 ### 2.4 Cliente (código 10 e 11)
 
