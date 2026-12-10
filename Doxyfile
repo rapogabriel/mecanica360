@@ -10,6 +10,7 @@ PROJECT_NAME           = "Mecânica360"
 PROJECT_BRIEF          = "API da lógica de negócio da oficina mecânica"
 OUTPUT_DIRECTORY       = doc
 OUTPUT_LANGUAGE        = Brazilian
+QUIET                  = YES
 
 #---------------------------------------------------------------------------
 # Extração
