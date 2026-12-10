@@ -80,6 +80,13 @@ endif()
 add_executable(app "${PROJECT_ROOT}/src/main.cpp" "${PROJECT_ROOT}/src/presentation/Console.cpp")
 target_link_libraries(app PRIVATE dataAccess logicaNegocio)
 
+# Cliente gráfico (issue #85): usa só cabeçalhos públicos e as bibliotecas dinâmicas.
+# O executável console `app` acima permanece inalterado.
+if(TARGET gui)
+    add_executable(app_gui "${PROJECT_ROOT}/src/gui_client/main.cpp")
+    target_link_libraries(app_gui PRIVATE gui dataAccess logicaNegocio Qt6::Widgets)
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Catch2 3 REQUIRED)
@@ -118,6 +125,11 @@ if(BUILD_TESTING)
         catch_discover_tests(tests_gui_ioc PROPERTIES LABELS gui
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
         add_dependencies(tests_integration tests_gui_ioc)
+        add_dependencies(tests_integration app_gui)
+        add_test(NAME "[gui] app grafico" COMMAND "${CMAKE_COMMAND}"
+            "-DAPP=$<TARGET_FILE:app_gui>" -P "${PROJECT_ROOT}/tests/integration/test_app_gui.cmake")
+        set_tests_properties("[gui] app grafico" PROPERTIES LABELS gui
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         set(gui_export_argument "-DGUI=$<TARGET_FILE:gui>")
     endif()
 
