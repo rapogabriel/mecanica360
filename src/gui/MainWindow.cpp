@@ -7,6 +7,7 @@
 
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QPixmap>
 #include <QListWidget>
 #include <QListWidgetItem>
 #include <QPushButton>
@@ -63,6 +64,14 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
     logoutButton->setObjectName(QStringLiteral("logoutButton"));
     buttonLayout->addWidget(logoutButton);
 
+    auto* logo = new QLabel(sidebar_);
+    logo->setObjectName(QStringLiteral("logo"));
+    logo->setAlignment(Qt::AlignCenter);
+    logo->setPixmap(QPixmap(QStringLiteral(":/mecanica360/logo.png"))
+        .scaled(200, 72, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+
+    sideLayout->addWidget(logo, 0, Qt::AlignHCenter);
+    sideLayout->addSpacing(16);
     sideLayout->addWidget(brand);
     sideLayout->addWidget(userLabel_);
     sideLayout->addWidget(nav_, 1);

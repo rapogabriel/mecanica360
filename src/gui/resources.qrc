@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/mecanica360">
+        <file alias="logo.png">assets/logo.png</file>
+    </qresource>
+</RCC>

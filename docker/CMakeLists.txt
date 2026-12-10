@@ -64,7 +64,7 @@ if(GUI_SOURCES)
     file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/include/gui/*.h"
                                              "${M360_GUI_SOURCE_ROOT}/src/gui/*.h")
     find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS})
+    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS} "${M360_GUI_SOURCE_ROOT}/src/gui/resources.qrc")
     configure_component(gui_widgets)
     target_include_directories(gui_widgets PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
     set_target_properties(gui_widgets PROPERTIES
