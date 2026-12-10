@@ -12,6 +12,7 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QMessageBox>
+#include <QAbstractButton>
 #include <QPushButton>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -26,7 +27,17 @@ PendingOrdersScreen::PendingOrdersScreen(OrderGateway& gateway, ErrorPresenter& 
                                          QWidget* parent)
     : QWidget(parent), gateway_(gateway), errors_(errors) {
     confirm_ = [this](const QString& question) {
-        return QMessageBox::question(this, QStringLiteral("Confirmar"), question) ==
+        QMessageBox dialog(QMessageBox::Warning,
+                           QStringLiteral("Confirmar recusa"),
+                           question,
+                           QMessageBox::Yes | QMessageBox::No,
+                           this);
+        dialog.button(QMessageBox::Yes)->setText(QStringLiteral("Confirmar recusa"));
+        dialog.button(QMessageBox::No)->setText(QStringLiteral("Cancelar"));
+        dialog.button(QMessageBox::Yes)->setObjectName(QStringLiteral("dangerButton"));
+        dialog.setDefaultButton(QMessageBox::No);
+        dialog.setEscapeButton(QMessageBox::No);
+        return dialog.exec() ==
                QMessageBox::Yes;
     };
 
@@ -49,7 +60,15 @@ PendingOrdersScreen::PendingOrdersScreen(OrderGateway& gateway, ErrorPresenter& 
     table_->setHorizontalHeaderLabels({QStringLiteral("OS"), QStringLiteral("Placa"),
                                        QStringLiteral("Modelo"), QStringLiteral("Diagnóstico"),
                                        QStringLiteral("Mecânico (código)")});
-    table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    auto* header = table_->horizontalHeader();
+    header->setSectionResizeMode(QHeaderView::ResizeToContents);
+    header->setSectionResizeMode(2, QHeaderView::Interactive);
+    header->resizeSection(2, 145);
+    header->setSectionResizeMode(3, QHeaderView::Stretch);
+    header->setMinimumSectionSize(55);
+    table_->verticalHeader()->setDefaultSectionSize(44);
+    table_->setAlternatingRowColors(true);
+    table_->setWordWrap(true);
     table_->verticalHeader()->setVisible(false);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -65,6 +84,7 @@ PendingOrdersScreen::PendingOrdersScreen(OrderGateway& gateway, ErrorPresenter& 
     refreshButton->setObjectName(QStringLiteral("refreshButton"));
     auto* rejectButton = new QPushButton(QStringLiteral("Recusar por falta de estoque"), this);
     rejectButton->setObjectName(QStringLiteral("rejectButton"));
+    rejectButton->setProperty("danger", true);
     auto* budgetButton = new QPushButton(QStringLiteral("Enviar orçamento"), this);
     budgetButton->setObjectName(QStringLiteral("budgetButton"));
     budgetButton->setProperty("primary", true);
@@ -114,6 +134,17 @@ void PendingOrdersScreen::refresh() {
                         new QTableWidgetItem(QString::fromStdString(order.vehicle().model())));
         table_->setItem(row, 3, new QTableWidgetItem(QString::fromStdString(order.diagnosis())));
         table_->setItem(row, 4, new QTableWidgetItem(QString::number(order.mechanicId())));
+    }
+    for (int row = 0; row < table_->rowCount(); ++row) {
+        for (int col = 0; col < table_->columnCount(); ++col) {
+            auto* item = table_->item(row, col);
+            if (item != nullptr) {
+                item->setToolTip(item->text());
+                if (col == 0 || col == 4) {
+                    item->setTextAlignment(Qt::AlignCenter);
+                }
+            }
+        }
     }
     emptyLabel_->setVisible(orders_.empty());
 }

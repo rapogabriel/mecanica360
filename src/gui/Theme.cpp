@@ -25,6 +25,10 @@ QLabel#logo {
 }
 
 QLabel#totalLabel {
+    background-color: %2;
+    border: 1px solid %4;
+    border-radius: 10px;
+    padding: 18px;
     color: %7;
     font-size: 28px;
     font-weight: 700;
@@ -53,6 +57,66 @@ QLabel#brand { font-size: 16px; font-weight: 600; color: %7; padding: 0 14px 8px
 QLabel#userInfo { color: %6; padding: 0 14px 12px 14px; }
 QLabel#subtitle, QLabel#hint { color: %6; }
 QLabel#formError { color: %9; }
+
+QPlainTextEdit#diagnosisEdit {
+    min-height: 65px;
+    padding: 8px 12px;
+}
+
+QLabel#detailText {
+    background-color: %2;
+    border: 1px solid %4;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 14px;
+}
+
+QLabel#emptyLabel {
+    color: %6;
+    padding: 12px;
+}
+
+QPushButton[danger="true"], QPushButton#dangerButton {
+    color: %9;
+    border-color: %9;
+}
+
+QPushButton[danger="true"]:hover, QPushButton#dangerButton:hover {
+    background-color: #B93842;
+    color: #FFFFFF;
+}
+
+QPushButton[danger="true"]:focus, QPushButton#dangerButton:focus {
+    border: 2px solid %9;
+}
+
+QSpinBox, QDoubleSpinBox {
+    padding-right: 28px;
+}
+
+QSpinBox::up-button, QDoubleSpinBox::up-button,
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    width: 24px;
+    background-color: %3;
+}
+
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url(:/mecanica360/arrow-up.png);
+    width: 12px;
+    height: 12px;
+}
+
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow,
+QComboBox::down-arrow {
+    image: url(:/mecanica360/arrow-down.png);
+    width: 12px;
+    height: 12px;
+}
+
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: %4;
+}
 QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QPlainTextEdit {
     background-color: %2; border: 1px solid %4; border-radius: 7px;
     padding: 8px 12px; min-height: 24px; selection-background-color: %7; selection-color: %1;
@@ -60,11 +124,14 @@ QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QPlainTextEdit {
 QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus,
 QPlainTextEdit:focus { border-color: %7; }
 QTableWidget {
-    background-color: %2; alternate-background-color: %2; border: 1px solid %4;
+    background-color: %2; alternate-background-color: #192C34; border: 1px solid %4;
     gridline-color: %4; selection-background-color: %3; selection-color: %5;
 }
 QTableWidget::item { padding: 4px 8px; }
-QTableWidget::item:selected { background-color: %3; border-left: 3px solid %7; }
+QTableWidget::item:selected {
+    background-color: #304C59;
+    color: %5;
+}
 QHeaderView::section {
     background-color: %3; color: %6; border: none; border-bottom: 1px solid %4;
     padding: 6px 8px; font-weight: 600;

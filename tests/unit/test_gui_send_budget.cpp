@@ -37,11 +37,11 @@ TEST_CASE("Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total", "
     REQUIRE((screen.findChild<QDoubleSpinBox*>(QStringLiteral("laborValueEdit"))->value() == 100.0));
     REQUIRE((screen.findChild<QSpinBox*>(QStringLiteral("deadlineEdit"))->value() == 3));
     REQUIRE((screen.findChild<QLabel*>(QStringLiteral("totalLabel"))->text() ==
-             QStringLiteral("R$ 100.00")));
+             QStringLiteral("R$ 100,00")));
 
     screen.findChild<QDoubleSpinBox*>(QStringLiteral("partsValueEdit"))->setValue(250.5);
     REQUIRE((screen.findChild<QLabel*>(QStringLiteral("totalLabel"))->text() ==
-             QStringLiteral("R$ 350.50")));
+             QStringLiteral("R$ 350,50")));
 }
 
 TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[gui][budget]") {
@@ -170,4 +170,70 @@ TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chama
     REQUIRE((shown == errorMessage(OrderError::ServiceOrderNotFound)));
     REQUIRE_FALSE(sent);
     REQUIRE_FALSE(screen.orderId().has_value());
+}
+
+
+#include "../../src/gui/DeadlineInput.h"
+#include <QApplication>
+
+TEST_CASE("Prazo: converte unidades para dias", "[gui][deadline]") {
+    int argc = 1;
+    char appName[] = "deadline-test";
+    char* argv[] = {appName, nullptr};
+    QApplication app(argc, argv);
+
+    QWidget parent;
+    auto* layout = new QHBoxLayout(&parent);
+    auto* amount = new QSpinBox(&parent);
+
+    amount->setRange(0, 3650);
+
+    auto* unit = mecanica360::gui::configureDeadline(
+        amount, layout, &parent);
+
+    const auto check = [&](int factor, int quantity, int expected) {
+        unit->setCurrentIndex(unit->findData(factor));
+        amount->setValue(quantity);
+
+        REQUIRE(mecanica360::gui::deadlineInDays(
+            amount, &parent) == expected);
+    };
+
+    check(0, 0, 0);
+    check(0, 12, 1);
+    check(0, 24, 1);
+    check(0, 36, 2);
+    check(1, 5, 5);
+    check(7, 2, 14);
+    check(30, 3, 90);
+    check(365, 1, 365);
+}
+
+TEST_CASE("Prazo: respeita limites e restaura unidade",
+          "[gui][deadline]") {
+    int argc = 1;
+    char appName[] = "deadline-test";
+    char* argv[] = {appName, nullptr};
+    QApplication app(argc, argv);
+
+    QWidget parent;
+    auto* layout = new QHBoxLayout(&parent);
+    auto* amount = new QSpinBox(&parent);
+
+    amount->setRange(0, 3650);
+
+    auto* unit = mecanica360::gui::configureDeadline(
+        amount, layout, &parent);
+
+    unit->setCurrentIndex(unit->findData(365));
+    REQUIRE(amount->maximum() == 10);
+
+    amount->setValue(10);
+    REQUIRE(mecanica360::gui::deadlineInDays(
+        amount, &parent) == 3650);
+
+    mecanica360::gui::resetDeadlineUnit(&parent);
+
+    REQUIRE(unit->currentData().toInt() == 1);
+    REQUIRE(amount->maximum() == 3650);
 }

@@ -6,6 +6,7 @@
 #include "gui/OrderFormat.h"
 
 #include <QDateTime>
+#include <QLocale>
 
 namespace mecanica360::gui {
 
@@ -22,7 +23,8 @@ QString statusName(OrderStatus status) {
 }
 
 QString formatMoney(double value) {
-    return QStringLiteral("R$ %1").arg(value, 0, 'f', 2);
+    const QLocale locale(QLocale::Portuguese, QLocale::Brazil);
+    return QStringLiteral("R$ %1").arg(locale.toString(value, 'f', 2));
 }
 
 QString formatInstant(std::time_t instant) {

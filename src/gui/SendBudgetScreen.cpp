@@ -4,8 +4,11 @@
  */
 
 #include "gui/SendBudgetScreen.h"
+#include "DeadlineInput.h"
 
 #include <QDoubleSpinBox>
+#include <QLocale>
+#include "gui/OrderFormat.h"
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -44,6 +47,9 @@ SendBudgetScreen::SendBudgetScreen(OrderGateway& gateway, ErrorPresenter& errors
     partsValue_->setObjectName(QStringLiteral("partsValueEdit"));
     partsValue_->setRange(0.0, 10000000.0);
     partsValue_->setDecimals(2);
+    partsValue_->setLocale(QLocale(QLocale::Portuguese, QLocale::Brazil));
+    partsValue_->setGroupSeparatorShown(true);
+    partsValue_->setSingleStep(10.0);
     partsValue_->setPrefix(QStringLiteral("R$ "));
     form->addRow(QStringLiteral("Valor das peças"), partsValue_);
 
@@ -51,6 +57,9 @@ SendBudgetScreen::SendBudgetScreen(OrderGateway& gateway, ErrorPresenter& errors
     laborValue_->setObjectName(QStringLiteral("laborValueEdit"));
     laborValue_->setRange(0.0, 10000000.0);
     laborValue_->setDecimals(2);
+    laborValue_->setLocale(QLocale(QLocale::Portuguese, QLocale::Brazil));
+    laborValue_->setGroupSeparatorShown(true);
+    laborValue_->setSingleStep(10.0);
     laborValue_->setPrefix(QStringLiteral("R$ "));
     form->addRow(QStringLiteral("Valor da mão de obra"), laborValue_);
 
@@ -58,7 +67,10 @@ SendBudgetScreen::SendBudgetScreen(OrderGateway& gateway, ErrorPresenter& errors
     deadline_->setObjectName(QStringLiteral("deadlineEdit"));
     deadline_->setRange(0, 3650);
     deadline_->setSuffix(QStringLiteral(" dias"));
-    form->addRow(QStringLiteral("Prazo"), deadline_);
+    deadline_->setKeyboardTracking(false);
+    auto* deadlineRow = new QHBoxLayout();
+    auto* deadlineUnit = configureDeadline(deadline_, deadlineRow, this);
+    form->addRow(QStringLiteral("Prazo"), deadlineRow);
 
     total_ = new QLabel(this);
     total_->setObjectName(QStringLiteral("totalLabel"));
@@ -76,6 +88,12 @@ SendBudgetScreen::SendBudgetScreen(OrderGateway& gateway, ErrorPresenter& errors
     actions->addWidget(backButton);
     actions->addWidget(sendButton);
     root->addLayout(actions);
+
+    setTabOrder(partsValue_, laborValue_);
+    setTabOrder(laborValue_, deadline_);
+    setTabOrder(deadline_, deadlineUnit);
+    setTabOrder(deadlineUnit, backButton);
+    setTabOrder(backButton, sendButton);
 
     connect(partsValue_, qOverload<double>(&QDoubleSpinBox::valueChanged), this,
             [this](double) { this->updateTotal(); });
@@ -111,6 +129,7 @@ void SendBudgetScreen::setOrder(const ServiceOrder& order) {
 
     partsValue_->setValue(0.0);
     laborValue_->setValue(order.labor());
+    resetDeadlineUnit(this);
     deadline_->setValue(order.deadline());
     updateTotal();
 }
@@ -121,7 +140,7 @@ std::optional<int> SendBudgetScreen::orderId() const {
 
 void SendBudgetScreen::updateTotal() {
     total_->setText(
-        QStringLiteral("R$ %1").arg(partsValue_->value() + laborValue_->value(), 0, 'f', 2));
+        formatMoney(partsValue_->value() + laborValue_->value()));
 }
 
 void SendBudgetScreen::submit() {
@@ -133,7 +152,8 @@ void SendBudgetScreen::submit() {
         errors_.show(OrderError::ServiceOrderNotFound);
         return;
     }
-    const Budget budget(partsValue_->value(), laborValue_->value(), deadline_->value());
+    const Budget budget(partsValue_->value(), laborValue_->value(),
+                        deadlineInDays(deadline_, this));
     const auto result = gateway_.sendBudget(*user_, *orderId_, budget);
     if (!result) {
         errors_.show(result.error());
