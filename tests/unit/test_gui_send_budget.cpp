@@ -174,13 +174,9 @@ TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chama
 
 
 #include "../../src/gui/DeadlineInput.h"
-#include <QApplication>
 
 TEST_CASE("Prazo: converte unidades para dias", "[gui][deadline]") {
-    int argc = 1;
-    char appName[] = "deadline-test";
-    char* argv[] = {appName, nullptr};
-    QApplication app(argc, argv);
+    ensureApp();
 
     QWidget parent;
     auto* layout = new QHBoxLayout(&parent);
@@ -211,10 +207,7 @@ TEST_CASE("Prazo: converte unidades para dias", "[gui][deadline]") {
 
 TEST_CASE("Prazo: respeita limites e restaura unidade",
           "[gui][deadline]") {
-    int argc = 1;
-    char appName[] = "deadline-test";
-    char* argv[] = {appName, nullptr};
-    QApplication app(argc, argv);
+    ensureApp();
 
     QWidget parent;
     auto* layout = new QHBoxLayout(&parent);
