@@ -2,14 +2,14 @@
 
 @brief Mapa operação → tela → perfil, fluxo de navegação, interface `OrderGateway`, `IServiceOrderView` e regra de exibição de erros.
 
-> **Status:** em revisão (issues #64 e #73), aguardando validação do grupo.
+> **Status:** mapa aprovado pelo grupo; revisão de usabilidade em andamento (issue #73).
 > Este documento não contém código Qt. A identidade visual (tema escuro com o laranja da logo)
 > está em `include/gui/Theme.h`; os nomes de telas, perfis e as regras de menu seguem
 > `include/gui/NavigationMap.h` e `src/gui/NavigationMap.cpp`.
 >
 > **Decisão de implementação:** a busca direta por número da OS na T4 (`checkSOById`) foi
-> decidida e implementada pela responsável pela GUI. A validação coletiva dessa decisão continua
-> sendo uma etapa de revisão do grupo.
+> decidida e implementada pela responsável pela GUI. A validação coletiva dessa decisão foi
+> concluída pelo grupo.
 
 @section gui_escopo 1. Escopo
 
@@ -187,6 +187,6 @@ exibidos.
 
 @section gui_aprov 8. Aprovação
 
-- [ ] O mapa cobre todas as operações públicas do serviço e nenhuma tela sem respaldo.
-- [ ] Cada tela indica o perfil que a acessa.
-- [ ] O grupo aprovou o mapa.
+- [x] O mapa cobre todas as operações públicas do serviço e nenhuma tela sem respaldo.
+- [x] Cada tela indica o perfil que a acessa.
+- [x] O grupo aprovou o mapa.
