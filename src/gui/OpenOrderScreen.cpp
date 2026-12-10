@@ -186,7 +186,14 @@ void OpenOrderScreen::submit() {
         errors_.show(OrderError::AcessDenied);
         return;
     }
-    const auto result = gateway_.openSO(*user_, collect());
+    const OpeningData data = collect();
+    const bool missingRequired = data.clientId <= 0 || data.vehicle.plate().empty() ||
+                                 data.vehicle.model().empty() || data.diagnosis.empty();
+    if (missingRequired) {
+        errors_.show(OrderError::InvalidData);
+        return;
+    }
+    const auto result = gateway_.openSO(*user_, data);
     if (!result) {
         errors_.show(result.error());
         return;

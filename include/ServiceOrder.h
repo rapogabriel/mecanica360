@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "ComponentExport.h"
+
 #include <optional>
 #include <string>
 #include <vector>
@@ -28,7 +30,7 @@ namespace mecanica360 {
  * identificador único chamando o método assignId() durante a inserção no banco de 
  * dados. Dessa forma, a garantia de unicidade (CT-01.2) fica a cargo da persistência.
  */
-class ServiceOrder: public ISerializable {
+class M360_BUSINESS_API ServiceOrder: public ISerializable {
 public:
     /**
      * @brief Constrói uma nova Ordem de Serviço.
@@ -40,7 +42,15 @@ public:
      * @param[in] mechanicId Identificador do mecânico responsável pela execução.
      */
     ServiceOrder(const OpeningData& data, int mechanicId);
-    ServiceOrder();
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    ServiceOrder() = default;
+    ServiceOrder(const ServiceOrder&) = default;
+    ServiceOrder& operator=(const ServiceOrder&) = default;
+    ServiceOrder(ServiceOrder&&) noexcept = default;
+    ServiceOrder& operator=(ServiceOrder&&) noexcept = default;
+    ~ServiceOrder() override = default;
+    /// @}
     /// @brief Obtém o identificador único da ordem.
     /// @return ID da ordem (retorna 0 se a ordem ainda não foi persistida).
     int id() const;
@@ -130,6 +140,7 @@ public:
 
 
 private:
+    friend class SqliteOrderMapper;
     /// @brief Identificador único da ordem de serviço.
     int id_ = 0;
     
@@ -137,10 +148,10 @@ private:
     int mechanicId_ = 0;
     
     /// @brief Estrutura que agrupa os dados de abertura extraídos (DTO).
-    OpeningData data;
+    OpeningData data_;
     
     /// @brief Estado atual na máquina de estados.
-    OrderStatus state_ = OrderStatus::PendingBudget;;
+    OrderStatus state_ = OrderStatus::PendingBudget;
     
     /// @brief Orçamento aprovado (pode estar vazio antes do aceite do cliente).
     std::optional<Budget> budget_;

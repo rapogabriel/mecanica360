@@ -5,8 +5,10 @@
 
 #pragma once
 
+
 #include <vector>
 
+#include "ServiceOrder.h"
 #include "ServiceOrderRepository.h"
 
 namespace mecanica360 {
@@ -21,6 +23,7 @@ class FakeRepository : public ServiceOrderRepository {
 public:
     int insert(ServiceOrder order) override;
     void update(const ServiceOrder& order) override;
+    bool updateIfState(const ServiceOrder& order, OrderStatus expected) override;
     std::optional<ServiceOrder> findById(int id) const override;
     std::vector<ServiceOrder> listByState(OrderStatus status) const override;
     std::vector<ServiceOrder> listByCustomer(int clientId) const override;

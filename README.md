@@ -20,7 +20,7 @@ A solução busca organizar os atendimentos, coordenar a disponibilidade de mec�
 - Acompanhar impedimentos e reduzir atrasos evitáveis.
 - Disponibilizar indicadores operacionais e financeiros para a gestão.
 
-## ✨ Funcionalidades principais
+## ✨ Funcionalidades previstas nos requisitos
 
 ### 📝 Organização de atendimentos e ordens de serviço
 
@@ -68,7 +68,7 @@ A solução busca organizar os atendimentos, coordenar a disponibilidade de mec�
 - Registro de falhas e ocorrências.
 - Gerenciamento de backups e recuperação de dados.
 
-## 👥 Perfis de usuários
+## 👥 Perfis previstos nos requisitos
 
 O sistema contempla cinco perfis principais:
 
@@ -82,13 +82,13 @@ O sistema contempla cinco perfis principais:
 
 Cada perfil possui responsabilidades e permissões específicas.
 
-## 🏗️ Organização do sistema
+## Organização da implementação atual
 
-O projeto prevê uma arquitetura baseada no padrão **MVC (Model–View–Controller)**, com módulos organizados por responsabilidade, buscando coesão e baixo acoplamento.
-
-A organização contempla serviços de autenticação, controle de acesso, ordens de serviço, almoxarifado, gestão de equipe, análise gerencial e alertas operacionais.
-
-A implementação deve seguir as regras de negócio e os requisitos definidos na documentação do projeto.
+O núcleo implementa abertura de ordem de serviço, orçamento, recusa por falta
+de estoque e acompanhamento. O console reconhece os perfis `mechanic`,
+`stockroom`, `customer` e `manager`. O código está organizado em
+`logicaNegocio`, `dataAccess` e apresentação. A GUI Qt oficial está no worktree
+de integração. Veja [arquitetura, padrões e persistência](doc/Arquitetura.md).
 
 ## 🤝 Colaboração entre grupos — BCC322
 
@@ -103,34 +103,38 @@ No desenvolvimento do Mecânica360, o Grupo Azul atua como cliente e o Grupo Lar
 
 Essa colaboração envolve o alinhamento de responsabilidades, requisitos, entregas e critérios de aceitação entre as equipes.
 
-## 🧪 Qualidade e testes
+## Compilação rápida
 
-A validação do sistema deve considerar os requisitos funcionais e não funcionais, incluindo:
+Com C++23, CMake 3.25+, Ninja, SQLite 3.37+ e Catch2 3 disponíveis, execute na
+raiz da branch de trabalho.
 
-- Integridade das ordens de serviço e de seus itens.
-- Consistência das movimentações de estoque.
-- Controle de acesso conforme o perfil do usuário.
-- Correção dos orçamentos e indicadores.
-- Registro do histórico de execução e impedimentos.
-- Tratamento de erros e recuperação de dados.
+```sh
+cmake -S docker -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+build/bin/app --help
+```
 
-Os procedimentos de execução dos testes serão documentados conforme a implementação do projeto.
+O console usa SQLite e cria `mecanica360.db` no diretório de execução.
+Para trocar o caminho, adicione `--sqlite CAMINHO` antes do comando.
+Clientes C++ também podem selecionar o backend em memória.
+O `FileRepository` foi aposentado após a definição acadêmica de usar um
+banco de dados. A integração com a GUI exige Qt6. Consulte os comandos
+completos, inclusive para Just, Docker, Doxygen e sanitizers, no guia abaixo.
 
-## 🛠️ Tecnologias
+## Documentação técnica
 
-**Em definição.**
+| Documento | Conteúdo |
+| --- | --- |
+| [API e migração](doc/API.md) | Assinaturas antes e depois de `f723cf0`, contratos, extensões e mudanças de compatibilidade. |
+| [Dependências](doc/Dependencias.md) | Versões mínimas e verificadas, pacotes Ubuntu e diferenças no Docker e no CI. |
+| [Arquitetura e persistência](doc/Arquitetura.md) | Dependências entre módulos, padrões, seleção do backend, esquema SQLite e concorrência. |
+| [Guia de integração](doc/Integracao.md) | Build por branch, exemplos compiláveis e pontos de integração para as issues da equipe. |
+| [Histórico e evidências](doc/Historico.md) | As dez issues, commits, arquivos e resultados verificados. |
 
-As tecnologias, dependências e ferramentas serão documentadas conforme a configuração efetivamente adotada no projeto.
-
-## 🗺️ Roadmap
-
-*Roadmap em desenvolvimento — novas etapas serão documentadas conforme a evolução do projeto.*
-
-## 📚 Documentação
-
-A documentação de requisitos está registrada no documento **ERS-M360-1.4.1 — Especificação de Requisitos**, versão 1.4.1, de 13 de outubro de 2026.
-
-O documento apresenta o escopo, os perfis de usuários, os serviços, as interfaces, o backlog e os requisitos não funcionais do sistema.
+O documento acadêmico **ERS-M360-1.4.1 — Especificação de Requisitos**,
+de 13 de outubro de 2026, registra o escopo e o backlog. Os guias técnicos
+descrevem a implementação disponível nas revisões locais.
 
 ## 👩‍💻 Equipe
 

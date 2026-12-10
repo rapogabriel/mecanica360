@@ -5,7 +5,8 @@
 #include <string>
 #include <vector>
 
-#include "FakeRepository.h"
+#include "AppConfig.h"
+#include "IRepositoryFactory.h"
 #include "OpeningData.h"
 #include "ServiceOrder.h"
 #include "ServiceOrderRepository.h"
@@ -20,6 +21,10 @@ inline User customer(int id = 10) { return User(id, "Cliente", Role::Customer); 
 inline User mechanic(int id = 7) { return User(id, "Mecanico", Role::Mechanic); }
 inline User stockroom(int id = 5) { return User(id, "Almoxarife", Role::Stockroom); }
 inline User manager(int id = 1) { return User(id, "Gerente", Role::Manager); }
+
+inline std::unique_ptr<ServiceOrderRepository> memoryRepository() {
+    return defaultRepositoryFactory().create({.repository = RepositoryKind::Memory});
+}
 
 /// Dados do CT-01.1: cliente 10, Gol ABC1D23, freios desgastados, 4 pastilhas, R$ 300, 3 dias.
 inline OpeningData validOpening(int clientId = 10) {

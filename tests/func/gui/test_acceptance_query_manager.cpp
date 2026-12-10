@@ -15,6 +15,8 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QLabel>
+#include <QLineEdit>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QDoubleSpinBox>
@@ -456,14 +458,21 @@ SCENARIO("Operações negadas pelo serviço aparecem como mensagem em português
             }
         }
 
-        WHEN("o Almoxarife tenta abrir uma OS pelo formulário") {
+        WHEN("o Almoxarife tenta abrir uma OS pelo formulário com todos os campos obrigatórios preenchidos") {
             OpenOrderScreen screen(world.gateway, errors);
             screen.setUser(User(3, "Ana", Role::Stockroom));
+            // O formulário é preenchido para passar pela validação de campos da GUI (P3) e
+            // exercitar a negativa de permissão que vem do serviço.
+            require<QSpinBox>(&screen, "clientIdEdit")->setValue(10);
+            require<QLineEdit>(&screen, "plateEdit")->setText(QStringLiteral("DDD4D44"));
+            require<QLineEdit>(&screen, "modelEdit")->setText(QStringLiteral("Fiat Uno"));
+            require<QPlainTextEdit>(&screen, "diagnosisEdit")
+                ->setPlainText(QStringLiteral("Freio com ruído"));
             require<QPushButton>(&screen, "submitButton")->click();
 
             THEN("o acesso é negado e nenhuma OS nova é criada") {
                 REQUIRE((spy.last == deniedMessage()));
-                REQUIRE((world.repository.listAll().size() == 2U));
+                REQUIRE((world.repository->listAll().size() == 2U));
             }
         }
     }
@@ -494,7 +503,7 @@ SCENARIO("Recusar uma OS que deixou de aguardar orçamento mostra erro de transi
 
             THEN("a GUI mostra o erro de transição inválida e a OS continua aguardando aceite") {
                 REQUIRE((spy.last == invalidTransitionMessage()));
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::PendingAcceptance));
             }
@@ -523,7 +532,7 @@ SCENARIO("Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de t
             THEN("a janela mostra o erro, permanece na tela e a OS continua recusada") {
                 REQUIRE((window.statusBar()->currentMessage() == invalidTransitionMessage()));
                 REQUIRE((window.currentScreen() == Screen::SendBudget));
-                const auto stored = world.repository.findById(orderId);
+                const auto stored = world.repository->findById(orderId);
                 REQUIRE(stored.has_value());
                 REQUIRE((stored->state() == OrderStatus::RejectedLackOfStock));
                 REQUIRE_FALSE(stored->budget().has_value());

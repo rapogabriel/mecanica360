@@ -1,6 +1,7 @@
 /**
  * @file OrderListScreen.h
- * @brief Tela T4: listagem de OS conforme o perfil (Mecânico, Cliente e Gerente).
+ * @brief Tela T4: listagem de OS conforme o perfil (Mecânico, Cliente e Gerente) e busca direta
+ *        por número da OS.
  */
 
 #pragma once
@@ -14,6 +15,7 @@
 #include "ValueClasses.h"
 
 class QLabel;
+class QLineEdit;
 class QTableWidget;
 
 namespace mecanica360::gui {
@@ -22,10 +24,16 @@ class ErrorPresenter;
 class OrderGateway;
 
 /**
- * @brief Lista as OS que o serviço considera visíveis ao usuário (`OrderGateway::checkSO`).
+ * @brief Lista as OS que o serviço considera visíveis ao usuário (`OrderGateway::checkSO`) e
+ *        permite localizar uma OS diretamente pelo número (`OrderGateway::checkSOById`).
  *
  * A regra de visibilidade por perfil pertence ao serviço; a tela só apresenta o resultado
  * e permite abrir o detalhe (T5) de uma OS.
+ *
+ * A busca por número valida a entrada (vazia ou não numérica) antes de chamar o serviço. Se a
+ * OS for localizada, a tela emite `detailRequested` e o fluxo de detalhe existente mostra
+ * estado e histórico; se o serviço negar o acesso ou não encontrar a OS, a mensagem é
+ * exibida pelo `ErrorPresenter` e a tela permanece na lista, sem selecionar nenhuma linha.
  */
 class OrderListScreen : public QWidget {
     Q_OBJECT
@@ -47,6 +55,7 @@ signals:
 
 private:
     void openSelected();
+    void searchById();
 
     OrderGateway& gateway_;
     ErrorPresenter& errors_;
@@ -55,6 +64,7 @@ private:
 
     QTableWidget* table_ = nullptr;
     QLabel* emptyLabel_ = nullptr;
+    QLineEdit* searchEdit_ = nullptr;
 };
 
 }  // namespace mecanica360::gui

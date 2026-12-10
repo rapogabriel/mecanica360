@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "ComponentExport.h"
+
 #include <ctime>
 #include <string>
 
@@ -19,7 +21,7 @@ namespace mecanica360 {
  * 
  * Armazena os dados básicos de identificação e o nível de acesso (Role).
  */
-class User {
+class M360_BUSINESS_API User {
 public:
     /**
      * @brief Constrói um novo usuário.
@@ -28,6 +30,16 @@ public:
      * @param[in] name Nome completo ou de exibição do usuário.
      * @param[in] role Papel/Nível de permissão (ex: Mecânico).
      */
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    User() = delete;
+    User(const User&) = default;
+    User& operator=(const User&) = default;
+    User(User&&) noexcept = default;
+    User& operator=(User&&) noexcept = default;
+    ~User() = default;
+    /// @}
+
     User(int id, std::string name, Role role);
 
     /// @brief Obtém o identificador do usuário.
@@ -54,14 +66,22 @@ private:
  * Classe de valor que encapsula os dados básicos de um automóvel 
  * para registro nas ordens de serviço.
  */
-class Vehicle: public ISerializable {
+class M360_BUSINESS_API Vehicle: public ISerializable {
 public:
     /**
      * @brief Construtor padrão.
      * @note Necessário para inicialização de instâncias vazias, especialmente 
      * no struct OpeningData e durante a execução de testes automatizados.
      */
-    Vehicle();
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    Vehicle() = default;
+    Vehicle(const Vehicle&) = default;
+    Vehicle& operator=(const Vehicle&) = default;
+    Vehicle(Vehicle&&) noexcept = default;
+    Vehicle& operator=(Vehicle&&) noexcept = default;
+    ~Vehicle() override = default;
+    /// @}
 
     /**
      * @brief Constrói um veículo com dados preenchidos.
@@ -96,7 +116,7 @@ private:
 /**
  * @brief Representa uma peça necessária para a execução de um serviço.
  */
-class NecessaryPart: public ISerializable {
+class M360_BUSINESS_API NecessaryPart: public ISerializable {
 public:
     /**
      * @brief Constrói o registro de uma peça necessária.
@@ -105,7 +125,15 @@ public:
      * @param[in] quantity Quantidade de unidades necessárias.
      */
     NecessaryPart(std::string description, int quantity);
-    NecessaryPart();
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    NecessaryPart() = default;
+    NecessaryPart(const NecessaryPart&) = default;
+    NecessaryPart& operator=(const NecessaryPart&) = default;
+    NecessaryPart(NecessaryPart&&) noexcept = default;
+    NecessaryPart& operator=(NecessaryPart&&) noexcept = default;
+    ~NecessaryPart() override = default;
+    /// @}
     /// @brief Obtém a descrição da peça.
     /// @return String com o nome/detalhe da peça.
     const std::string& description() const;
@@ -125,7 +153,7 @@ private:
 /**
  * @brief Representa o orçamento financeiro e de tempo de uma Ordem de Serviço.
  */
-class Budget: public ISerializable {
+class M360_BUSINESS_API Budget: public ISerializable {
 public:
     /**
      * @brief Constrói um novo orçamento.
@@ -136,7 +164,15 @@ public:
      */
     Budget(double partsValue, double laborValue, int deadline);
 
-    Budget();
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    Budget() = default;
+    Budget(const Budget&) = default;
+    Budget& operator=(const Budget&) = default;
+    Budget(Budget&&) noexcept = default;
+    Budget& operator=(Budget&&) noexcept = default;
+    ~Budget() override = default;
+    /// @}
     /// @brief Obtém o valor isolado das peças.
     /// @return Valor monetário bruto em formato decimal.
     double partsValue() const;
@@ -161,7 +197,7 @@ public:
 private:
     double partsValue_ = 0.0;
     double laborValue_ = 0.0;
-    int deadline_ = 0.0;
+    int deadline_ = 0;
 };
 
 /**
@@ -170,7 +206,7 @@ private:
  * Utilizado para rastrear quando uma ordem avançou ou retrocedeu no fluxo, 
  * quem foi o responsável e exatamente quando isso ocorreu.
  */
-class StatusHistory: public ISerializable {
+class M360_BUSINESS_API StatusHistory: public ISerializable {
 public:
     /**
      * @brief Constrói um novo registro de transição de estado.
@@ -183,7 +219,15 @@ public:
     StatusHistory(OrderStatus previousState, OrderStatus newState,
                   int responsibleId, std::time_t instant);
 
-    StatusHistory();
+    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @{
+    StatusHistory() = default;
+    StatusHistory(const StatusHistory&) = default;
+    StatusHistory& operator=(const StatusHistory&) = default;
+    StatusHistory(StatusHistory&&) noexcept = default;
+    StatusHistory& operator=(StatusHistory&&) noexcept = default;
+    ~StatusHistory() override = default;
+    /// @}
 
     /// @brief Obtém o estado anterior à transição.
     /// @return Valor do enum OrderStatus.

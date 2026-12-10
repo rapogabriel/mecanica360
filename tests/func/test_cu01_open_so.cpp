@@ -1,18 +1,20 @@
 // CU-01 (openSO): Cenarios CT-01.1 a CT-01.3.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <functional>
 
-#include "../Fixtures.h"
-#include "ServiceOrderService.h"
+#include "FunctionalContext.h"
 
 using namespace fx;
 
 SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("mecanico autenticado, cliente 10, veiculo Gol (placa ABC1D23), diagnostico freios "
           "desgastados, quatro pastilhas, mao de obra R$ 300 e prazo de tres dias") {
-        FakeRepository repo;
-        ServiceOrderService service(repo);
+        FunctionalContext context(backend);
+        auto& service = context.service();
 
         WHEN("o mecanico confirma a abertura") {
             auto id = service.openSO(mechanic(7), validOpening(10));
@@ -21,7 +23,7 @@ SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
                  "Orcamento pendente, sem orcamento e com historico vazio") {
                 REQUIRE(id.has_value());
 
-                auto so = repo.findById(*id);
+                auto so = service.checkSOById(manager(), *id);
                 REQUIRE(so.has_value());
                 CHECK(so->id() == *id);
                 CHECK(so->clientId() == 10);
@@ -42,9 +44,11 @@ SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
 }
 
 SCENARIO("CT-01.2 - Unicidade", "[func][cu01]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("dois conjuntos independentes de informacoes validas, ainda que iguais") {
-        FakeRepository repo;
-        ServiceOrderService service(repo);
+        FunctionalContext context(backend);
+        auto& service = context.service();
 
         WHEN("o mecanico abre uma OS para cada atendimento") {
             auto a = service.openSO(mechanic(), validOpening());
@@ -54,13 +58,15 @@ SCENARIO("CT-01.2 - Unicidade", "[func][cu01]") {
                 REQUIRE(a.has_value());
                 REQUIRE(b.has_value());
                 CHECK(*a != *b);
-                CHECK(repo.listAll().size() == 2);
+                CHECK(service.checkSO(manager()).value().size() == 2);
             }
         }
     }
 }
 
 SCENARIO("CT-01.3 - Dados invalidos", "[func][cu01]") {
+    const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    CAPTURE(backend);
     GIVEN("tentativas independentes com cliente nao positivo, placa ou diagnostico vazios, "
           "ausencia de pecas, peca sem descricao, quantidade zero, mao de obra negativa ou prazo "
           "zero") {
@@ -84,14 +90,14 @@ SCENARIO("CT-01.3 - Dados invalidos", "[func][cu01]") {
             THEN("cada solicitacao invalida e recusada e nao produz nova ordem") {
                 for (const auto& c : cases) {
                     INFO("Caso testado: " << c.name);
-                    FakeRepository repo;
-                    ServiceOrderService service(repo);
+                    FunctionalContext context(backend);
+                    auto& service = context.service();
                     OpeningData d = validOpening();
                     c.mutate(d);
                     auto r = service.openSO(mechanic(), d);
                     REQUIRE(!r.has_value());
                     CHECK(r.error() == OrderError::InvalidData);
-                    CHECK(repo.listAll().empty());
+                    CHECK(service.checkSO(manager()).value().empty());
                 }
             }
         }

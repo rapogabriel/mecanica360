@@ -11,6 +11,7 @@
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPushButton>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -31,6 +32,22 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     auto* title = new QLabel(screenTitle(Screen::OrderList), this);
     title->setObjectName(QStringLiteral("title"));
     root->addWidget(title);
+
+    auto* searchRow = new QHBoxLayout();
+    auto* searchLabel = new QLabel(QStringLiteral("Número da OS"), this);
+    searchLabel->setObjectName(QStringLiteral("searchLabel"));
+    searchEdit_ = new QLineEdit(this);
+    searchEdit_->setObjectName(QStringLiteral("searchEdit"));
+    searchEdit_->setPlaceholderText(QStringLiteral("Ex.: 12"));
+    searchEdit_->setClearButtonEnabled(true);
+    searchEdit_->setMaximumWidth(220);
+    auto* searchButton = new QPushButton(QStringLiteral("Buscar OS"), this);
+    searchButton->setObjectName(QStringLiteral("searchButton"));
+    searchRow->addWidget(searchLabel);
+    searchRow->addWidget(searchEdit_);
+    searchRow->addWidget(searchButton);
+    searchRow->addStretch(1);
+    root->addLayout(searchRow);
 
     table_ = new QTableWidget(0, 5, this);
     table_->setObjectName(QStringLiteral("ordersTable"));
@@ -61,6 +78,8 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
 
     connect(refreshButton, &QPushButton::clicked, this, [this]() { this->refresh(); });
     connect(detailButton, &QPushButton::clicked, this, [this]() { this->openSelected(); });
+    connect(searchButton, &QPushButton::clicked, this, [this]() { this->searchById(); });
+    connect(searchEdit_, &QLineEdit::returnPressed, this, [this]() { this->searchById(); });
     connect(table_, &QTableWidget::cellDoubleClicked, this,
             [this](int, int) { this->openSelected(); });
 }
@@ -107,6 +126,38 @@ void OrderListScreen::openSelected() {
         return;
     }
     emit detailRequested(orders_[static_cast<std::size_t>(row)].id());
+}
+
+void OrderListScreen::searchById() {
+    const QString text = searchEdit_->text().trimmed();
+    bool digitsOnly = !text.isEmpty();
+    for (const QChar ch : text) {
+        if (ch.unicode() < u'0' || ch.unicode() > u'9') {
+            digitsOnly = false;
+            break;
+        }
+    }
+    bool converted = false;
+    const int orderId = digitsOnly ? text.toInt(&converted) : 0;
+    if (!converted || orderId <= 0) {
+        // Vazio, não numérico, zero ou fora do intervalo: nem chega ao serviço.
+        errors_.show(OrderError::InvalidData);
+        searchEdit_->setFocus();
+        return;
+    }
+    if (!user_) {
+        errors_.show(OrderError::AcessDenied);
+        return;
+    }
+    const auto found = gateway_.checkSOById(*user_, orderId);
+    if (!found) {
+        // Permanece na lista, sem linha selecionada, para não sugerir uma OS que não foi achada.
+        table_->clearSelection();
+        table_->setCurrentCell(-1, -1);
+        errors_.show(found.error());
+        return;
+    }
+    emit detailRequested(found->id());
 }
 
 }  // namespace mecanica360::gui

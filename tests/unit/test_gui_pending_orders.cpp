@@ -139,6 +139,8 @@ TEST_CASE("OS pendentes: recusa por falta de estoque", "[gui][pending]") {
         REQUIRE((gateway.rejectCalls == 1));
         REQUIRE_FALSE(shown.isEmpty());
         REQUIRE((rejected == -1));
+        REQUIRE((gateway.searchCalls == 2));  // a lista foi recarregada após o erro
+        REQUIRE((screen.orderCount() == 2));
     }
 
     SECTION("sem selecao o servico nao e chamado") {

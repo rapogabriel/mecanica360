@@ -21,8 +21,6 @@ Role User::role() const { return role_; }
 
 // ---- Vehicle ---------------------------------------------------------------
 
-Vehicle::Vehicle() : plate_(), model_(), year_(0) {}
-
 Vehicle::Vehicle(std::string plate, std::string model, int year)
     : plate_(std::move(plate)), model_(std::move(model)), year_(year) {}
 
@@ -49,8 +47,6 @@ void Vehicle::deserialize(std::ifstream& in) {
 NecessaryPart::NecessaryPart(std::string description, int quantity)
     : description_(std::move(description)), quantity_(quantity) {}
 
-NecessaryPart::NecessaryPart() = default;
-
 const std::string& NecessaryPart::description() const { return description_; }
 int NecessaryPart::quantity() const { return quantity_; }
 
@@ -70,8 +66,6 @@ void NecessaryPart::deserialize(std::ifstream& in) {
 
 Budget::Budget(double partsValue, double laborValue, int deadline)
     : partsValue_(partsValue), laborValue_(laborValue), deadline_(deadline) {}
-
-Budget::Budget() = default;
 
 double Budget::partsValue() const { return partsValue_; }
 double Budget::laborValue() const { return laborValue_; }
@@ -100,8 +94,6 @@ StatusHistory::StatusHistory(OrderStatus previousState, OrderStatus newState,
       newState_(newState),
       responsibleId_(responsibleId),
       instant_(instant) {}
-
-StatusHistory::StatusHistory() = default;
 
 OrderStatus StatusHistory::previousState() const { return previousState_; }
 OrderStatus StatusHistory::newState() const { return newState_; }

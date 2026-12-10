@@ -112,6 +112,9 @@ void MainWindow::setCurrentUser(const User& user) {
 
 void MainWindow::logout() {
     user_.reset();
+    if (openOrder_ != nullptr) {
+        openOrder_->clearForm();  // não deixa dados do usuário anterior no formulário
+    }
     {
         const QSignalBlocker blocker(nav_);
         nav_->clear();
