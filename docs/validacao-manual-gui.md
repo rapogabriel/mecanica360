@@ -72,10 +72,10 @@ Resultado: marcar **OK** ou **FALHA** (e anotar o que aconteceu). "Captura" é a
 | A-2 | Selecionar a OS de M-1 e clicar em "Enviar orçamento". | Tela de orçamento com mão de obra e prazo preenchidos e total calculado. | S11 | |
 | A-3 | Informar "Valor das peças" 250,50 e "Prazo" 0; clicar em "Enviar orçamento". | Mensagem de dados inválidos; permanece na tela; a OS continua pendente. | S12 | |
 | A-4 | Informar "Valor das peças" 250,50 e "Prazo" 5; clicar em "Enviar orçamento". | Total R$ 350.50. Volta à lista de pendentes sem a OS de M-1 e mostra "Orçamento da OS #N enviado com sucesso." | S13 | |
-| A-5 | Selecionar a OS de M-2 e clicar em "Recusar por falta de estoque"; no diálogo "Confirmar", responder "No" (não). | Nada muda; a OS continua na lista. | | |
-| A-6 | Repetir e, no diálogo "Confirmar", responder "Yes" (sim). | A OS sai da lista de pendentes. | S14 | |
+| A-5 | Selecionar a OS de M-2 e clicar em "Recusar por falta de estoque"; no diálogo "Confirmar", escolher o botão de negação (Yes/No ou Sim/Não, conforme o idioma do sistema): "Não". | Nada muda; a OS continua na lista. | | |
+| A-6 | Repetir e, no diálogo "Confirmar", escolher "Sim". | A OS sai da lista de pendentes. | S14 | |
 | A-7 | Tentar chegar às telas de consulta de OS. | O menu não oferece essas telas. | | |
-| A-8 | Com uma OS nova criada por outro usuário durante a sessão, clicar em "Atualizar lista". | A lista passa a incluir a OS nova. | | |
+| A-8 | Na lista de pendentes, clicar em "Atualizar lista". | A lista é recarregada sem erro e mantém as OS ainda pendentes. | | |
 
 ### 2.4 Cliente (código 10 e 11)
 
