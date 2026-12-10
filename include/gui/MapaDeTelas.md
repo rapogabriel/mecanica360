@@ -2,7 +2,7 @@
 
 @brief Mapa operação → tela → perfil, fluxo de navegação, interface `OrderGateway`, `IServiceOrderView` e regra de exibição de erros.
 
-> **Status:** mapa aprovado pelo grupo; revisão de usabilidade em andamento (issue #73).
+> **Status:** mapa aprovado pelo grupo; melhorias de usabilidade implementadas (issue #73), com validação final em andamento.
 > Este documento não contém código Qt. A identidade visual (tema escuro com o laranja da logo)
 > está em `include/gui/Theme.h`; os nomes de telas, perfis e as regras de menu seguem
 > `include/gui/NavigationMap.h` e `src/gui/NavigationMap.cpp`.
