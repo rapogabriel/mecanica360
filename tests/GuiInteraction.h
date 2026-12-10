@@ -87,6 +87,8 @@ inline void typeDecimal(QObject* root, const char* objectName, double value) {
     auto* box = require<QDoubleSpinBox>(root, objectName);
     box->selectAll();
     QTest::keyClicks(box, box->locale().toString(value, 'f', box->decimals()));
+    box->interpretText();
+    REQUIRE(box->value() == value);
 }
 
 /// @brief Clica na primeira célula da linha `row`, selecionando a linha como o usuário faria.
