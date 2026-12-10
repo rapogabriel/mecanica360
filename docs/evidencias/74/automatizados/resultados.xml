@@ -1,0 +1,1956 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="172"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="38c5e888bfdf"
+	time="7"
+	timestamp="2026-12-10T22:22:44"
+	>
+	<testcase name="[unit]AppConfig tem instancia unica e padroes explicitos" classname="[unit]AppConfig tem instancia unica e padroes explicitos" time="0.0486211" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "AppConfig tem instancia unica e padroes explicitos"
+Randomness seeded to: 3087223564
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]AppConfig valida e conserva snapshots independentes" classname="[unit]AppConfig valida e conserva snapshots independentes" time="0.0325641" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "AppConfig valida e conserva snapshots independentes"
+Randomness seeded to: 2079043600
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: insert atribui ids unicos, sequenciais a partir de 1" classname="[unit]FakeRepository: insert atribui ids unicos, sequenciais a partir de 1" time="0.0304358" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: insert atribui ids unicos\, sequenciais a partir de 1"
+Randomness seeded to: 3784130929
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: usado pela abstracao ServiceOrderRepository" classname="[unit]FakeRepository: usado pela abstracao ServiceOrderRepository" time="0.0256076" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: usado pela abstracao ServiceOrderRepository"
+Randomness seeded to: 718614153
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: findById inexistente devolve nullopt" classname="[unit]FakeRepository: findById inexistente devolve nullopt" time="0.0218296" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: findById inexistente devolve nullopt"
+Randomness seeded to: 937364442
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: update substitui a OS de mesmo id" classname="[unit]FakeRepository: update substitui a OS de mesmo id" time="0.0325607" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: update substitui a OS de mesmo id"
+Randomness seeded to: 1154239718
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: update de id inexistente lanca out_of_range e nao insere" classname="[unit]FakeRepository: update de id inexistente lanca out_of_range e nao insere" time="0.0188701" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: update de id inexistente lanca out_of_range e nao insere"
+Randomness seeded to: 285060393
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: findById devolve copia (alterar a copia nao altera o repositorio)" classname="[unit]FakeRepository: findById devolve copia (alterar a copia nao altera o repositorio)" time="0.0246307" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: findById devolve copia (alterar a copia nao altera o repositorio)"
+Randomness seeded to: 3416636652
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]FakeRepository: listas por estado, cliente, mecanico e todas, em ordem de insercao" classname="[unit]FakeRepository: listas por estado, cliente, mecanico e todas, em ordem de insercao" time="0.0352618" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "FakeRepository: listas por estado\, cliente\, mecanico e todas\, em ordem de insercao"
+Randomness seeded to: 4071283497
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Cada OrderError tem mensagem definida" classname="[unit]Cada OrderError tem mensagem definida" time="0.0363059" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Cada OrderError tem mensagem definida"
+Randomness seeded to: 610001999
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]As mensagens de erro sao distintas entre si" classname="[unit]As mensagens de erro sao distintas entre si" time="0.0241982" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "As mensagens de erro sao distintas entre si"
+Randomness seeded to: 3518792881
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]As mensagens estao em portugues conforme o contrato da GUI" classname="[unit]As mensagens estao em portugues conforme o contrato da GUI" time="0.0177388" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "As mensagens estao em portugues conforme o contrato da GUI"
+Randomness seeded to: 2032256415
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Valor fora do enum resulta em mensagem generica" classname="[unit]Valor fora do enum resulta em mensagem generica" time="0.0287969" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Valor fora do enum resulta em mensagem generica"
+Randomness seeded to: 1345951869
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]A janela principal abre com o nome da empresa e sem navegacao" classname="[unit]A janela principal abre com o nome da empresa e sem navegacao" time="0.0568465" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "A janela principal abre com o nome da empresa e sem navegacao"
+Randomness seeded to: 3557363885
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Cada perfil ve so as telas do seu mapa" classname="[unit]Cada perfil ve so as telas do seu mapa" time="0.0683785" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Cada perfil ve so as telas do seu mapa"
+Randomness seeded to: 440622447
+===============================================================================
+All tests passed (7 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Telas nao permitidas ao perfil sao ignoradas" classname="[unit]Telas nao permitidas ao perfil sao ignoradas" time="0.0315576" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Telas nao permitidas ao perfil sao ignoradas"
+Randomness seeded to: 1776756131
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]A tela de identificacao entrega o User escolhido" classname="[unit]A tela de identificacao entrega o User escolhido" time="0.0542609" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "A tela de identificacao entrega o User escolhido"
+Randomness seeded to: 643747408
+===============================================================================
+All tests passed (15 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Trocar usuario remove a navegacao" classname="[unit]Trocar usuario remove a navegacao" time="0.0376436" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Trocar usuario remove a navegacao"
+Randomness seeded to: 4006368164
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Erros sao exibidos na barra de status com a mensagem em portugues" classname="[unit]Erros sao exibidos na barra de status com a mensagem em portugues" time="0.0350999" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Erros sao exibidos na barra de status com a mensagem em portugues"
+Randomness seeded to: 60178818
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Cada perfil ve so o menu do seu mapa" classname="[unit]Cada perfil ve so o menu do seu mapa" time="0.0139806" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Cada perfil ve so o menu do seu mapa"
+Randomness seeded to: 1728631507
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Telas restritas nao sao acessiveis a outros perfis" classname="[unit]Telas restritas nao sao acessiveis a outros perfis" time="0.0146781" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Telas restritas nao sao acessiveis a outros perfis"
+Randomness seeded to: 691769350
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Almoxarife nao acessa a consulta de OS" classname="[unit]Almoxarife nao acessa a consulta de OS" time="0.0265794" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Almoxarife nao acessa a consulta de OS"
+Randomness seeded to: 3998170436
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Todo perfil acessa a identificacao e todo item de menu e permitido" classname="[unit]Todo perfil acessa a identificacao e todo item de menu e permitido" time="0.0196736" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Todo perfil acessa a identificacao e todo item de menu e permitido"
+Randomness seeded to: 2906466026
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Titulos e nomes de perfil estao definidos" classname="[unit]Titulos e nomes de perfil estao definidos" time="0.0234293" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Titulos e nomes de perfil estao definidos"
+Randomness seeded to: 2981729672
+===============================================================================
+All tests passed (11 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: sem usuario o servico nao e chamado" classname="[unit]Abrir OS: sem usuario o servico nao e chamado" time="0.0318141" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: sem usuario o servico nao e chamado"
+Randomness seeded to: 3133523485
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: os dados do formulario chegam ao servico" classname="[unit]Abrir OS: os dados do formulario chegam ao servico" time="0.0289099" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: os dados do formulario chegam ao servico"
+Randomness seeded to: 3625116565
+===============================================================================
+All tests passed (13 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: sucesso emite o identificador e limpa o formulario" classname="[unit]Abrir OS: sucesso emite o identificador e limpa o formulario" time="0.0406957" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: sucesso emite o identificador e limpa o formulario"
+Randomness seeded to: 3653076954
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: erro do servico e mostrado e o formulario e mantido" classname="[unit]Abrir OS: erro do servico e mostrado e o formulario e mantido" time="0.0473641" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: erro do servico e mostrado e o formulario e mantido"
+Randomness seeded to: 1562742063
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas" classname="[unit]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas" time="0.0364373" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas"
+Randomness seeded to: 2026108658
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico" classname="[unit]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico" time="0.0459717" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico"
+Randomness seeded to: 1121140003
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Abrir OS: sem pecas o formulario segue para o servico, que decide" classname="[unit]Abrir OS: sem pecas o formulario segue para o servico, que decide" time="0.0261463" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Abrir OS: sem pecas o formulario segue para o servico\, que decide"
+Randomness seeded to: 92637507
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Detalhe: OS sem orcamento mostra dados e historico vazio" classname="[unit]Detalhe: OS sem orcamento mostra dados e historico vazio" time="0.0219048" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Detalhe: OS sem orcamento mostra dados e historico vazio"
+Randomness seeded to: 4062030447
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Detalhe: OS com orcamento mostra total e historico de transicoes" classname="[unit]Detalhe: OS com orcamento mostra total e historico de transicoes" time="0.0217072" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Detalhe: OS com orcamento mostra total e historico de transicoes"
+Randomness seeded to: 1024501921
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Detalhe: erro do servico e mostrado e nada fica exibido" classname="[unit]Detalhe: erro do servico e mostrado e nada fica exibido" time="0.0275287" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Detalhe: erro do servico e mostrado e nada fica exibido"
+Randomness seeded to: 1225312500
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Detalhe: voltar emite backRequested" classname="[unit]Detalhe: voltar emite backRequested" time="0.0325374" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Detalhe: voltar emite backRequested"
+Randomness seeded to: 3484766188
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues" classname="[unit]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues" time="0.0305393" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues"
+Randomness seeded to: 672477745
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Listagem: erro do servico e mostrado e a lista fica vazia" classname="[unit]Listagem: erro do servico e mostrado e a lista fica vazia" time="0.0379336" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Listagem: erro do servico e mostrado e a lista fica vazia"
+Randomness seeded to: 4117771142
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Listagem: pedir detalhe emite o identificador da OS selecionada" classname="[unit]Listagem: pedir detalhe emite o identificador da OS selecionada" time="0.0375464" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Listagem: pedir detalhe emite o identificador da OS selecionada"
+Randomness seeded to: 490202413
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]OS pendentes: a lista mostra as ordens devolvidas pelo servico" classname="[unit]OS pendentes: a lista mostra as ordens devolvidas pelo servico" time="0.0342342" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "OS pendentes: a lista mostra as ordens devolvidas pelo servico"
+Randomness seeded to: 3701734508
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]OS pendentes: erro do servico e mostrado e a lista fica vazia" classname="[unit]OS pendentes: erro do servico e mostrado e a lista fica vazia" time="0.0281133" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "OS pendentes: erro do servico e mostrado e a lista fica vazia"
+Randomness seeded to: 2005584534
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]OS pendentes: enviar orcamento entrega a OS selecionada" classname="[unit]OS pendentes: enviar orcamento entrega a OS selecionada" time="0.0395615" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "OS pendentes: enviar orcamento entrega a OS selecionada"
+Randomness seeded to: 744644244
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]OS pendentes: recusa por falta de estoque" classname="[unit]OS pendentes: recusa por falta de estoque" time="0.0385968" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "OS pendentes: recusa por falta de estoque"
+Randomness seeded to: 979178428
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Janela: lista, detalhe e volta para a lista" classname="[unit]Janela: lista, detalhe e volta para a lista" time="0.0580724" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Janela: lista\, detalhe e volta para a lista"
+Randomness seeded to: 1675318341
+===============================================================================
+All tests passed (7 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas" classname="[unit]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas" time="0.0885621" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Janela: Gerente abre o detalhe a partir das recusadas e volta a elas"
+Randomness seeded to: 121082460
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Janela: perfil sem permissao nao alcanca as recusadas" classname="[unit]Janela: perfil sem permissao nao alcanca as recusadas" time="0.0344587" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Janela: perfil sem permissao nao alcanca as recusadas"
+Randomness seeded to: 1876397351
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Recusadas: o Gerente ve as ordens devolvidas pelo servico" classname="[unit]Recusadas: o Gerente ve as ordens devolvidas pelo servico" time="0.0217774" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Recusadas: o Gerente ve as ordens devolvidas pelo servico"
+Randomness seeded to: 1901908993
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Recusadas: outro perfil recebe o erro do servico" classname="[unit]Recusadas: outro perfil recebe o erro do servico" time="0.0245023" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Recusadas: outro perfil recebe o erro do servico"
+Randomness seeded to: 2883359059
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Recusadas: pedir detalhe emite a OS selecionada" classname="[unit]Recusadas: pedir detalhe emite a OS selecionada" time="0.0227174" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Recusadas: pedir detalhe emite a OS selecionada"
+Randomness seeded to: 209365597
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total" classname="[unit]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total" time="0.0226464" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: a OS escolhida pre-preenche mao de obra\, prazo e total"
+Randomness seeded to: 3349548022
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: envio chega ao servico e emite budgetSent" classname="[unit]Orcamento: envio chega ao servico e emite budgetSent" time="0.0195563" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: envio chega ao servico e emite budgetSent"
+Randomness seeded to: 3475888811
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: erro do servico e mostrado e nada e emitido" classname="[unit]Orcamento: erro do servico e mostrado e nada e emitido" time="0.0223158" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: erro do servico e mostrado e nada e emitido"
+Randomness seeded to: 2151412444
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: sem OS escolhida o servico nao e chamado" classname="[unit]Orcamento: sem OS escolhida o servico nao e chamado" time="0.0404531" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: sem OS escolhida o servico nao e chamado"
+Randomness seeded to: 3812476542
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: voltar emite cancelled" classname="[unit]Orcamento: voltar emite cancelled" time="0.0407834" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: voltar emite cancelled"
+Randomness seeded to: 1412459702
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: OS nao encontrada no envio mostra a mensagem correta" classname="[unit]Orcamento: OS nao encontrada no envio mostra a mensagem correta" time="0.0265736" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: OS nao encontrada no envio mostra a mensagem correta"
+Randomness seeded to: 1388377417
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico" classname="[unit]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico" time="0.0387063" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico"
+Randomness seeded to: 2929360061
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Prazo: converte unidades para dias" classname="[unit]Prazo: converte unidades para dias" time="0.0588171" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Prazo: converte unidades para dias"
+Randomness seeded to: 4070909473
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Prazo: respeita limites e restaura unidade" classname="[unit]Prazo: respeita limites e restaura unidade" time="0.0264309" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Prazo: respeita limites e restaura unidade"
+Randomness seeded to: 1177948521
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Janela: com gateway o Mecanico recebe o formulario real" classname="[unit]Janela: com gateway o Mecanico recebe o formulario real" time="0.0463971" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Janela: com gateway o Mecanico recebe o formulario real"
+Randomness seeded to: 1004322646
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar" classname="[unit]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar" time="0.0599044" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Janela: Almoxarife lista\, abre o orcamento e volta a lista apos enviar"
+Randomness seeded to: 3449141408
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Janela: voltar do orcamento retorna a lista de pendentes" classname="[unit]Janela: voltar do orcamento retorna a lista de pendentes" time="0.0474812" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Janela: voltar do orcamento retorna a lista de pendentes"
+Randomness seeded to: 3324119010
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Trocar de usuario limpa o formulario de abertura de OS" classname="[unit]Trocar de usuario limpa o formulario de abertura de OS" time="0.0414087" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Trocar de usuario limpa o formulario de abertura de OS"
+Randomness seeded to: 3403848726
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Trocar de usuario limpa o campo de busca por numero da OS" classname="[unit]Trocar de usuario limpa o campo de busca por numero da OS" time="0.0425917" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Trocar de usuario limpa o campo de busca por numero da OS"
+Randomness seeded to: 4219833764
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::create inicia em PendingBudget, sem orcamento, sem historico e sem id" classname="[unit]ServiceOrder::create inicia em PendingBudget, sem orcamento, sem historico e sem id" time="0.0181798" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::create inicia em PendingBudget\, sem orcamento\, sem historico e sem id"
+Randomness seeded to: 506171730
+===============================================================================
+All tests passed (14 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::assignId define o identificador" classname="[unit]ServiceOrder::assignId define o identificador" time="0.0232586" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::assignId define o identificador"
+Randomness seeded to: 460644943
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::canTransition so admite PendingBudget -&gt; PendingAcceptance/Rejected" classname="[unit]ServiceOrder::canTransition so admite PendingBudget -&gt; PendingAcceptance/Rejected" time="0.0267077" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::canTransition so admite PendingBudget -&gt; PendingAcceptance/Rejected"
+Randomness seeded to: 2538446554
+===============================================================================
+All tests passed (9 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::transition registra historico com responsavel e instante" classname="[unit]ServiceOrder::transition registra historico com responsavel e instante" time="0.0206339" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::transition registra historico com responsavel e instante"
+Randomness seeded to: 2209512407
+===============================================================================
+All tests passed (7 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::transition para RejectedLackOfStock mantem OS sem orcamento" classname="[unit]ServiceOrder::transition para RejectedLackOfStock mantem OS sem orcamento" time="0.020988" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::transition para RejectedLackOfStock mantem OS sem orcamento"
+Randomness seeded to: 395690775
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::transition invalida lanca logic_error e nao altera a OS" classname="[unit]ServiceOrder::transition invalida lanca logic_error e nao altera a OS" time="0.0229718" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::transition invalida lanca logic_error e nao altera a OS"
+Randomness seeded to: 134508130
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::attachBudget anexa o orcamento e budget() o devolve" classname="[unit]ServiceOrder::attachBudget anexa o orcamento e budget() o devolve" time="0.014588" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::attachBudget anexa o orcamento e budget() o devolve"
+Randomness seeded to: 3798700704
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder::attachBudget fora de PendingBudget lanca logic_error e nao anexa" classname="[unit]ServiceOrder::attachBudget fora de PendingBudget lanca logic_error e nao anexa" time="0.0156569" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder::attachBudget fora de PendingBudget lanca logic_error e nao anexa"
+Randomness seeded to: 340598564
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder: copia e independente da original" classname="[unit]ServiceOrder: copia e independente da original" time="0.0192808" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder: copia e independente da original"
+Randomness seeded to: 171585776
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]ServiceOrder preserva valores compostos ao copiar, atribuir e mover" classname="[unit]ServiceOrder preserva valores compostos ao copiar, atribuir e mover" time="0.0148511" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "ServiceOrder preserva valores compostos ao copiar\, atribuir e mover"
+Randomness seeded to: 4069446483
+===============================================================================
+All tests passed (9 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente" classname="[unit]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente" time="0.0341761" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite cria arquivo\, rejeita caminhos invalidos e abre esquema existente"
+Randomness seeded to: 3893334975
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite preserva a ordem completa em dois ciclos de reabertura" classname="[unit]SQLite preserva a ordem completa em dois ciclos de reabertura" time="0.05404" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite preserva a ordem completa em dois ciclos de reabertura"
+Randomness seeded to: 3456753968
+===============================================================================
+All tests passed (34 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente" classname="[unit]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente" time="0.0287466" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite filtra e ordena por ID\, e rejeita atualizacao inexistente"
+Randomness seeded to: 1063181922
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite reverte ordem e dependentes quando uma gravacao falha" classname="[unit]SQLite reverte ordem e dependentes quando uma gravacao falha" time="0.0792494" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite reverte ordem e dependentes quando uma gravacao falha"
+Randomness seeded to: 2601338530
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite aplica chaves estrangeiras na propria conexao de escrita" classname="[unit]SQLite aplica chaves estrangeiras na propria conexao de escrita" time="0.0441358" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite aplica chaves estrangeiras na propria conexao de escrita"
+Randomness seeded to: 1592267981
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite rejeita esquema mais novo e conserva os registros" classname="[unit]SQLite rejeita esquema mais novo e conserva os registros" time="0.0286674" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite rejeita esquema mais novo e conserva os registros"
+Randomness seeded to: 937580299
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite reverte gravação ignorada por trigger" classname="[unit]SQLite reverte gravação ignorada por trigger" time="0.0257374" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite reverte gravação ignorada por trigger"
+Randomness seeded to: 1289153
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite recusa banco sem versão com tabela homônima e o preserva" classname="[unit]SQLite recusa banco sem versão com tabela homônima e o preserva" time="0.0196276" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite recusa banco sem versão com tabela homônima e o preserva"
+Randomness seeded to: 3722150623
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite reverte atualização quando trigger mantém dependente removido" classname="[unit]SQLite reverte atualização quando trigger mantém dependente removido" time="0.0256869" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite reverte atualização quando trigger mantém dependente removido"
+Randomness seeded to: 215772986
+===============================================================================
+All tests passed (7 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]SQLite desfaz inserção que excederia o intervalo de IDs" classname="[unit]SQLite desfaz inserção que excederia o intervalo de IDs" time="0.0224578" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "SQLite desfaz inserção que excederia o intervalo de IDs"
+Randomness seeded to: 3057845388
+===============================================================================
+All tests passed (7 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Budget::total soma pecas e mao de obra" classname="[unit]Budget::total soma pecas e mao de obra" time="0.0143684" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Budget::total soma pecas e mao de obra"
+Randomness seeded to: 481656650
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Budget::total com valores zero e decimais" classname="[unit]Budget::total com valores zero e decimais" time="0.0129161" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Budget::total com valores zero e decimais"
+Randomness seeded to: 2169673393
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Vehicle guarda placa, modelo e ano" classname="[unit]Vehicle guarda placa, modelo e ano" time="0.0136617" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Vehicle guarda placa\, modelo e ano"
+Randomness seeded to: 3074026074
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]NecessaryPart guarda descricao e quantidade" classname="[unit]NecessaryPart guarda descricao e quantidade" time="0.0154765" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "NecessaryPart guarda descricao e quantidade"
+Randomness seeded to: 2449051751
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]StatusHistory guarda estados, responsavel e instante" classname="[unit]StatusHistory guarda estados, responsavel e instante" time="0.0139982" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "StatusHistory guarda estados\, responsavel e instante"
+Randomness seeded to: 2602412782
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]User expoe id, nome e perfil" classname="[unit]User expoe id, nome e perfil" time="0.0172" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "User expoe id\, nome e perfil"
+Randomness seeded to: 3306121508
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]OpeningData permite preencher os dados do formulario" classname="[unit]OpeningData permite preencher os dados do formulario" time="0.0156501" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "OpeningData permite preencher os dados do formulario"
+Randomness seeded to: 466276180
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Enums de estado e erro possuem os valores do UML" classname="[unit]Enums de estado e erro possuem os valores do UML" time="0.0194563" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Enums de estado e erro possuem os valores do UML"
+Randomness seeded to: 1700793927
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]Valores de dominio preservam os dados na copia, atribuicao e movimentacao" classname="[unit]Valores de dominio preservam os dados na copia, atribuicao e movimentacao" time="0.0227486" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "Valores de dominio preservam os dados na copia\, atribuicao e movimentacao"
+Randomness seeded to: 3124053059
+===============================================================================
+All tests passed (22 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[unit]OpeningData preserva valores padrão e construção completa" classname="[unit]OpeningData preserva valores padrão e construção completa" time="0.0181293" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Filters: "OpeningData preserva valores padrão e construção completa"
+Randomness seeded to: 1841304436
+===============================================================================
+All tests passed (18 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Mecânico abre uma ordem de serviço pela GUI" classname="[func]Scenario: Mecânico abre uma ordem de serviço pela GUI" time="0.0949738" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Mecânico abre uma ordem de serviço pela GUI"
+Randomness seeded to: 837406639
+===============================================================================
+All tests passed (44 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Almoxarife lista as OS pendentes de orçamento" classname="[func]Scenario: Almoxarife lista as OS pendentes de orçamento" time="0.112937" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Almoxarife lista as OS pendentes de orçamento"
+Randomness seeded to: 621680917
+===============================================================================
+All tests passed (25 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Almoxarife envia o orçamento de uma OS" classname="[func]Scenario: Almoxarife envia o orçamento de uma OS" time="0.149117" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Almoxarife envia o orçamento de uma OS"
+Randomness seeded to: 3628313149
+===============================================================================
+All tests passed (65 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Almoxarife recusa uma OS por falta de estoque" classname="[func]Scenario: Almoxarife recusa uma OS por falta de estoque" time="0.0539005" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Almoxarife recusa uma OS por falta de estoque"
+Randomness seeded to: 1527610812
+===============================================================================
+All tests passed (42 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Cliente consulta apenas as próprias OS não recusadas" classname="[func]Scenario: Cliente consulta apenas as próprias OS não recusadas" time="0.110982" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+Filters: "Scenario: Cliente consulta apenas as próprias OS não recusadas"
+Randomness seeded to: 1552135951
+===============================================================================
+All tests passed (16 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Mecânico consulta apenas as OS que ele abriu" classname="[func]Scenario: Mecânico consulta apenas as OS que ele abriu" time="0.0841583" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+Filters: "Scenario: Mecânico consulta apenas as OS que ele abriu"
+Randomness seeded to: 1870899582
+===============================================================================
+All tests passed (11 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Gerente consulta todas as OS com o estado de cada uma" classname="[func]Scenario: Gerente consulta todas as OS com o estado de cada uma" time="0.054331" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Gerente consulta todas as OS com o estado de cada uma"
+Randomness seeded to: 3965262246
+===============================================================================
+All tests passed (21 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" classname="[func]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" time="0.0660472" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Detalhe de uma OS orçada mostra veículo\, peças\, orçamento e histórico"
+Randomness seeded to: 2772209259
+===============================================================================
+All tests passed (37 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" classname="[func]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" time="0.114302" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+Filters: "Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado"
+Randomness seeded to: 860099658
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" classname="[func]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" time="0.134619" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe"
+Randomness seeded to: 1260279268
+===============================================================================
+All tests passed (42 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Perfis não alcançam telas de outros perfis" classname="[func]Scenario: Perfis não alcançam telas de outros perfis" time="0.12685" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Perfis não alcançam telas de outros perfis"
+Randomness seeded to: 1514887697
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" classname="[func]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" time="0.0345471" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+Filters: "Scenario: Operações negadas pelo serviço aparecem como mensagem em português"
+Randomness seeded to: 1628837352
+===============================================================================
+All tests passed (48 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" classname="[func]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" time="0.0372558" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição"
+Randomness seeded to: 2439263553
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" classname="[func]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" time="0.0546726" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+Filters: "Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição"
+Randomness seeded to: 3115625425
+===============================================================================
+All tests passed (14 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Cada perfil vê o resultado da ação do Almoxarife" classname="[func]Scenario: Cada perfil vê o resultado da ação do Almoxarife" time="0.342686" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Cada perfil vê o resultado da ação do Almoxarife"
+Randomness seeded to: 2594909451
+===============================================================================
+All tests passed (35 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" classname="[func]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" time="0.278666" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Busca direta por número da OS abre o detalhe com estado e histórico"
+Randomness seeded to: 909737603
+===============================================================================
+All tests passed (53 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Busca por número inexistente informa o erro e mantém a lista" classname="[func]Scenario: Busca por número inexistente informa o erro e mantém a lista" time="0.151857" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Busca por número inexistente informa o erro e mantém a lista"
+Randomness seeded to: 2316435607
+===============================================================================
+All tests passed (38 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Busca por número de OS que o perfil não pode ver é negada" classname="[func]Scenario: Busca por número de OS que o perfil não pode ver é negada" time="0.12727" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Busca por número de OS que o perfil não pode ver é negada"
+Randomness seeded to: 3648101120
+===============================================================================
+All tests passed (21 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" classname="[func]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" time="0.103024" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço"
+Randomness seeded to: 445131956
+===============================================================================
+All tests passed (45 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-01.1 - Abertura valida" classname="[func]Scenario: CT-01.1 - Abertura valida" time="0.0242102" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-01.1 - Abertura valida"
+Randomness seeded to: 3422674240
+===============================================================================
+All tests passed (30 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-01.2 - Unicidade" classname="[func]Scenario: CT-01.2 - Unicidade" time="0.0260454" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-01.2 - Unicidade"
+Randomness seeded to: 2136450959
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-01.3 - Dados invalidos" classname="[func]Scenario: CT-01.3 - Dados invalidos" time="0.0464255" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-01.3 - Dados invalidos"
+Randomness seeded to: 4291761789
+===============================================================================
+All tests passed (54 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-02.1 - Pesquisa de OS pendentes" classname="[func]Scenario: CT-02.1 - Pesquisa de OS pendentes" time="0.027284" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-02.1 - Pesquisa de OS pendentes"
+Randomness seeded to: 3806636071
+===============================================================================
+All tests passed (18 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-02.2 - Orcamento valido" classname="[func]Scenario: CT-02.2 - Orcamento valido" time="0.0247915" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-02.2 - Orcamento valido"
+Randomness seeded to: 485553366
+===============================================================================
+All tests passed (22 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-02.3 - Perfil indevido" classname="[func]Scenario: CT-02.3 - Perfil indevido" time="0.0209929" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-02.3 - Perfil indevido"
+Randomness seeded to: 3999994753
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-02.4 - Dados do orcamento invalidos" classname="[func]Scenario: CT-02.4 - Dados do orcamento invalidos" time="0.0409842" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-02.4 - Dados do orcamento invalidos"
+Randomness seeded to: 2750025184
+===============================================================================
+All tests passed (24 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-02.5 - Numero inexistente" classname="[func]Scenario: CT-02.5 - Numero inexistente" time="0.0277358" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-02.5 - Numero inexistente"
+Randomness seeded to: 1764686638
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-02.6 - Estado incompativel" classname="[func]Scenario: CT-02.6 - Estado incompativel" time="0.0690786" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-02.6 - Estado incompativel"
+Randomness seeded to: 3284445041
+===============================================================================
+All tests passed (20 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-03.1 - Recusa valida" classname="[func]Scenario: CT-03.1 - Recusa valida" time="0.031519" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-03.1 - Recusa valida"
+Randomness seeded to: 3001412443
+===============================================================================
+All tests passed (22 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-03.2 - Recusa sem permissao" classname="[func]Scenario: CT-03.2 - Recusa sem permissao" time="0.0243845" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-03.2 - Recusa sem permissao"
+Randomness seeded to: 193959116
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-03.3 - Transicao proibida" classname="[func]Scenario: CT-03.3 - Transicao proibida" time="0.0294511" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-03.3 - Transicao proibida"
+Randomness seeded to: 3602945689
+===============================================================================
+All tests passed (24 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-03.4 - OS inexistente" classname="[func]Scenario: CT-03.4 - OS inexistente" time="0.0253698" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-03.4 - OS inexistente"
+Randomness seeded to: 2717315712
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.1 - Lista do gerente" classname="[func]Scenario: CT-04.1 - Lista do gerente" time="0.0278949" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.1 - Lista do gerente"
+Randomness seeded to: 2763995581
+===============================================================================
+All tests passed (14 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.2 - Lista do cliente" classname="[func]Scenario: CT-04.2 - Lista do cliente" time="0.0314681" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.2 - Lista do cliente"
+Randomness seeded to: 3759983957
+===============================================================================
+All tests passed (20 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.3 - Lista do mecanico" classname="[func]Scenario: CT-04.3 - Lista do mecanico" time="0.0292456" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.3 - Lista do mecanico"
+Randomness seeded to: 8306856
+===============================================================================
+All tests passed (16 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.4 - Almoxarife na lista geral" classname="[func]Scenario: CT-04.4 - Almoxarife na lista geral" time="0.0216289" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.4 - Almoxarife na lista geral"
+Randomness seeded to: 3840980235
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.5 - Numero visivel" classname="[func]Scenario: CT-04.5 - Numero visivel" time="0.0324218" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.5 - Numero visivel"
+Randomness seeded to: 2133776113
+===============================================================================
+All tests passed (16 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.6 - Numero nao visivel" classname="[func]Scenario: CT-04.6 - Numero nao visivel" time="0.0702389" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.6 - Numero nao visivel"
+Randomness seeded to: 988612111
+===============================================================================
+All tests passed (14 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.7 - Numero inexistente" classname="[func]Scenario: CT-04.7 - Numero inexistente" time="0.0337508" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.7 - Numero inexistente"
+Randomness seeded to: 2525022146
+===============================================================================
+All tests passed (6 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.8 - Relacao de recusas" classname="[func]Scenario: CT-04.8 - Relacao de recusas" time="0.0390312" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.8 - Relacao de recusas"
+Randomness seeded to: 4033862190
+===============================================================================
+All tests passed (22 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.9 - Recusas sem permissao" classname="[func]Scenario: CT-04.9 - Recusas sem permissao" time="0.0295332" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.9 - Recusas sem permissao"
+Randomness seeded to: 3379565346
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.10 - Somente leitura" classname="[func]Scenario: CT-04.10 - Somente leitura" time="0.0306963" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.10 - Somente leitura"
+Randomness seeded to: 986030217
+===============================================================================
+All tests passed (14 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[func]Scenario: CT-04.11 - Numero pelo almoxarife" classname="[func]Scenario: CT-04.11 - Numero pelo almoxarife" time="0.0391184" status="run">
+		<properties>
+			<property name="cmake_labels" value="func"/>
+		</properties>
+		<system-out>Filters: "Scenario: CT-04.11 - Numero pelo almoxarife"
+Randomness seeded to: 770126874
+===============================================================================
+All tests passed (14 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Transicoes concorrentes confirmam apenas um resultado" classname="[integration]Transicoes concorrentes confirmam apenas um resultado" time="0.058969" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Transicoes concorrentes confirmam apenas um resultado"
+Randomness seeded to: 1062339269
+===============================================================================
+All tests passed (17 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: openSO somente Mecanico" classname="[integration]Permissoes: openSO somente Mecanico" time="0.00884478" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: openSO somente Mecanico"
+Randomness seeded to: 3771859917
+===============================================================================
+All tests passed (7 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife" classname="[integration]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife" time="0.00792436" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: searchNewSO\, sendBudget e rejectDueLackOfStock somente Almoxarife"
+Randomness seeded to: 1302293626
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: permissao e verificada antes de dados invalidos e de existencia" classname="[integration]Permissoes: permissao e verificada antes de dados invalidos e de existencia" time="0.00802762" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: permissao e verificada antes de dados invalidos e de existencia"
+Randomness seeded to: 569401503
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: dados invalidos sao verificados antes da existencia da OS" classname="[integration]Permissoes: dados invalidos sao verificados antes da existencia da OS" time="0.00904722" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: dados invalidos sao verificados antes da existencia da OS"
+Randomness seeded to: 1837192044
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao" classname="[integration]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao" time="0.0066248" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: lista geral - Gerente\, Cliente e Mecanico sim; Almoxarife nao"
+Randomness seeded to: 681515822
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: lista de recusadas somente Gerente" classname="[integration]Permissoes: lista de recusadas somente Gerente" time="0.00774373" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: lista de recusadas somente Gerente"
+Randomness seeded to: 1804263221
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia" classname="[integration]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia" time="0.00650507" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: cliente e mecanico sem OS proprias recebem lista vazia"
+Randomness seeded to: 2378352976
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)" classname="[integration]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)" time="0.00663331" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Permissoes: valores limite do orcamento e da abertura (zero aceito\, NaN/negativo recusado)"
+Randomness seeded to: 423835762
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Service: usa o repositorio injetado (le dados ja existentes)" classname="[integration]Service: usa o repositorio injetado (le dados ja existentes)" time="0.00720478" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Service: usa o repositorio injetado (le dados ja existentes)"
+Randomness seeded to: 2512584912
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Service: grava no repositorio injetado" classname="[integration]Service: grava no repositorio injetado" time="0.00585049" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Service: grava no repositorio injetado"
+Randomness seeded to: 4254861089
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Service: dois servicos sobre o mesmo repositorio compartilham os dados" classname="[integration]Service: dois servicos sobre o mesmo repositorio compartilham os dados" time="0.0050073" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Service: dois servicos sobre o mesmo repositorio compartilham os dados"
+Randomness seeded to: 790566677
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Service: servicos com repositorios distintos sao isolados" classname="[integration]Service: servicos com repositorios distintos sao isolados" time="0.00466335" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Service: servicos com repositorios distintos sao isolados"
+Randomness seeded to: 992811621
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository" classname="[integration]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository" time="0.00414294" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository"
+Randomness seeded to: 2558648480
+===============================================================================
+All tests passed (5 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: erros de negocio nao chamam insert nem update" classname="[integration]Integracao: erros de negocio nao chamam insert nem update" time="0.00507013" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: erros de negocio nao chamam insert nem update"
+Randomness seeded to: 3174446730
+===============================================================================
+All tests passed (11 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: consultas nao escrevem no repositorio" classname="[integration]Integracao: consultas nao escrevem no repositorio" time="0.00391833" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: consultas nao escrevem no repositorio"
+Randomness seeded to: 1148495192
+===============================================================================
+All tests passed (8 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar" classname="[integration]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar" time="0.00370583" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: fluxo completo - abrir\, listar\, enviar orcamento e acompanhar"
+Randomness seeded to: 2959342347
+===============================================================================
+All tests passed (11 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente" classname="[integration]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente" time="0.00504155" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: fluxo de recusa aparece para gerente e mecanico\, nao para o cliente"
+Randomness seeded to: 43913553
+===============================================================================
+All tests passed (9 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: identificadores gerados sao unicos em varias aberturas" classname="[integration]Integracao: identificadores gerados sao unicos em varias aberturas" time="0.00470968" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: identificadores gerados sao unicos em varias aberturas"
+Randomness seeded to: 985973058
+===============================================================================
+All tests passed (210 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[integration]Integracao: OS aberta guarda o mecanico do usuario autenticado" classname="[integration]Integracao: OS aberta guarda o mecanico do usuario autenticado" time="0.00586707" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Integracao: OS aberta guarda o mecanico do usuario autenticado"
+Randomness seeded to: 1611849082
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]Fabricas da API criam repositorios em memoria e SQLite" classname="[api]Fabricas da API criam repositorios em memoria e SQLite" time="0.0528265" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Fabricas da API criam repositorios em memoria e SQLite"
+Randomness seeded to: 3731602273
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]Fabrica padrão persiste em SQLite sem selecionar um backend" classname="[api]Fabrica padrão persiste em SQLite sem selecionar um backend" time="0.0314886" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Fabrica padrão persiste em SQLite sem selecionar um backend"
+Randomness seeded to: 640908634
+===============================================================================
+All tests passed (4 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]Fabrica padrão rejeita o valor legado do backend de arquivo" classname="[api]Fabrica padrão rejeita o valor legado do backend de arquivo" time="0.0117984" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Fabrica padrão rejeita o valor legado do backend de arquivo"
+Randomness seeded to: 2917267878
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]Fabrica padrao rejeita repositorio desconhecido" classname="[api]Fabrica padrao rejeita repositorio desconhecido" time="0.00983458" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Fabrica padrao rejeita repositorio desconhecido"
+Randomness seeded to: 377351297
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]IoC executa os quatro casos de uso e aceita substituicao" classname="[api]IoC executa os quatro casos de uso e aceita substituicao" time="0.0345092" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "IoC executa os quatro casos de uso e aceita substituicao"
+Randomness seeded to: 3739722732
+===============================================================================
+All tests passed (35 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]IoC rejeita dependencias ausentes" classname="[api]IoC rejeita dependencias ausentes" time="0.00655606" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "IoC rejeita dependencias ausentes"
+Randomness seeded to: 1670173504
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]IoC gerencia a vida de componentes fornecidos pelo cliente" classname="[api]IoC gerencia a vida de componentes fornecidos pelo cliente" time="0.00728598" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "IoC gerencia a vida de componentes fornecidos pelo cliente"
+Randomness seeded to: 2706308588
+===============================================================================
+All tests passed (10 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]IoC valida a configuracao e exige uma apresentacao" classname="[api]IoC valida a configuracao e exige uma apresentacao" time="0.00466196" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "IoC valida a configuracao e exige uma apresentacao"
+Randomness seeded to: 1691946796
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]IoC delega a validação da persistência à fábrica fornecida" classname="[api]IoC delega a validação da persistência à fábrica fornecida" time="0.00567389" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "IoC delega a validação da persistência à fábrica fornecida"
+Randomness seeded to: 1004432158
+===============================================================================
+All tests passed (18 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[api]Cliente injeta validadores e política no serviço padrão" classname="[api]Cliente injeta validadores e política no serviço padrão" time="0.0306607" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Filters: "Cliente injeta validadores e política no serviço padrão"
+Randomness seeded to: 4059531973
+===============================================================================
+All tests passed (18 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="IoC abre a GUI oficial e persiste a ordem criada pelo formulario" classname="IoC abre a GUI oficial e persiste a ordem criada pelo formulario" time="0.131052" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "IoC abre a GUI oficial e persiste a ordem criada pelo formulario"
+Randomness seeded to: 1273736571
+===============================================================================
+All tests passed (12 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="Fabrica Qt rejeita execucao fora de uma QApplication" classname="Fabrica Qt rejeita execucao fora de uma QApplication" time="0.0329841" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>Filters: "Fabrica Qt rejeita execucao fora de uma QApplication"
+Randomness seeded to: 111021808
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" classname="OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" time="0.0995041" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)"
+Randomness seeded to: 485085237
+===============================================================================
+All tests passed (33 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="A mesma GUI funciona com os repositórios Sqlite e Memory" classname="A mesma GUI funciona com os repositórios Sqlite e Memory" time="0.0789682" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Filters: "A mesma GUI funciona com os repositórios Sqlite e Memory"
+Randomness seeded to: 3305056400
+===============================================================================
+All tests passed (22 assertions in 1 test case)
+
+</system-out>
+	</testcase>
+	<testcase name="[gui] app grafico" classname="[gui] app grafico" time="0.298421" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] símbolos públicos" classname="[integration] símbolos públicos" time="0.0774235" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] app convencional" classname="[integration] app convencional" time="0.225496" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+</testsuite>
