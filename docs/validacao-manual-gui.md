@@ -4,8 +4,8 @@ Este roteiro cobre o checkpoint S10-CP4. Os testes automatizados (Catch2 + Qt of
 cobrem a lógica das telas; o que só uma pessoa vendo a janela confirma é aparência,
 legibilidade, navegação por teclado e o fluxo completo com um banco real.
 
-**Estado deste documento:** roteiro preparado, **ainda não executado**. Nenhuma coluna de
-resultado, captura ou assinatura abaixo foi preenchida.
+**Estado deste documento:** validação manual parcialmente executada. A revisão visual das sete telas foi concluída. As verificações funcionais restantes ainda estão pendentes.
+Consulte as evidências e os resultados registrados em [Evidências da GUI](evidencias/74/README.md).
 
 ## 1. Preparação
 
@@ -71,7 +71,7 @@ Resultado: marcar **OK** ou **FALHA** (e anotar o que aconteceu). "Captura" é a
 | A-1 | Identificar-se como Almoxarife (3, Ana). | Menu só com "OS pendentes de orçamento"; as OS de M-1 e M-2 aparecem. | S10 | |
 | A-2 | Selecionar a OS de M-1 e clicar em "Enviar orçamento". | Tela de orçamento com mão de obra e prazo preenchidos e total calculado. | S11 | |
 | A-3 | Informar "Valor das peças" 250,50 e "Prazo" 0; clicar em "Enviar orçamento". | Mensagem de dados inválidos; permanece na tela; a OS continua pendente. | S12 | |
-| A-4 | Informar "Valor das peças" 250,50 e "Prazo" 5; clicar em "Enviar orçamento". | Total R$ 350.50. Volta à lista de pendentes sem a OS de M-1 e mostra "Orçamento da OS #N enviado com sucesso." | S13 | |
+| A-4 | Informar "Valor das peças" 250,50 e "Prazo" 5; clicar em "Enviar orçamento". | Total R$ 350,50. Volta à lista de pendentes sem a OS de M-1 e mostra "Orçamento da OS #N enviado com sucesso." | S13 | |
 | A-5 | Selecionar a OS de M-2 e clicar em "Recusar por falta de estoque"; no diálogo "Confirmar", escolher o botão de negação (Yes/No ou Sim/Não, conforme o idioma do sistema): "Não". | Nada muda; a OS continua na lista. | | |
 | A-6 | Repetir e, no diálogo "Confirmar", escolher "Sim". | A OS sai da lista de pendentes. | S14 | |
 | A-7 | Tentar chegar às telas de consulta de OS. | O menu não oferece essas telas. | | |
@@ -82,7 +82,7 @@ Resultado: marcar **OK** ou **FALHA** (e anotar o que aconteceu). "Captura" é a
 | ID | Ação | Resultado esperado | Captura | Resultado |
 |---|---|---|---|---|
 | C-1 | Identificar-se como Cliente 10. | Menu só com "Ordens de serviço"; aparece a OS de M-1 com estado "Aguardando aceite do cliente". | S15 | |
-| C-2 | Abrir o detalhe dessa OS. | Mostra orçamento (total 350.50, prazo 5 dias) e o histórico com a transição do Almoxarife. | S16 | |
+| C-2 | Abrir o detalhe dessa OS. | Mostra orçamento (total 350,50, prazo 5 dias) e o histórico com a transição do Almoxarife. | S16 | |
 | C-3 | Trocar para o Cliente 11. | Não aparece a OS recusada em A-6 (de M-2) nem as do cliente 10; lista vazia com a mensagem de lista vazia. | S17 | |
 | C-4 | Como Cliente 11, buscar o número da OS de M-1. | Mensagem de acesso negado: "Você não tem permissão para executar esta operação." | | |
 
