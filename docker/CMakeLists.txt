@@ -124,6 +124,12 @@ if(BUILD_TESTING)
                                                  Catch2::Catch2WithMain)
         catch_discover_tests(tests_gui_ioc PROPERTIES LABELS gui
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+        add_executable(tests_gui_persistence "${PROJECT_ROOT}/tests/gui_ioc/test_gui_persistence.cpp")
+        target_link_libraries(tests_gui_persistence PRIVATE gui dataAccess Qt6::Widgets
+                                                 Catch2::Catch2WithMain)
+        catch_discover_tests(tests_gui_persistence PROPERTIES LABELS gui
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+        add_dependencies(tests_integration tests_gui_persistence)
         add_dependencies(tests_integration tests_gui_ioc)
         add_dependencies(tests_integration app_gui)
         add_test(NAME "[gui] app grafico" COMMAND "${CMAKE_COMMAND}"
