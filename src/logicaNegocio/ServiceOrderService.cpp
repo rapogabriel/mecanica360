@@ -89,6 +89,41 @@ bool canSee(const User& user, const ServiceOrder& so) {
 
 }  // namespace
 
+bool DefaultServicePolicy::allows(const User& user, Operation operation) const {
+    switch (operation) {
+        case Operation::Open: return user.role() == Role::Mechanic;
+        case Operation::ListPending:
+        case Operation::SendBudget:
+        case Operation::RejectLackOfStock: return user.role() == Role::Stockroom;
+        case Operation::ListRejected: return user.role() == Role::Manager;
+        case Operation::Find: return true;  // canView limita por estado para o almoxarife.
+        case Operation::List: return user.role() != Role::Stockroom;
+    }
+    return false;
+}
+
+bool DefaultServicePolicy::canView(const User& user, const ServiceOrder& order) const {
+    return mecanica360::canSee(user, order);
+}
+
+std::expected<void, OrderError> DefaultServicePolicy::validateOpening(const OpeningData& data) const {
+    if (!validOpening(data)) return std::unexpected(OrderError::InvalidData);
+    return {};
+}
+
+std::expected<void, OrderError> DefaultServicePolicy::validateBudget(const Budget& budget) const {
+    if (!validBudget(budget)) return std::unexpected(OrderError::InvalidData);
+    return {};
+}
+
+std::expected<void, OrderError> ExampleOpenAccessPolicy::validateOpening(const OpeningData&) const {
+    return {};
+}
+
+std::expected<void, OrderError> ExampleOpenAccessPolicy::validateBudget(const Budget&) const {
+    return {};
+}
+
 ServiceOrderService::ServiceOrderService(ServiceOrderRepository& repository, ServiceRules rules)
     : repository_(repository), rules_(std::move(rules)) {}
 
