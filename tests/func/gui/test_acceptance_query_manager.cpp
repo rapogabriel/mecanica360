@@ -5,7 +5,7 @@
  *
  * Cada cenário (Catch2 `SCENARIO`/`GIVEN`/`WHEN`/`THEN`) usa a GUI real sobre o
  * `ServiceOrderService` real e o `FakeRepository`, ligados por `ServiceOrderGatewayAdapter`.
- * A interação é simulada por `QAbstractButton::click()` e pelos setters dos campos, na
+ * A interação é simulada com QTest pelos helpers de GuiInteraction.h, na
  * plataforma Qt offscreen. Não há `main` próprio.
  *
  * Operações cobertas: `checkSO`, `checkSOById` e `listRejectedDueLackOfStock`, além das
@@ -25,6 +25,7 @@
 #include <QTableWidget>
 
 #include "../../AcceptanceSupport.h"
+#include "../../GuiInteraction.h"
 #include "../../GuiTestApp.h"
 #include "Types.h"
 #include "ValueClasses.h"
@@ -79,6 +80,7 @@ struct ErrorSpy {
 void signIn(MainWindow& window, AcceptanceWorld& world, const User& user) {
     window.setOrderGateway(&world.gateway);
     window.setCurrentUser(user);
+    showExposed(window);
 }
 
 }  // namespace
@@ -194,8 +196,8 @@ SCENARIO("Detalhe de uma OS orçada mostra veículo, peças, orçamento e histó
         signIn(window, world, User(1, "Gerente", Role::Manager));
 
         WHEN("ele seleciona a OS e pede os detalhes") {
-            require<QTableWidget>(&window, "ordersTable")->setCurrentCell(0, 0);
-            require<QPushButton>(&window, "detailButton")->click();
+            clickRow(require<QTableWidget>(&window, "ordersTable"), 0);
+            clickButton(&window, "detailButton");
 
             THEN("o detalhe apresenta os dados da OS e o orçamento enviado") {
                 REQUIRE((window.currentScreen() == Screen::OrderDetail));
@@ -225,7 +227,7 @@ SCENARIO("Detalhe de uma OS orçada mostra veículo, peças, orçamento e histó
             }
 
             AND_WHEN("ele clica em voltar") {
-                require<QPushButton>(&window, "detailBackButton")->click();
+                clickButton(&window, "detailBackButton");
 
                 THEN("retorna à lista de ordens") {
                     REQUIRE((window.currentScreen() == Screen::OrderList));
@@ -246,8 +248,8 @@ SCENARIO("Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado
         window.showScreen(Screen::OrderList);
 
         WHEN("ele abre os detalhes da OS") {
-            require<QTableWidget>(&window, "ordersTable")->setCurrentCell(0, 0);
-            require<QPushButton>(&window, "detailButton")->click();
+            clickRow(require<QTableWidget>(&window, "ordersTable"), 0);
+            clickButton(&window, "detailButton");
 
             THEN("o detalhe informa que não há orçamento e o histórico está vazio") {
                 REQUIRE((window.currentScreen() == Screen::OrderDetail));
@@ -292,8 +294,8 @@ SCENARIO("Gerente lista as OS recusadas por falta de estoque e abre o detalhe",
             }
 
             AND_WHEN("ele abre o detalhe da OS recusada") {
-                require<QTableWidget>(screen, "rejectedTable")->setCurrentCell(0, 0);
-                require<QPushButton>(screen, "rejectedDetailButton")->click();
+                clickRow(require<QTableWidget>(screen, "rejectedTable"), 0);
+                clickButton(screen, "rejectedDetailButton");
 
                 THEN("o detalhe mostra o estado e a recusa no histórico") {
                     REQUIRE((window.currentScreen() == Screen::OrderDetail));
@@ -310,7 +312,7 @@ SCENARIO("Gerente lista as OS recusadas por falta de estoque e abre o detalhe",
                     REQUIRE((cellText(history, 0, 3) == QStringLiteral("3")));
 
                     AND_THEN("voltar retorna à lista de recusadas") {
-                        require<QPushButton>(&window, "detailBackButton")->click();
+                        clickButton(&window, "detailBackButton");
                         REQUIRE((window.currentScreen() == Screen::RejectedOrders));
                     }
                 }
@@ -463,12 +465,12 @@ SCENARIO("Operações negadas pelo serviço aparecem como mensagem em português
             screen.setUser(User(3, "Ana", Role::Stockroom));
             // O formulário é preenchido para passar pela validação de campos da GUI (P3) e
             // exercitar a negativa de permissão que vem do serviço.
-            require<QSpinBox>(&screen, "clientIdEdit")->setValue(10);
-            require<QLineEdit>(&screen, "plateEdit")->setText(QStringLiteral("DDD4D44"));
-            require<QLineEdit>(&screen, "modelEdit")->setText(QStringLiteral("Fiat Uno"));
-            require<QPlainTextEdit>(&screen, "diagnosisEdit")
-                ->setPlainText(QStringLiteral("Freio com ruído"));
-            require<QPushButton>(&screen, "submitButton")->click();
+            showExposed(screen);
+            typeInteger(&screen, "clientIdEdit", 10);
+            typeInto(&screen, "plateEdit", QStringLiteral("DDD4D44"));
+            typeInto(&screen, "modelEdit", QStringLiteral("Fiat Uno"));
+            typeIntoPlain(&screen, "diagnosisEdit", QStringLiteral("Freio com ruído"));
+            clickButton(&screen, "submitButton");
 
             THEN("o acesso é negado e nenhuma OS nova é criada") {
                 REQUIRE((spy.last == deniedMessage()));
@@ -498,8 +500,9 @@ SCENARIO("Recusar uma OS que deixou de aguardar orçamento mostra erro de transi
         world.seedBudget(orderId);
 
         WHEN("o Almoxarife tenta recusar a OS que ainda aparece na lista") {
-            require<QTableWidget>(&screen, "ordersTable")->setCurrentCell(0, 0);
-            require<QPushButton>(&screen, "rejectButton")->click();
+            showExposed(screen);
+            clickRow(require<QTableWidget>(&screen, "ordersTable"), 0);
+            clickButton(&screen, "rejectButton");
 
             THEN("a GUI mostra o erro de transição inválida e a OS continua aguardando aceite") {
                 REQUIRE((spy.last == invalidTransitionMessage()));
@@ -519,15 +522,15 @@ SCENARIO("Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de t
         const int orderId = world.seedOrder(10, "AAA1A11");
         MainWindow window(QStringLiteral("Oficina Teste"));
         signIn(window, world, User(3, "Ana", Role::Stockroom));
-        require<QTableWidget>(&window, "ordersTable")->setCurrentCell(0, 0);
-        require<QPushButton>(&window, "budgetButton")->click();
+        clickRow(require<QTableWidget>(&window, "ordersTable"), 0);
+        clickButton(&window, "budgetButton");
         REQUIRE((window.currentScreen() == Screen::SendBudget));
         world.seedRejection(orderId);
 
         WHEN("o Almoxarife envia o orçamento") {
             auto* budget = window.findChild<SendBudgetScreen*>();
             REQUIRE(budget != nullptr);
-            require<QPushButton>(budget, "sendButton")->click();
+            clickButton(budget, "sendButton");
 
             THEN("a janela mostra o erro, permanece na tela e a OS continua recusada") {
                 REQUIRE((window.statusBar()->currentMessage() == invalidTransitionMessage()));
@@ -554,12 +557,12 @@ SCENARIO("Cada perfil vê o resultado da ação do Almoxarife", "[acceptance][gu
         WHEN("o Almoxarife envia o orçamento pela GUI") {
             MainWindow stockroom(QStringLiteral("Oficina Teste"));
             signIn(stockroom, world, User(3, "Ana", Role::Stockroom));
-            require<QTableWidget>(&stockroom, "ordersTable")->setCurrentCell(0, 0);
-            require<QPushButton>(&stockroom, "budgetButton")->click();
+            clickRow(require<QTableWidget>(&stockroom, "ordersTable"), 0);
+            clickButton(&stockroom, "budgetButton");
             auto* budget = stockroom.findChild<SendBudgetScreen*>();
             REQUIRE(budget != nullptr);
-            require<QDoubleSpinBox>(budget, "partsValueEdit")->setValue(250.5);
-            require<QPushButton>(budget, "sendButton")->click();
+            typeDecimal(budget, "partsValueEdit", 250.5);
+            clickButton(budget, "sendButton");
 
             THEN("o cliente e o Gerente passam a ver a OS aguardando o aceite do cliente") {
                 MainWindow customer(QStringLiteral("Oficina Teste"));
@@ -585,8 +588,9 @@ SCENARIO("Cada perfil vê o resultado da ação do Almoxarife", "[acceptance][gu
             pending.setUser(User(3, "Ana", Role::Stockroom));
             pending.setConfirmation([](const QString&) { return true; });
             pending.refresh();
-            require<QTableWidget>(&pending, "ordersTable")->setCurrentCell(0, 0);
-            require<QPushButton>(&pending, "rejectButton")->click();
+            showExposed(pending);
+            clickRow(require<QTableWidget>(&pending, "ordersTable"), 0);
+            clickButton(&pending, "rejectButton");
 
             THEN("o cliente deixa de ver a OS e o Gerente a vê entre as recusadas") {
                 MainWindow customer(QStringLiteral("Oficina Teste"));
