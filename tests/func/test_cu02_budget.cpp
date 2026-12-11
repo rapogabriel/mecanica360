@@ -14,9 +14,9 @@ SCENARIO("CT-02.1 - Pesquisa de OS pendentes", "[func][cu02]") {
           "Recusada por falta de estoque") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int pending = seed(service, 10, 7, OrderStatus::PendingBudget);
-        seed(service, 10, 7, OrderStatus::PendingAcceptance);
-        seed(service, 10, 7, OrderStatus::RejectedLackOfStock);
+        const int pending = seed(context.repository(), 10, 7, OrderStatus::PendingBudget);
+        seed(context.repository(), 10, 7, OrderStatus::PendingAcceptance);
+        seed(context.repository(), 10, 7, OrderStatus::RejectedLackOfStock);
 
         WHEN("o almoxarife consulta novas OS") {
             auto r = service.searchNewSO(stockroom());
@@ -38,7 +38,7 @@ SCENARIO("CT-02.2 - Orcamento valido", "[func][cu02]") {
           "R$ 300 e prazo de tres dias") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7);
+        const int id = seed(context.repository(), 10, 7);
 
         WHEN("o almoxarife confirma o envio desse orcamento") {
             auto r = service.sendBudget(stockroom(5), id, Budget(800.0, 300.0, 3));
@@ -68,7 +68,7 @@ SCENARIO("CT-02.3 - Perfil indevido", "[func][cu02]") {
     GIVEN("um gerente autenticado e uma OS pendente") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7);
+        const int id = seed(context.repository(), 10, 7);
         const auto before = snapOf(service, id);
 
         WHEN("o gerente tenta consultar novas OS e, separadamente, enviar um orcamento") {
@@ -102,7 +102,7 @@ SCENARIO("CT-02.4 - Dados do orcamento invalidos", "[func][cu02]") {
                 for (const auto& b : invalid) {
                     FunctionalContext context(backend);
                     auto& service = context.service();
-                    const int id = seed(service, 10, 7);
+                    const int id = seed(context.repository(), 10, 7);
                     const auto before = snapOf(service, id);
                     auto r = service.sendBudget(stockroom(), id, b);
                     REQUIRE(!r.has_value());
@@ -120,7 +120,7 @@ SCENARIO("CT-02.5 - Numero inexistente", "[func][cu02]") {
     GIVEN("um almoxarife autorizado e nenhuma OS de numero 999") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7);
+        const int id = seed(context.repository(), 10, 7);
         const auto before = snapOf(service, id);
 
         WHEN("ele envia orcamento para a OS 999") {
@@ -149,7 +149,7 @@ SCENARIO("CT-02.6 - Estado incompativel", "[func][cu02]") {
                 for (OrderStatus s : states) {
                     FunctionalContext context(backend);
                     auto& service = context.service();
-                    const int id = seed(service, 10, 7, s);
+                    const int id = seed(context.repository(), 10, 7, s);
                     const auto before = snapOf(service, id);
                     auto r = service.sendBudget(stockroom(), id, Budget(500.0, 100.0, 2));
                     REQUIRE(!r.has_value());

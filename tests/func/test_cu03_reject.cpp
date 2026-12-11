@@ -13,7 +13,7 @@ SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
     GIVEN("uma OS em Orcamento pendente, sem orcamento, e o almoxarife constatou falta de pecas") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7);
+        const int id = seed(context.repository(), 10, 7);
 
         WHEN("o almoxarife confirma a recusa") {
             const std::time_t before = std::time(nullptr);
@@ -46,7 +46,7 @@ SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
     GIVEN("um mecanico autenticado que conhece uma OS em Orcamento pendente") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7);
+        const int id = seed(context.repository(), 10, 7);
         const auto before = snapOf(service, id);
 
         WHEN("o mecanico tenta recusa-la por falta de estoque") {
@@ -74,7 +74,7 @@ SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
                 for (OrderStatus s : states) {
                     FunctionalContext context(backend);
                     auto& service = context.service();
-                    const int id = seed(service, 10, 7, s);
+                    const int id = seed(context.repository(), 10, 7, s);
                     const auto before = snapOf(service, id);
                     auto r = service.rejectDueLackOfStock(stockroom(), id);
                     REQUIRE(!r.has_value());
@@ -93,7 +93,7 @@ SCENARIO("CT-03.4 - OS inexistente", "[func][cu03]") {
     GIVEN("um almoxarife autenticado que indica numero que nao corresponde a qualquer OS") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7);
+        const int id = seed(context.repository(), 10, 7);
         const auto before = snapOf(service, id);
 
         WHEN("ele solicita a recusa por falta de estoque") {
