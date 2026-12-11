@@ -7,7 +7,7 @@
 #include <utility>
 
 #include "ServiceOrder.h"
-#include "../../tests/Fixtures.h"
+#include "../Fixtures.h"
 #include "TemporaryTestDirectory.h"
 
 using namespace fx;
