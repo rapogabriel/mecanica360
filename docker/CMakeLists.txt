@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.25)
 project(MeuProjeto LANGUAGES CXX)
 
+if(MSVC)
+    add_compile_options(/W4)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -12,9 +18,6 @@ find_package(Threads REQUIRED)
 
 function(configure_component target)
     target_include_directories(${target} PUBLIC "${PROJECT_ROOT}/include")
-    target_compile_options(${target} PRIVATE
-        $<$<CXX_COMPILER_ID:MSVC>:/W4>
-        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>)
     set_target_properties(${target} PROPERTIES
         CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 endfunction()
@@ -118,8 +121,12 @@ if(BUILD_TESTING)
         list(REMOVE_ITEM SUITE_SOURCES "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
         add_executable(tests_${suite_name} ${SUITE_SOURCES})
         target_link_libraries(tests_${suite_name} PRIVATE logicaNegocio Catch2::Catch2WithMain)
+        file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/reports/${suite_name}")
         catch_discover_tests(tests_${suite_name}
             TEST_PREFIX "[${suite_name}] "
+            REPORTER JUnit
+            OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/${suite_name}"
+            OUTPUT_SUFFIX .xml
             PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_NUMERIC=C")
     endfunction()
 
@@ -128,7 +135,10 @@ if(BUILD_TESTING)
     add_test_suite(integration)
     add_executable(tests_public_api "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
     target_link_libraries(tests_public_api PRIVATE dataAccess logicaNegocio Catch2::Catch2WithMain)
-    catch_discover_tests(tests_public_api TEST_PREFIX "[api] " PROPERTIES LABELS integration)
+    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/reports/integration")
+    catch_discover_tests(tests_public_api TEST_PREFIX "[api] " REPORTER JUnit
+        OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/integration" OUTPUT_SUFFIX .xml
+        PROPERTIES LABELS integration)
     add_dependencies(tests_integration tests_public_api)
     target_link_libraries(tests_integration PRIVATE dataAccess Threads::Threads)
     target_link_libraries(tests_func PRIVATE dataAccess)
@@ -142,12 +152,18 @@ if(BUILD_TESTING)
         add_executable(tests_gui_ioc "${PROJECT_ROOT}/tests/gui_ioc/test_gui_ioc.cpp")
         target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Qt6::Widgets Qt6::Test
                                                  Catch2::Catch2WithMain)
-        catch_discover_tests(tests_gui_ioc PROPERTIES LABELS gui
+        file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/reports/gui_ioc")
+        catch_discover_tests(tests_gui_ioc REPORTER JUnit
+            OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/gui_ioc" OUTPUT_SUFFIX .xml
+            PROPERTIES LABELS gui
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
         add_executable(tests_gui_persistence "${PROJECT_ROOT}/tests/gui_ioc/test_gui_persistence.cpp")
         target_link_libraries(tests_gui_persistence PRIVATE gui dataAccess Qt6::Widgets
                                                  Catch2::Catch2WithMain)
-        catch_discover_tests(tests_gui_persistence PROPERTIES LABELS gui
+        file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/reports/gui_persistence")
+        catch_discover_tests(tests_gui_persistence REPORTER JUnit
+            OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/gui_persistence" OUTPUT_SUFFIX .xml
+            PROPERTIES LABELS gui
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
         add_dependencies(tests_integration tests_gui_persistence)
         add_dependencies(tests_integration tests_gui_ioc)
