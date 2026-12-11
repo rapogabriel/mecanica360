@@ -10,6 +10,9 @@
 #include <QTest>
 #include <QTimer>
 
+#include <filesystem>
+#include <stdexcept>
+
 #include "GuiViewFactory.h"
 #include "ServiceOrderApi.h"
 #include "../TemporaryDirectory.h"
@@ -17,10 +20,11 @@
 using namespace mecanica360;
 
 TEST_CASE("IoC abre a GUI oficial e persiste a ordem criada pelo formulario", "[gui][ioc]") {
-    static int argc = 1;
-    static char name[] = "m360-gui-ioc";
-    static char* argv[] = {name, nullptr};
-    static QApplication app(argc, argv);
+    int argc = 1;
+    char appName[] = "m360-gui-ioc";
+    char* argv[] = {appName, nullptr};
+    QApplication app(argc, argv);
+
     fx::TemporaryDirectory dir;
     ApplicationSettings settings;
     settings.sqlitePath = (dir.path / "orders.db").string();

@@ -18,6 +18,8 @@
 
 #include <QApplication>
 #include <QComboBox>
+#include <QCoreApplication>
+#include <QEvent>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
@@ -27,6 +29,7 @@
 #include <QTimer>
 #include <QWidget>
 
+#include <exception>
 #include <filesystem>
 #include <functional>
 
@@ -40,10 +43,13 @@ namespace {
 
 QApplication& application() {
     static int argc = 1;
-    static char name[] = "m360-gui-persistence";
-    static char* argv[] = {name, nullptr};
-    static QApplication instance(argc, argv);
-    return instance;
+    static char appName[] = "m360-gui-persistence";
+    static char* argv[] = {appName, nullptr};
+    if (auto* existing = qobject_cast<QApplication*>(QCoreApplication::instance())) {
+        return *existing;
+    }
+    static auto* instance = new QApplication(argc, argv);
+    return *instance;
 }
 
 /// Roda a GUI oficial pela IoC. Quando o loop de eventos inicia, localiza a janela com a tela de
@@ -51,16 +57,23 @@ QApplication& application() {
 void runGui(const ApplicationSettings& settings, const std::function<void(QWidget&)>& drive) {
     QApplication& app = application();
     bool driven = false;
+    std::exception_ptr failure;
     QTimer::singleShot(0, &app, [&] {
-        for (auto* widget : app.topLevelWidgets()) {
-            if (widget->findChild<QPushButton*>("confirmButton") == nullptr) continue;
-            drive(*widget);
-            driven = true;
-            break;
+        try {
+            for (auto* widget : app.topLevelWidgets()) {
+                if (widget->findChild<QPushButton*>("confirmButton") == nullptr) continue;
+                drive(*widget);
+                driven = true;
+                break;
+            }
+        } catch (...) {
+            failure = std::current_exception();
         }
         app.exit(17);
     });
     CHECK(runApplication(qtViewFactory(), settings) == 17);
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    if (failure) std::rethrow_exception(failure);
     REQUIRE(driven);
 }
 

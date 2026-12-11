@@ -10,3 +10,4 @@ lib_backup/*.so
 /bin/
 .mailmap
 .vscode
+build/
