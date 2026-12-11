@@ -100,10 +100,6 @@ build-dll component='components':
   cmake -S docker/ -B {{build_dir}} -G Ninja
   cmake --build {{build_dir}} --target {{component}}
 
-# Gera as entradas usadas pelo clangd.
-bear:
-  just build
-
 clean:
   cmake --build {{build_dir}} --target clean
 

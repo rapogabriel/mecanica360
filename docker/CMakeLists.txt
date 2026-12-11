@@ -72,7 +72,7 @@ if(GUI_SOURCES)
     file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/include/gui/*.h"
                                              "${M360_GUI_SOURCE_ROOT}/src/gui/*.h")
     find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS} "${M360_GUI_SOURCE_ROOT}/src/gui/resources.qrc")
+    add_library(gui_widgets STATIC ${GUI_SOURCES} ${GUI_HEADERS} "${M360_GUI_SOURCE_ROOT}/src/gui/resources.qrc")
     configure_component(gui_widgets)
     target_include_directories(gui_widgets PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
     set_target_properties(gui_widgets PROPERTIES
@@ -108,7 +108,7 @@ if(BUILD_TESTING)
         target_link_libraries(tests_${suite_name} PRIVATE logicaNegocio Catch2::Catch2WithMain)
         catch_discover_tests(tests_${suite_name}
             TEST_PREFIX "[${suite_name}] "
-            PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+            PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_NUMERIC=C")
     endfunction()
 
     add_test_suite(unit)
@@ -125,8 +125,8 @@ if(BUILD_TESTING)
 
     if(TARGET gui)
         find_package(Qt6 REQUIRED COMPONENTS Test)
-        target_link_libraries(tests_unit PRIVATE gui_widgets)
-        target_link_libraries(tests_func PRIVATE gui_widgets Qt6::Test)
+        target_link_libraries(tests_unit PRIVATE gui_widgets Qt6::Widgets Qt6::Test)
+        target_link_libraries(tests_func PRIVATE gui_widgets Qt6::Widgets Qt6::Test)
         add_executable(tests_gui_ioc "${PROJECT_ROOT}/tests/gui_ioc/test_gui_ioc.cpp")
         target_link_libraries(tests_gui_ioc PRIVATE gui dataAccess Qt6::Widgets Qt6::Test
                                                  Catch2::Catch2WithMain)

@@ -35,6 +35,7 @@
 #include <QStringList>
 #include <QTableWidget>
 #include <QTest>
+#include <QAbstractButton>
 
 #include "../../AcceptanceSupport.h"
 #include "../../GuiTestApp.h"
@@ -95,9 +96,12 @@ void clickButton(QObject* root, const char* objectName) {
 
 /// Clica na primeira célula da linha `row`, selecionando a linha como o usuário faria.
 void clickRow(QTableWidget* table, int row) {
-    REQUIRE(table->item(row, 0) != nullptr);
+    auto* item = table->item(row, 0);
+    REQUIRE(item != nullptr);
+    table->scrollToItem(item);
     QTest::mouseClick(table->viewport(), Qt::LeftButton, Qt::NoModifier,
-                      table->visualItemRect(table->item(row, 0)).center());
+                      table->visualItemRect(item).center());
+    settle();
 }
 
 /// Escolhe o usuário na tela de identificação: id, nome e perfil digitados, e clique em Entrar.
@@ -129,6 +133,7 @@ void openOrderThroughForm(MainWindow& window, int clientId, const QString& plate
     typeInteger(form, "deadlineEdit", 3);
     form->addPartRow(QStringLiteral("Pastilha de freio"), 2);
     clickButton(form, "submitButton");
+    settle();
 }
 
 }  // namespace
