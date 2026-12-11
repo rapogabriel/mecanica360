@@ -68,8 +68,9 @@ teste branch='all':
             ;;
     esac
 
-    cmake -S docker/ -B {{build_dir}} -G Ninja
+    cmake -S docker/ -B {{build_dir}} -G Ninja -DBUILD_TESTING=ON
     cmake --build {{build_dir}} --target "${TARGETS[@]}"
+    mkdir -p {{build_dir}}/reports/{unit,funcional,integration,gui}
     ctest --test-dir {{build_dir}} -L "$LABELS" --output-on-failure
 
 # Cria as pastas

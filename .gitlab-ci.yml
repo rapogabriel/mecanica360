@@ -42,15 +42,25 @@ run-tests:
   stage: testing
   extends: .installing
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH =~ /^(develop|staging|main)$/'
   script:
-    - just teste all
+    - BRANCH="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-$CI_COMMIT_BRANCH}"
+    - just teste "$BRANCH"
+  artifacts:
+    when: always
+    reports:
+      junit: build/reports/**/*.xml
+    paths:
+      - build/reports/
+    expire_in: 1 week
 
 # Em Merge Requests: só gera, para garantir que a documentação compila.
 docs:build:
   extends: .doxygen-base
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH =~ /^(develop|staging|main)$/'
   artifacts:
     paths:
       - public
