@@ -41,37 +41,19 @@ test-docker-clean:
 
 build_dir := "build"
 
-teste branch='all':
-    #!/usr/bin/env bash
-    set -euo pipefail
+ci-build:
+    cmake -S docker/ -B {{build_dir}} -G Ninja -DBUILD_TESTING=ON
+    cmake --build {{build_dir}} --parallel
 
-    case "{{branch}}" in
-        all)
-            TARGETS=(tests_unit tests_func tests_integration)
-            LABELS="^(unit|func|integration|gui)$"
-            ;;
-        develop)
-            TARGETS=(tests_unit tests_func tests_gui_ioc tests_gui_persistence app_gui)
-            LABELS="^(unit|func|gui)$"
-            ;;
-        staging)
-            TARGETS=(tests_func tests_integration)
-            LABELS="^(func|integration|gui)$"
-            ;;
-        main)
-            TARGETS=(tests_integration)
-            LABELS="^(integration|gui)$"
-            ;;
-        *)
-            echo "Branch '{{branch}}' nao mapeada; executando todas as suites."
-            TARGETS=(tests_unit tests_func tests_integration)
-            LABELS="^(unit|func|integration|gui)$"
-            ;;
-    esac
+ci-test:
+    mkdir -p {{build_dir}}/reports/{unit,func,integration,gui_ioc,gui_persistence}
+    ctest --test-dir {{build_dir}} --output-on-failure
 
-    cmake -S docker/ -B {{build_dir}} -G Ninja
-    cmake --build {{build_dir}} --target "${TARGETS[@]}"
-    ctest --test-dir {{build_dir}} -L "$LABELS" --output-on-failure
+teste: ci-build ci-test
+    @true
+
+doxygen:
+    doxygen Doxyfile
 
 # Cria as pastas
 start:
