@@ -1,7 +1,7 @@
 /**
  * @file test_gui_query_flow.cpp
- * @brief Testes de integração do fluxo de consulta na janela principal (@ref mecanica360::gui::MainWindow).
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * @brief Testes de integração do fluxo de consulta na janela principal (@c mecanica360::gui::MainWindow).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam a navegação integrada entre listagem geral, listagem de OS recusadas e tela de detalhes,
  * além do bloqueio de acesso a telas não autorizadas pelo perfil ativo.
  */
@@ -25,8 +25,8 @@ using mecanica360::gui::Screen;
 
 /**
  * @test Valida o fluxo completo de navegação entre a lista de OS e a tela de detalhes.
- * @details Autentica um @ref Role::Customer, verifica o carregamento inicial de @ref Screen::OrderList,
- * seleciona uma OS para abrir @ref Screen::OrderDetail (confirmando a consulta por ID no gateway)
+ * @details Autentica um @c Role::Customer, verifica o carregamento inicial de @c Screen::OrderList,
+ * seleciona uma OS para abrir @c Screen::OrderDetail (confirmando a consulta por ID no gateway)
  * e aciona @c detailBackButton para retornar à lista, garantindo o recarregamento dos dados.
  */
 TEST_CASE("Janela: lista, detalhe e volta para a lista", "[integration][gui][flow]") {
@@ -57,9 +57,9 @@ TEST_CASE("Janela: lista, detalhe e volta para a lista", "[integration][gui][flo
 
 /**
  * @test Valida o fluxo do gerente ao abrir detalhes a partir das OS recusadas e retornar à origem.
- * @details Autentica um @ref Role::Manager, navega para @ref Screen::RejectedOrders, abre
- * @ref Screen::OrderDetail para a OS selecionada em @c rejectedTable e confirma que o botão
- * @c detailBackButton retorna exatamente para @ref Screen::RejectedOrders.
+ * @details Autentica um @c Role::Manager, navega para @c Screen::RejectedOrders, abre
+ * @c Screen::OrderDetail para a OS selecionada em @c rejectedTable e confirma que o botão
+ * @c detailBackButton retorna exatamente para @c Screen::RejectedOrders.
  */
 TEST_CASE("Janela: Gerente abre o detalhe a partir das recusadas e volta a elas",
           "[integration][gui][flow]") {
@@ -86,9 +86,9 @@ TEST_CASE("Janela: Gerente abre o detalhe a partir das recusadas e volta a elas"
 
 /**
  * @test Garante que um perfil sem permissão não acessa a tela de OS recusadas nem aciona o gateway.
- * @details Autentica um @ref Role::Mechanic, tenta abrir @ref Screen::RejectedOrders via
- * @ref MainWindow::showScreen e verifica que nenhuma consulta de recusadas é feita e a tela
- * permanece diferente de @ref Screen::RejectedOrders.
+ * @details Autentica um @c Role::Mechanic, tenta abrir @c Screen::RejectedOrders via
+ * @c MainWindow::showScreen e verifica que nenhuma consulta de recusadas é feita e a tela
+ * permanece diferente de @c Screen::RejectedOrders.
  */
 TEST_CASE("Janela: perfil sem permissao nao alcanca as recusadas", "[integration][gui][flow]") {
     ensureApp();

@@ -1,7 +1,7 @@
 /**
  * @file test_gui_rejected_orders.cpp
- * @brief Testes unitários da tela de OS recusadas por falta de estoque (@ref mecanica360::gui::RejectedOrdersScreen).
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * @brief Testes unitários da tela de OS recusadas por falta de estoque (@c mecanica360::gui::RejectedOrdersScreen).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam o carregamento das ordens recusadas para o gerente, o tratamento de erro de acesso para
  * outros perfis e a emissão do sinal de solicitação de detalhes da OS selecionada.
  */
@@ -25,9 +25,9 @@ using mecanica360::gui::ErrorPresenter;
 using mecanica360::gui::RejectedOrdersScreen;
 
 /**
- * @test Verifica o preenchimento da tabela de OS recusadas para o perfil @ref Role::Manager.
- * @details Aciona @ref RejectedOrdersScreen::refresh e confirma a chamada ao gateway, a contagem
- * em @ref RejectedOrdersScreen::orderCount e os valores de identificador e placa em @c rejectedTable.
+ * @test Verifica o preenchimento da tabela de OS recusadas para o perfil @c Role::Manager.
+ * @details Aciona @c RejectedOrdersScreen::refresh e confirma a chamada ao gateway, a contagem
+ * em @c RejectedOrdersScreen::orderCount e os valores de identificador e placa em @c rejectedTable.
  */
 TEST_CASE("Recusadas: o Gerente ve as ordens devolvidas pelo servico", "[unit][gui][rejected]") {
     ensureApp();
@@ -48,9 +48,9 @@ TEST_CASE("Recusadas: o Gerente ve as ordens devolvidas pelo servico", "[unit][g
 
 /**
  * @test Valida o tratamento de erro quando um perfil sem permissão tenta listar OS recusadas.
- * @details Utiliza o retorno padrão de acesso negado de @ref StubOrderGateway com um usuário
- * @ref Role::Mechanic, garantindo que @ref ErrorPresenter::errorShown é emitido e que
- * @ref RejectedOrdersScreen::orderCount permanece zero.
+ * @details Utiliza o retorno padrão de acesso negado de @c StubOrderGateway com um usuário
+ * @c Role::Mechanic, garantindo que @c ErrorPresenter::errorShown é emitido e que
+ * @c RejectedOrdersScreen::orderCount permanece zero.
  */
 TEST_CASE("Recusadas: outro perfil recebe o erro do servico", "[unit][gui][rejected]") {
     ensureApp();
@@ -69,7 +69,7 @@ TEST_CASE("Recusadas: outro perfil recebe o erro do servico", "[unit][gui][rejec
 }
 
 /**
- * @test Verifica a emissão de @ref RejectedOrdersScreen::detailRequested para a OS selecionada.
+ * @test Verifica a emissão de @c RejectedOrdersScreen::detailRequested para a OS selecionada.
  * @details Seleciona a primeira linha em @c rejectedTable, aciona @c rejectedDetailButton e
  * confirma que o sinal emite o identificador da OS correspondente.
  */

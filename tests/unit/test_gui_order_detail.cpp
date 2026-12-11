@@ -1,7 +1,7 @@
 /**
  * @file test_gui_order_detail.cpp
- * @brief Testes unitários da tela de detalhes da OS (@ref mecanica360::gui::OrderDetailScreen).
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * @brief Testes unitários da tela de detalhes da OS (@c mecanica360::gui::OrderDetailScreen).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam a exibição de dados de uma OS com e sem orçamento, a tabela de histórico de transições,
  * o tratamento de erros na busca e o sinal de retorno da tela.
  */
@@ -27,8 +27,8 @@ using mecanica360::gui::OrderDetailScreen;
 
 /**
  * @test Verifica a exibição de uma OS sem orçamento e sem histórico de transições.
- * @details Aciona @ref OrderDetailScreen::showOrder e confirma a chamada ao gateway, a atualização
- * de @ref OrderDetailScreen::orderId, a presença de placa, diagnóstico, estado inicial e indicação
+ * @details Aciona @c OrderDetailScreen::showOrder e confirma a chamada ao gateway, a atualização
+ * de @c OrderDetailScreen::orderId, a presença de placa, diagnóstico, estado inicial e indicação
  * de orçamento ainda não enviado em @c detailText, além de @c historyTable vazia.
  */
 TEST_CASE("Detalhe: OS sem orcamento mostra dados e historico vazio", "[unit][gui][detail]") {
@@ -54,8 +54,8 @@ TEST_CASE("Detalhe: OS sem orcamento mostra dados e historico vazio", "[unit][gu
 
 /**
  * @test Verifica a exibição do valor total do orçamento e do histórico de transições de estado.
- * @details Configura uma @ref ServiceOrder com orçamento anexado e uma transição para
- * @ref OrderStatus::PendingAcceptance, confirmando a formatação monetária (@c R$ 300,00),
+ * @details Configura uma @c ServiceOrder com orçamento anexado e uma transição para
+ * @c OrderStatus::PendingAcceptance, confirmando a formatação monetária (@c R$ 300,00),
  * o estado atual em @c detailText e o preenchimento correto das colunas de @c historyTable.
  */
 TEST_CASE("Detalhe: OS com orcamento mostra total e historico de transicoes", "[unit][gui][detail]") {
@@ -83,8 +83,8 @@ TEST_CASE("Detalhe: OS com orcamento mostra total e historico de transicoes", "[
 
 /**
  * @test Valida o tratamento de erro retornado pelo gateway ao consultar uma OS.
- * @details Quando @ref StubOrderGateway::byIdResult retorna @ref OrderError::ServiceOrderNotFound,
- * garante que @ref ErrorPresenter::errorShown é emitido, @ref OrderDetailScreen::orderId permanece
+ * @details Quando @c StubOrderGateway::byIdResult retorna @c OrderError::ServiceOrderNotFound,
+ * garante que @c ErrorPresenter::errorShown é emitido, @c OrderDetailScreen::orderId permanece
  * vazio e @c detailText não exibe dados residuais.
  */
 TEST_CASE("Detalhe: erro do servico e mostrado e nada fica exibido", "[unit][gui][detail]") {
@@ -106,7 +106,7 @@ TEST_CASE("Detalhe: erro do servico e mostrado e nada fica exibido", "[unit][gui
 }
 
 /**
- * @test Verifica a emissão do sinal @ref OrderDetailScreen::backRequested ao acionar o botão voltar.
+ * @test Verifica a emissão do sinal @c OrderDetailScreen::backRequested ao acionar o botão voltar.
  */
 TEST_CASE("Detalhe: voltar emite backRequested", "[unit][gui][detail]") {
     ensureApp();

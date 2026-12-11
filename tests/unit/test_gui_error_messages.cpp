@@ -1,8 +1,8 @@
 /**
  * @file test_gui_error_messages.cpp
- * @brief Testes unitários do mapeamento @ref mecanica360::OrderError para mensagens em português.
+ * @brief Testes unitários do mapeamento @c mecanica360::OrderError para mensagens em português.
  * @details Valida completude, unicidade, texto exato do contrato da interface e fallback genérico
- * de @ref mecanica360::gui::errorMessage sem depender de inicialização de janelas Qt.
+ * de @c mecanica360::gui::errorMessage sem depender de inicialização de janelas Qt.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -21,7 +21,7 @@ using mecanica360::gui::errorMessage;
 
 namespace {
 
-/// Lista exaustiva de todos os enumeradores válidos de @ref OrderError cobertos pelos testes.
+/// Lista exaustiva de todos os enumeradores válidos de @c OrderError cobertos pelos testes.
 constexpr OrderError kAll[] = {OrderError::AcessDenied, OrderError::InvalidData,
                                OrderError::ServiceOrderNotFound, OrderError::InvalidTransition};
 
@@ -33,9 +33,9 @@ constexpr OrderError kAll[] = {OrderError::AcessDenied, OrderError::InvalidData,
 #endif
 
 /**
- * @brief Verifica se um valor de @ref OrderError é um enumerador conhecido.
+ * @brief Verifica se um valor de @c OrderError é um enumerador conhecido.
  * @details Utiliza um @c switch exaustivo com @c -Wswitch promovido a erro de compilação
- * para forçar a atualização de @ref kAll sempre que novos valores forem adicionados ao enum.
+ * para forçar a atualização de @c kAll sempre que novos valores forem adicionados ao enum.
  * @param error Valor de erro a ser verificado.
  * @return @c true se @p error corresponder a um enumerador declarado; @c false caso contrário.
  */
@@ -56,7 +56,7 @@ constexpr bool isListed(OrderError error) {
 }  // namespace
 
 /**
- * @test Garante que todo valor válido de @ref OrderError possui uma mensagem não vazia.
+ * @test Garante que todo valor válido de @c OrderError possui uma mensagem não vazia.
  */
 TEST_CASE("Cada OrderError tem mensagem definida", "[unit][gui][errors]") {
     for (OrderError e : kAll) {
@@ -66,8 +66,8 @@ TEST_CASE("Cada OrderError tem mensagem definida", "[unit][gui][errors]") {
 }
 
 /**
- * @test Garante que cada valor de @ref OrderError produz uma mensagem única.
- * @details Compara todos os pares distintos em @ref kAll para evitar mensagens duplicadas na GUI.
+ * @test Garante que cada valor de @c OrderError produz uma mensagem única.
+ * @details Compara todos os pares distintos em @c kAll para evitar mensagens duplicadas na GUI.
  */
 TEST_CASE("As mensagens de erro sao distintas entre si", "[unit][gui][errors]") {
     for (std::size_t i = 0; i < std::size(kAll); ++i) {
@@ -92,9 +92,9 @@ TEST_CASE("As mensagens estao em portugues conforme o contrato da GUI", "[unit][
 }
 
 /**
- * @test Verifica a sincronização entre @ref kAll, @ref isListed e @ref errorMessage.
+ * @test Verifica a sincronização entre @c kAll, @c isListed e @c errorMessage.
  * @details Percorre valores inteiros brutos de 0 a 63, assegura que todos os enumeradores
- * reconhecidos por @ref isListed constam em @ref kAll e confirma que nenhum deles cai na
+ * reconhecidos por @c isListed constam em @c kAll e confirma que nenhum deles cai na
  * mensagem genérica de fallback.
  */
 TEST_CASE("kAll lista todos os valores de OrderError e nenhum cai na mensagem generica",
@@ -115,7 +115,7 @@ TEST_CASE("kAll lista todos os valores de OrderError e nenhum cai na mensagem ge
 }
 
 /**
- * @test Verifica que valores fora do domínio de @ref OrderError retornam uma mensagem genérica não vazia.
+ * @test Verifica que valores fora do domínio de @c OrderError retornam uma mensagem genérica não vazia.
  */
 TEST_CASE("Valor fora do enum resulta em mensagem generica", "[unit][gui][errors]") {
     REQUIRE_FALSE(errorMessage(static_cast<OrderError>(99)).isEmpty());

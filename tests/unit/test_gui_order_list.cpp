@@ -1,7 +1,7 @@
 /**
  * @file test_gui_order_list.cpp
- * @brief Testes unitários da tela de listagem de OS (@ref mecanica360::gui::OrderListScreen).
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * @brief Testes unitários da tela de listagem de OS (@c mecanica360::gui::OrderListScreen).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam o preenchimento da tabela de ordens de serviço com estados em português, o tratamento de
  * erros retornados pelo serviço e a emissão do sinal de solicitação de detalhes conforme a seleção.
  */
@@ -26,8 +26,8 @@ using mecanica360::gui::OrderListScreen;
 
 /**
  * @test Verifica o carregamento das ordens de serviço na tabela com os estados traduzidos.
- * @details Aciona @ref OrderListScreen::refresh e confirma a chamada ao gateway com o usuário ativo,
- * a atualização de @ref OrderListScreen::orderCount, a quantidade de linhas em @c ordersTable,
+ * @details Aciona @c OrderListScreen::refresh e confirma a chamada ao gateway com o usuário ativo,
+ * a atualização de @c OrderListScreen::orderCount, a quantidade de linhas em @c ordersTable,
  * o identificador exibido e a tradução do estado inicial para português.
  */
 TEST_CASE("Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues",
@@ -52,8 +52,8 @@ TEST_CASE("Listagem: mostra as ordens devolvidas pelo servico com o estado em po
 
 /**
  * @test Valida o comportamento da tela quando o gateway retorna erro na listagem.
- * @details Utiliza o retorno padrão de acesso negado de @ref StubOrderGateway e garante que
- * @ref ErrorPresenter::errorShown é emitido enquanto @ref OrderListScreen::orderCount permanece zero.
+ * @details Utiliza o retorno padrão de acesso negado de @c StubOrderGateway e garante que
+ * @c ErrorPresenter::errorShown é emitido enquanto @c OrderListScreen::orderCount permanece zero.
  */
 TEST_CASE("Listagem: erro do servico e mostrado e a lista fica vazia", "[unit][gui][list]") {
     ensureApp();
@@ -72,7 +72,7 @@ TEST_CASE("Listagem: erro do servico e mostrado e a lista fica vazia", "[unit][g
 }
 
 /**
- * @test Verifica a emissão de @ref OrderListScreen::detailRequested ao acionar @c detailButton.
+ * @test Verifica a emissão de @c OrderListScreen::detailRequested ao acionar @c detailButton.
  * @details Testa dois cenários após carregar a lista:
  * - Sem linha selecionada em @c ordersTable, nenhum sinal é emitido.
  * - Com uma linha selecionada, o sinal emite o identificador da OS correspondente.

@@ -1,8 +1,8 @@
 /**
  * @file test_sqlite_repository.cpp
- * @brief Testes de integração do repositório SQLite (@ref mecanica360::SqliteRepository).
+ * @brief Testes de integração do repositório SQLite (@c mecanica360::SqliteRepository).
  * @details Validam a criação e reabertura de bancos em disco e em memória, persistência completa
- * de @ref mecanica360::ServiceOrder (incluindo proteção contra SQL injection e caracteres especiais),
+ * de @c mecanica360::ServiceOrder (incluindo proteção contra SQL injection e caracteres especiais),
  * filtros e ordenação, rollback transacional sob falhas injetadas por triggers, integridade
  * referencial, versionamento de esquema e limite de sequência de identificadores.
  */
@@ -23,7 +23,7 @@ using namespace fx;
 
 /**
  * @test Verifica criação de arquivo de banco, reabertura de esquema existente e rejeição de caminhos inválidos.
- * @details Confirma em tempo de compilação que @ref SqliteRepository não é copiável, cria um banco
+ * @details Confirma em tempo de compilação que @c SqliteRepository não é copiável, cria um banco
  * em diretório temporário, reabre o arquivo existente validando estado vazio e testa o lançamento
  * de @c std::invalid_argument (caminho vazio) e @c std::runtime_error (diretório inexistente).
  */
@@ -44,7 +44,7 @@ TEST_CASE("SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existe
 }
 
 /**
- * @test Valida a persistência integral de uma @ref ServiceOrder em múltiplos ciclos de abertura e fechamento.
+ * @test Valida a persistência integral de uma @c ServiceOrder em múltiplos ciclos de abertura e fechamento.
  * @details Insere uma ordem contendo acentos, aspas e tentativa de SQL injection, reabre o banco
  * para verificar todos os campos, anexa orçamento e registra transição de estado, e reabre novamente
  * para confirmar a persistência do orçamento, do histórico (incluindo timestamp) e do incremento de IDs.
@@ -116,10 +116,10 @@ TEST_CASE("SQLite preserva a ordem completa em dois ciclos de reabertura", "[int
 
 /**
  * @test Verifica consultas filtradas, ordenação crescente por ID e erro ao atualizar ordem inexistente.
- * @details Utiliza banco SQLite em memória (@c ":memory:") para validar @ref SqliteRepository::listAll,
- * @ref SqliteRepository::listByCustomer, @ref SqliteRepository::listByMechanic,
- * @ref SqliteRepository::listByState, buscas sem resultado e o lançamento de @c std::out_of_range
- * ao chamar @ref SqliteRepository::update com ID inexistente.
+ * @details Utiliza banco SQLite em memória (@c ":memory:") para validar @c SqliteRepository::listAll,
+ * @c SqliteRepository::listByCustomer, @c SqliteRepository::listByMechanic,
+ * @c SqliteRepository::listByState, buscas sem resultado e o lançamento de @c std::out_of_range
+ * ao chamar @c SqliteRepository::update com ID inexistente.
  */
 TEST_CASE("SQLite filtra e ordena por ID, e rejeita atualizacao inexistente",
           "[integration][sqlite]") {
@@ -144,7 +144,7 @@ TEST_CASE("SQLite filtra e ordena por ID, e rejeita atualizacao inexistente",
 /**
  * @test Garante a atomicidade transacional (rollback) quando ocorre erro ao gravar tabelas dependentes.
  * @details Injeta um trigger @c BEFORE INSERT em @c order_history que aborta a operação e confirma
- * que tanto @ref SqliteRepository::update quanto @ref SqliteRepository::insert lançam
+ * que tanto @c SqliteRepository::update quanto @c SqliteRepository::insert lançam
  * @c std::runtime_error preservando intactos o estado, peças, orçamento e histórico anteriores.
  */
 TEST_CASE("SQLite reverte ordem e dependentes quando uma gravacao falha", "[integration][sqlite]") {
@@ -224,7 +224,7 @@ TEST_CASE("SQLite rejeita esquema mais novo e conserva os registros", "[integrat
 /**
  * @test Garante rollback quando um trigger ignora silenciosamente (@c RAISE(IGNORE)) a inserção de peças.
  * @details Verifica que o repositório detecta a contagem inesperada de linhas afetadas em @c order_parts,
- * lança @c std::runtime_error em @ref SqliteRepository::update e @ref SqliteRepository::insert
+ * lança @c std::runtime_error em @c SqliteRepository::update e @c SqliteRepository::insert
  * e preserva o estado anterior da ordem.
  */
 TEST_CASE("SQLite reverte gravação ignorada por trigger", "[integration][sqlite][audit]") {
@@ -254,7 +254,7 @@ TEST_CASE("SQLite reverte gravação ignorada por trigger", "[integration][sqlit
 /**
  * @test Garante que o repositório recusa inicializar sobre um banco externo sem versão com tabela homônima.
  * @details Cria um banco com @c user_version = 0 contendo uma tabela @c order_parts própria,
- * confirma que @ref SqliteRepository lança @c std::runtime_error e verifica que @c user_version,
+ * confirma que @c SqliteRepository lança @c std::runtime_error e verifica que @c user_version,
  * o conteúdo original de @c order_parts e a ausência da tabela @c orders permanecem inalterados.
  */
 TEST_CASE("SQLite recusa banco sem versão com tabela homônima e o preserva",
@@ -282,7 +282,7 @@ TEST_CASE("SQLite recusa banco sem versão com tabela homônima e o preserva",
 }
 
 /**
- * @test Garante rollback quando um trigger impede a remoção de registro dependente durante @ref SqliteRepository::update.
+ * @test Garante rollback quando um trigger impede a remoção de registro dependente durante @c SqliteRepository::update.
  * @details Injeta um trigger @c BEFORE DELETE em @c order_budgets com @c RAISE(IGNORE), tenta
  * atualizar uma OS removendo seu orçamento e confirma o lançamento de @c std::runtime_error
  * mantendo o estado, cliente, orçamento e histórico originais.

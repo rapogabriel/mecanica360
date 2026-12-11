@@ -1,7 +1,7 @@
 /**
  * @file test_gui_pending_orders.cpp
- * @brief Testes unitários da tela de OS pendentes de orçamento (@ref mecanica360::gui::PendingOrdersScreen).
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * @brief Testes unitários da tela de OS pendentes de orçamento (@c mecanica360::gui::PendingOrdersScreen).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam a listagem de ordens pendentes, o tratamento de erros na consulta, a solicitação de envio
  * de orçamento e o fluxo completo de recusa por falta de estoque (com confirmação, cancelamento,
  * erro do serviço e ausência de seleção).
@@ -29,7 +29,7 @@ namespace {
 
 /**
  * @brief Seleciona uma linha específica na tabela @c ordersTable da tela.
- * @param screen Instância de @ref PendingOrdersScreen contendo a tabela.
+ * @param screen Instância de @c PendingOrdersScreen contendo a tabela.
  * @param row Índice baseado em zero da linha a ser selecionada.
  */
 void selectRow(PendingOrdersScreen& screen, int row) {
@@ -38,7 +38,7 @@ void selectRow(PendingOrdersScreen& screen, int row) {
 
 /**
  * @brief Simula um clique em um @c QPushButton filho da tela pelo seu @c objectName.
- * @param screen Instância de @ref PendingOrdersScreen contendo o botão.
+ * @param screen Instância de @c PendingOrdersScreen contendo o botão.
  * @param objectName Nome do objeto Qt (@c objectName) do botão a ser acionado.
  */
 void click(PendingOrdersScreen& screen, const char* objectName) {
@@ -49,8 +49,8 @@ void click(PendingOrdersScreen& screen, const char* objectName) {
 
 /**
  * @test Verifica o preenchimento da tabela com as ordens pendentes retornadas pelo gateway.
- * @details Aciona @ref PendingOrdersScreen::refresh e confirma a chamada de busca no gateway,
- * a atualização de @ref PendingOrdersScreen::orderCount, a contagem de linhas em @c ordersTable
+ * @details Aciona @c PendingOrdersScreen::refresh e confirma a chamada de busca no gateway,
+ * a atualização de @c PendingOrdersScreen::orderCount, a contagem de linhas em @c ordersTable
  * e os dados exibidos de identificador e placa.
  */
 TEST_CASE("OS pendentes: a lista mostra as ordens devolvidas pelo servico", "[unit][gui][pending]") {
@@ -73,8 +73,8 @@ TEST_CASE("OS pendentes: a lista mostra as ordens devolvidas pelo servico", "[un
 
 /**
  * @test Valida o comportamento da tela quando o gateway retorna erro ao buscar OS pendentes.
- * @details Utiliza o retorno padrão de acesso negado de @ref StubOrderGateway e garante que
- * @ref ErrorPresenter::errorShown é emitido enquanto @ref PendingOrdersScreen::orderCount permanece zero.
+ * @details Utiliza o retorno padrão de acesso negado de @c StubOrderGateway e garante que
+ * @c ErrorPresenter::errorShown é emitido enquanto @c PendingOrdersScreen::orderCount permanece zero.
  */
 TEST_CASE("OS pendentes: erro do servico e mostrado e a lista fica vazia", "[unit][gui][pending]") {
     ensureApp();
@@ -93,9 +93,9 @@ TEST_CASE("OS pendentes: erro do servico e mostrado e a lista fica vazia", "[uni
 }
 
 /**
- * @test Verifica a emissão de @ref PendingOrdersScreen::budgetRequested ao acionar @c budgetButton.
+ * @test Verifica a emissão de @c PendingOrdersScreen::budgetRequested ao acionar @c budgetButton.
  * @details Valida que sem linha selecionada nenhum sinal é emitido e que, com uma linha selecionada,
- * o sinal entrega a @ref ServiceOrder correspondente.
+ * o sinal entrega a @c ServiceOrder correspondente.
  */
 TEST_CASE("OS pendentes: enviar orcamento entrega a OS selecionada", "[unit][gui][pending]") {
     ensureApp();
@@ -125,9 +125,9 @@ TEST_CASE("OS pendentes: enviar orcamento entrega a OS selecionada", "[unit][gui
 /**
  * @test Valida os cenários do fluxo de recusa de OS por falta de estoque via @c rejectButton.
  * @details Cobre quatro situações:
- * - Confirmação aceita com sucesso no gateway: chama o serviço, emite @ref PendingOrdersScreen::orderRejected e recarrega a lista.
+ * - Confirmação aceita com sucesso no gateway: chama o serviço, emite @c PendingOrdersScreen::orderRejected e recarrega a lista.
  * - Confirmação recusada pelo usuário: não chama o serviço nem emite sinal.
- * - Erro retornado pelo serviço: exibe erro, não emite @ref PendingOrdersScreen::orderRejected e recarrega a lista.
+ * - Erro retornado pelo serviço: exibe erro, não emite @c PendingOrdersScreen::orderRejected e recarrega a lista.
  * - Nenhuma linha selecionada: não chama o serviço mesmo com confirmação habilitada.
  */
 TEST_CASE("OS pendentes: recusa por falta de estoque", "[unit][gui][pending]") {

@@ -1,8 +1,8 @@
 /**
  * @file test_gui_send_budget.cpp
- * @brief Testes unitários da tela de envio de orçamento (@ref mecanica360::gui::SendBudgetScreen)
+ * @brief Testes unitários da tela de envio de orçamento (@c mecanica360::gui::SendBudgetScreen)
  * e dos utilitários de entrada de prazo (@c DeadlineInput.h).
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam o pré-preenchimento e recálculo do total, envio de orçamento, tratamento de erros,
  * cancelamento e conversão/limites de unidades de prazo.
  */
@@ -32,7 +32,7 @@ using mecanica360::gui::SendBudgetScreen;
 
 /**
  * @test Verifica o pré-preenchimento dos campos e a atualização dinâmica do valor total.
- * @details Ao definir uma OS via @ref SendBudgetScreen::setOrder, confirma os valores iniciais de
+ * @details Ao definir uma OS via @c SendBudgetScreen::setOrder, confirma os valores iniciais de
  * mão de obra, prazo e @c totalLabel, além do recálculo formatado (@c R$ 350,50) ao alterar o
  * valor das peças em @c partsValueEdit.
  */
@@ -56,10 +56,10 @@ TEST_CASE("Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total", "
 }
 
 /**
- * @test Valida o envio bem-sucedido do orçamento ao gateway e a emissão de @ref SendBudgetScreen::budgetSent.
+ * @test Valida o envio bem-sucedido do orçamento ao gateway e a emissão de @c SendBudgetScreen::budgetSent.
  * @details Preenche valor de peças e prazo, aciona @c sendButton e confirma que os dados de usuário,
- * identificador da OS e @ref Budget chegam corretamente ao @ref StubOrderGateway e que o sinal
- * @ref SendBudgetScreen::budgetSent emite o ID da OS.
+ * identificador da OS e @c Budget chegam corretamente ao @c StubOrderGateway e que o sinal
+ * @c SendBudgetScreen::budgetSent emite o ID da OS.
  */
 TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[unit][gui][budget]") {
     ensureApp();
@@ -89,8 +89,8 @@ TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[unit][gui][b
 
 /**
  * @test Valida o tratamento de erro genérico retornado pelo serviço durante o envio do orçamento.
- * @details Quando @ref StubOrderGateway::sendBudgetResult retorna @ref OrderError::InvalidData,
- * confirma que @ref ErrorPresenter::errorShown é emitido, @ref SendBudgetScreen::budgetSent não
+ * @details Quando @c StubOrderGateway::sendBudgetResult retorna @c OrderError::InvalidData,
+ * confirma que @c ErrorPresenter::errorShown é emitido, @c SendBudgetScreen::budgetSent não
  * é disparado e a OS selecionada permanece ativa na tela.
  */
 TEST_CASE("Orcamento: erro do servico e mostrado e nada e emitido", "[unit][gui][budget]") {
@@ -131,7 +131,7 @@ TEST_CASE("Orcamento: sem OS escolhida o servico nao e chamado", "[unit][gui][bu
 }
 
 /**
- * @test Verifica a emissão do sinal @ref SendBudgetScreen::cancelled ao acionar @c backButton.
+ * @test Verifica a emissão do sinal @c SendBudgetScreen::cancelled ao acionar @c backButton.
  */
 TEST_CASE("Orcamento: voltar emite cancelled", "[unit][gui][budget]") {
     ensureApp();
@@ -147,9 +147,9 @@ TEST_CASE("Orcamento: voltar emite cancelled", "[unit][gui][budget]") {
 }
 
 /**
- * @test Verifica a mensagem específica exibida quando o gateway retorna @ref OrderError::ServiceOrderNotFound.
- * @details Confirma que o erro é apresentado exatamente uma vez com o texto de @ref errorMessage,
- * que @ref SendBudgetScreen::budgetSent não é emitido e que @ref SendBudgetScreen::orderId é mantido.
+ * @test Verifica a mensagem específica exibida quando o gateway retorna @c OrderError::ServiceOrderNotFound.
+ * @details Confirma que o erro é apresentado exatamente uma vez com o texto de @c errorMessage,
+ * que @c SendBudgetScreen::budgetSent não é emitido e que @c SendBudgetScreen::orderId é mantido.
  */
 TEST_CASE("Orcamento: OS nao encontrada no envio mostra a mensagem correta", "[unit][gui][budget]") {
     ensureApp();
@@ -182,8 +182,8 @@ TEST_CASE("Orcamento: OS nao encontrada no envio mostra a mensagem correta", "[u
 
 /**
  * @test Verifica que tentar enviar orçamento sem OS definida exibe erro de OS não encontrada localmente.
- * @details Garante que @ref StubOrderGateway::sendBudgetCalls permanece zero, que @ref ErrorPresenter::errorShown
- * é disparado uma vez com a mensagem de @ref OrderError::ServiceOrderNotFound e que @ref SendBudgetScreen::orderId
+ * @details Garante que @c StubOrderGateway::sendBudgetCalls permanece zero, que @c ErrorPresenter::errorShown
+ * é disparado uma vez com a mensagem de @c OrderError::ServiceOrderNotFound e que @c SendBudgetScreen::orderId
  * permanece vazio.
  */
 TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico",
@@ -215,8 +215,8 @@ TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chama
 
 /**
  * @test Valida a conversão de diferentes unidades de prazo (horas, dias, semanas, meses e anos) para dias.
- * @details Configura o seletor via @ref mecanica360::gui::configureDeadline e testa os fatores
- * de conversão em @ref mecanica360::gui::deadlineInDays, incluindo arredondamento de horas para dias.
+ * @details Configura o seletor via @c mecanica360::gui::configureDeadline e testa os fatores
+ * de conversão em @c mecanica360::gui::deadlineInDays, incluindo arredondamento de horas para dias.
  */
 TEST_CASE("Prazo: converte unidades para dias", "[unit][gui][deadline]") {
     ensureApp();
@@ -251,7 +251,7 @@ TEST_CASE("Prazo: converte unidades para dias", "[unit][gui][deadline]") {
 /**
  * @test Verifica o ajuste dinâmico do limite máximo do @c QSpinBox e a restauração da unidade padrão.
  * @details Seleciona a unidade de anos (fator 365), valida que o máximo do campo reduz para 10
- * (totalizando 3650 dias) e confirma que @ref mecanica360::gui::resetDeadlineUnit restaura o fator
+ * (totalizando 3650 dias) e confirma que @c mecanica360::gui::resetDeadlineUnit restaura o fator
  * para dias (1) e o limite máximo para 3650.
  */
 TEST_CASE("Prazo: respeita limites e restaura unidade", "[unit][gui][deadline]") {

@@ -1,10 +1,10 @@
 /**
  * @file test_gui_user_switch.cpp
  * @brief Testes de integração da limpeza de estado das telas ao trocar de usuário
- * em @ref mecanica360::gui::MainWindow.
- * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * em @c mecanica360::gui::MainWindow.
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
  * validam que o encerramento de sessão e a troca de usuário limpam dados residuais em
- * @ref mecanica360::gui::OpenOrderScreen e @ref mecanica360::gui::OrderListScreen.
+ * @c mecanica360::gui::OpenOrderScreen e @c mecanica360::gui::OrderListScreen.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -27,8 +27,8 @@ using mecanica360::gui::OpenOrderScreen;
 using mecanica360::gui::OrderListScreen;
 
 /**
- * @test Garante que o logout limpa os campos preenchidos em @ref OpenOrderScreen.
- * @details Autentica um @ref Role::Mechanic, preenche @c plateEdit no formulário de abertura de OS,
+ * @test Garante que o logout limpa os campos preenchidos em @c OpenOrderScreen.
+ * @details Autentica um @c Role::Mechanic, preenche @c plateEdit no formulário de abertura de OS,
  * aciona @c logoutButton na janela principal e confirma que o usuário ativo é removido e o campo
  * de placa fica vazio.
  */
@@ -52,9 +52,9 @@ TEST_CASE("Trocar de usuario limpa o formulario de abertura de OS", "[integratio
 }
 
 /**
- * @test Garante que trocar de usuário limpa o filtro de busca em @ref OrderListScreen.
- * @details Autentica um @ref Role::Manager, preenche @c searchEdit na listagem de OS, realiza
- * logout via @c logoutButton, autentica um @ref Role::Customer e confirma que o campo de busca
+ * @test Garante que trocar de usuário limpa o filtro de busca em @c OrderListScreen.
+ * @details Autentica um @c Role::Manager, preenche @c searchEdit na listagem de OS, realiza
+ * logout via @c logoutButton, autentica um @c Role::Customer e confirma que o campo de busca
  * foi resetado.
  */
 TEST_CASE("Trocar de usuario limpa o campo de busca por numero da OS", "[integration][gui][window]") {
