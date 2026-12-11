@@ -4,7 +4,7 @@
 #include <stdexcept>
 
 #include "SqliteRepository.h"
-#include "../../tests/Fixtures.h"
+#include "../Fixtures.h"
 #include "TemporaryTestDirectory.h"
 
 using namespace fx;
