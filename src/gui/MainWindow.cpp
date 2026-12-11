@@ -115,6 +115,9 @@ void MainWindow::logout() {
     if (openOrder_ != nullptr) {
         openOrder_->clearForm();  // não deixa dados do usuário anterior no formulário
     }
+    if (orderList_ != nullptr) {
+        orderList_->clearSearch();  // idem para o campo "Número da OS"
+    }
     {
         const QSignalBlocker blocker(nav_);
         nav_->clear();

@@ -15,10 +15,12 @@
 #include "ValueClasses.h"
 #include "gui/MainWindow.h"
 #include "gui/OpenOrderScreen.h"
+#include "gui/OrderListScreen.h"
 
 using namespace mecanica360;
 using mecanica360::gui::MainWindow;
 using mecanica360::gui::OpenOrderScreen;
+using mecanica360::gui::OrderListScreen;
 
 TEST_CASE("Trocar de usuario limpa o formulario de abertura de OS", "[gui][window]") {
     ensureApp();
@@ -37,4 +39,23 @@ TEST_CASE("Trocar de usuario limpa o formulario de abertura de OS", "[gui][windo
 
     REQUIRE_FALSE(window.currentUser().has_value());
     REQUIRE(plate->text().isEmpty());
+}
+
+TEST_CASE("Trocar de usuario limpa o campo de busca por numero da OS", "[gui][window]") {
+    ensureApp();
+    StubOrderGateway gateway;
+    MainWindow window(QStringLiteral("Oficina Teste"));
+    window.setOrderGateway(&gateway);
+    window.setCurrentUser(User(1, "Marta", Role::Manager));
+
+    auto* list = window.findChild<OrderListScreen*>();
+    REQUIRE(list != nullptr);
+    auto* search = list->findChild<QLineEdit*>(QStringLiteral("searchEdit"));
+    REQUIRE(search != nullptr);
+    search->setText(QStringLiteral("123"));
+
+    window.findChild<QPushButton*>(QStringLiteral("logoutButton"))->click();
+    window.setCurrentUser(User(2, "Pedro", Role::Customer));
+
+    REQUIRE(search->text().isEmpty());
 }

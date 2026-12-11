@@ -49,6 +49,9 @@ public:
     /// @brief Quantidade de OS listadas.
     int orderCount() const;
 
+    /// @brief Limpa o campo de busca por número (usado ao trocar de usuário).
+    void clearSearch();
+
 signals:
     /// @brief O usuário pediu o detalhe da OS indicada.
     void detailRequested(int orderId);
