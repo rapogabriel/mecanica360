@@ -40,9 +40,16 @@ if(M360_BUSINESS_ONLY)
         include(Catch)
         add_executable(tests_business
             "${PROJECT_ROOT}/tests/unit/test_app_config.cpp"
-            "${PROJECT_ROOT}/tests/unit/test_service_order.cpp"
-            "${PROJECT_ROOT}/tests/unit/test_value_classes.cpp"
             "${PROJECT_ROOT}/tests/integration/test_service_construction.cpp"
+            "${PROJECT_ROOT}/test/unit/test_User.cpp"
+            "${PROJECT_ROOT}/test/unit/test_Vehicle.cpp"
+            "${PROJECT_ROOT}/test/unit/test_NecessaryPart.cpp"
+            "${PROJECT_ROOT}/test/unit/test_Budget.cpp"
+            "${PROJECT_ROOT}/test/unit/test_StatusHistory.cpp"
+            "${PROJECT_ROOT}/test/unit/test_ServiceOrder.cpp"
+            "${PROJECT_ROOT}/test/unit/test_FakeRepository.cpp"
+            "${PROJECT_ROOT}/test/unit/test_OpeningData.cpp"
+            "${PROJECT_ROOT}/test/unit/test_DomainEnums.cpp"
             "${PROJECT_ROOT}/src/dataAccess/FakeRepository.cpp")
         target_compile_definitions(tests_business PRIVATE M360_BUSINESS_ONLY)
         target_include_directories(tests_business PRIVATE "${PROJECT_ROOT}/src/dataAccess")
@@ -103,6 +110,11 @@ if(BUILD_TESTING)
     function(add_test_suite suite_name)
         file(GLOB_RECURSE SUITE_SOURCES CONFIGURE_DEPENDS
             "${PROJECT_ROOT}/tests/${suite_name}/*.cpp")
+        if(suite_name STREQUAL "unit")
+            file(GLOB_RECURSE DOMAIN_UNIT_SOURCES CONFIGURE_DEPENDS
+                "${PROJECT_ROOT}/test/unit/*.cpp")
+            list(APPEND SUITE_SOURCES ${DOMAIN_UNIT_SOURCES})
+        endif()
         list(REMOVE_ITEM SUITE_SOURCES "${PROJECT_ROOT}/tests/integration/test_public_api.cpp")
         add_executable(tests_${suite_name} ${SUITE_SOURCES})
         target_link_libraries(tests_${suite_name} PRIVATE logicaNegocio Catch2::Catch2WithMain)

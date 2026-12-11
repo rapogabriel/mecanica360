@@ -29,6 +29,7 @@ test-docker: docker-build
         -v "{{justfile_directory()}}/include:/workspace/include:ro" \
         -v "{{justfile_directory()}}/src:/workspace/src:ro" \
         -v "{{justfile_directory()}}/tests:/workspace/tests:ro" \
+        -v "{{justfile_directory()}}/test:/workspace/test:ro" \
         -v "{{justfile_directory()}}/docker/CMakeLists.txt:/workspace/docker/CMakeLists.txt:ro" \
         -v {{build_vol}}:/workspace/build \
         {{image_name}} \
