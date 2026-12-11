@@ -1,6 +1,9 @@
 /**
  * @file test_gui_main_window.cpp
- * @brief Testes da janela principal e da tela de identificação (plataforma Qt offscreen).
+ * @brief Testes unitários da janela principal (@c mecanica360::gui::MainWindow) e da tela de identificação.
+ * @details Executados sobre a plataforma Qt @c offscreen, validam o estado inicial da janela,
+ * o mapeamento de navegação por perfil (@c mecanica360::Role), o bloqueio de telas não autorizadas,
+ * o fluxo de login/logout e a exibição de erros na barra de status.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -23,7 +26,12 @@ using namespace mecanica360;
 using mecanica360::gui::MainWindow;
 using mecanica360::gui::Screen;
 
-TEST_CASE("A janela principal abre com o nome da empresa e sem navegacao", "[gui][window]") {
+/**
+ * @test Verifica o estado inicial de @c MainWindow antes da identificação do usuário.
+ * @details Confirma que o título da janela corresponde ao nome da empresa, que a navegação
+ * permanece desabilitada, que não há usuário ativo e que a tela inicial é @c Screen::Identification.
+ */
+TEST_CASE("A janela principal abre com o nome da empresa e sem navegacao", "[unit][gui][window]") {
     ensureApp();
     MainWindow window(QStringLiteral("Oficina Teste"));
 
@@ -33,7 +41,13 @@ TEST_CASE("A janela principal abre com o nome da empresa e sem navegacao", "[gui
     REQUIRE((window.currentScreen() == Screen::Identification));
 }
 
-TEST_CASE("Cada perfil ve so as telas do seu mapa", "[gui][window]") {
+/**
+ * @test Verifica o mapa de telas e os títulos de navegação permitidos para cada perfil.
+ * @details Alterna o usuário atual entre @c Role::Mechanic, @c Role::Stockroom,
+ * @c Role::Customer e @c Role::Manager, validando os títulos exibidos na navegação
+ * e a tela padrão selecionada após o login.
+ */
+TEST_CASE("Cada perfil ve so as telas do seu mapa", "[unit][gui][window]") {
     ensureApp();
     MainWindow window(QStringLiteral("Oficina Teste"));
 
@@ -56,7 +70,13 @@ TEST_CASE("Cada perfil ve so as telas do seu mapa", "[gui][window]") {
                          QStringLiteral("Recusadas por falta de estoque")}));
 }
 
-TEST_CASE("Telas nao permitidas ao perfil sao ignoradas", "[gui][window]") {
+/**
+ * @test Garante que tentativas de navegação para telas não autorizadas sejam ignoradas.
+ * @details Testa chamadas a @c MainWindow::showScreen sem usuário autenticado e com um usuário
+ * @c Role::Customer tentando acessar @c Screen::RejectedOrders, confirmando que a tela atual
+ * permanece inalterada.
+ */
+TEST_CASE("Telas nao permitidas ao perfil sao ignoradas", "[unit][gui][window]") {
     ensureApp();
     MainWindow window(QStringLiteral("Oficina Teste"));
 
@@ -68,7 +88,13 @@ TEST_CASE("Telas nao permitidas ao perfil sao ignoradas", "[gui][window]") {
     REQUIRE((window.currentScreen() == Screen::OrderList));
 }
 
-TEST_CASE("A tela de identificacao entrega o User escolhido", "[gui][window]") {
+/**
+ * @test Valida o formulário da tela de identificação na construção do @c User ativo.
+ * @details Exercita os widgets @c idEdit, @c nameEdit, @c roleCombo e @c confirmButton em dois cenários:
+ * - Nome composto apenas por espaços em branco não libera a navegação nem define usuário.
+ * - Dados válidos definem corretamente o usuário atual com ID, nome e perfil selecionados.
+ */
+TEST_CASE("A tela de identificacao entrega o User escolhido", "[unit][gui][window]") {
     ensureApp();
     MainWindow window(QStringLiteral("Oficina Teste"));
 
@@ -103,7 +129,12 @@ TEST_CASE("A tela de identificacao entrega o User escolhido", "[gui][window]") {
     }
 }
 
-TEST_CASE("Trocar usuario remove a navegacao", "[gui][window]") {
+/**
+ * @test Verifica o fluxo de logout ao acionar o botão @c logoutButton.
+ * @details Garante que encerrar a sessão remove a navegação, limpa o usuário atual
+ * e retorna a janela para @c Screen::Identification.
+ */
+TEST_CASE("Trocar usuario remove a navegacao", "[unit][gui][window]") {
     ensureApp();
     MainWindow window(QStringLiteral("Oficina Teste"));
     window.setCurrentUser(User(7, "Carlos", Role::Mechanic));
@@ -118,7 +149,12 @@ TEST_CASE("Trocar usuario remove a navegacao", "[gui][window]") {
     REQUIRE((window.currentScreen() == Screen::Identification));
 }
 
-TEST_CASE("Erros sao exibidos na barra de status com a mensagem em portugues", "[gui][window]") {
+/**
+ * @test Verifica a exibição de mensagens de erro traduzidas na barra de status.
+ * @details Aciona @c ErrorPresenter::show com @c OrderError::InvalidData e confirma
+ * que a mensagem em português aparece em @c QMainWindow::statusBar.
+ */
+TEST_CASE("Erros sao exibidos na barra de status com a mensagem em portugues", "[unit][gui][window]") {
     ensureApp();
     MainWindow window(QStringLiteral("Oficina Teste"));
 
