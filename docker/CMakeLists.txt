@@ -132,7 +132,8 @@ if(BUILD_TESTING)
     add_dependencies(tests_integration tests_public_api)
     target_link_libraries(tests_integration PRIVATE dataAccess Threads::Threads)
     target_link_libraries(tests_func PRIVATE dataAccess)
-    target_include_directories(tests_unit PRIVATE "${PROJECT_ROOT}/src/dataAccess")
+    target_include_directories(tests_unit PRIVATE "${PROJECT_ROOT}/src/dataAccess"
+                                                 "${PROJECT_ROOT}/src/logicaNegocio")
     target_link_libraries(tests_unit PRIVATE data_implementations SQLite::SQLite3 Threads::Threads)
 
     if(TARGET gui)
