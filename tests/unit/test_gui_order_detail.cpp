@@ -57,7 +57,7 @@ TEST_CASE("Detalhe: OS com orcamento mostra total e historico de transicoes", "[
     screen.showOrder(8);
 
     const QString text = screen.findChild<QLabel*>(QStringLiteral("detailText"))->text();
-    REQUIRE(text.contains(QStringLiteral("R$ 300.00")));
+    REQUIRE(text.contains(QStringLiteral("R$ 300,00")));
     REQUIRE(text.contains(QStringLiteral("Aguardando aceite do cliente")));
     auto* history = screen.findChild<QTableWidget*>(QStringLiteral("historyTable"));
     REQUIRE((history->rowCount() == 1));

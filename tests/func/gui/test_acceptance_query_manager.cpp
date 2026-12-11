@@ -209,8 +209,8 @@ SCENARIO("Detalhe de uma OS orçada mostra veículo, peças, orçamento e histó
                 REQUIRE(text.contains(QStringLiteral("Fiat Uno (2015)")));
                 REQUIRE(text.contains(QStringLiteral("Diagnóstico: Freio com ruído")));
                 REQUIRE(text.contains(QStringLiteral("Pastilha de freio × 2")));
-                REQUIRE(text.contains(QStringLiteral("mão de obra R$ 100.00")));
-                REQUIRE(text.contains(QStringLiteral("total R$ 350.50")));
+                REQUIRE(text.contains(QStringLiteral("mão de obra R$ 100,00")));
+                REQUIRE(text.contains(QStringLiteral("total R$ 350,50")));
                 REQUIRE(text.contains(QStringLiteral("prazo 5 dias")));
 
                 AND_THEN("o histórico mostra a transição feita pelo Almoxarife") {

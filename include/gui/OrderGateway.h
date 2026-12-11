@@ -3,11 +3,11 @@
  * @brief Porta de acesso da GUI às operações de ordem de serviço.
  *
  * A GUI conhece apenas esta interface abstrata, nunca o serviço concreto nem a persistência.
- * As assinaturas espelham as 7 operações de `ServiceOrderService`.
+ * As assinaturas espelham as 7 operações de `IServiceOrderService`.
  *
- * @note Provisória: quando a interface pública `IServiceOrderService` (issue #43) existir na
- *       `develop`, esta porta deve ser substituída por ela (mesmas operações, mesmos tipos).
- *       A adaptação para o serviço concreto fica fora do módulo `gui` (ver issue #75).
+ * @note Em produção, `OrderGatewayAdapter` (`src/presentation/QtViewFactory.cpp`) adapta esta
+ *       porta a `IServiceOrderService`, que já existe na `develop`. Manter a porta ou
+ *       substituí-la pela interface pública (mesmas operações, mesmos tipos) é decisão do grupo.
  */
 
 #pragma once

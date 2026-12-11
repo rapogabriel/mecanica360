@@ -4,8 +4,10 @@
  */
 
 #include "gui/OpenOrderScreen.h"
+#include "DeadlineInput.h"
 
 #include <QDoubleSpinBox>
+#include <QLocale>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -69,13 +71,18 @@ OpenOrderScreen::OpenOrderScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     diagnosis_ = new QPlainTextEdit(this);
     diagnosis_->setObjectName(QStringLiteral("diagnosisEdit"));
     diagnosis_->setPlaceholderText(QStringLiteral("Descreva o problema encontrado"));
-    diagnosis_->setFixedHeight(90);
+    diagnosis_->setMinimumHeight(85);
+    diagnosis_->setTabChangesFocus(true);
     form->addRow(QStringLiteral("Diagnóstico"), diagnosis_);
 
     labor_ = new QDoubleSpinBox(this);
     labor_->setObjectName(QStringLiteral("laborEdit"));
     labor_->setRange(0.0, 10000000.0);
     labor_->setDecimals(2);
+    labor_->setLocale(QLocale(QLocale::Portuguese, QLocale::Brazil));
+    labor_->setGroupSeparatorShown(true);
+    labor_->setKeyboardTracking(false);
+    labor_->setSingleStep(10.0);
     labor_->setPrefix(QStringLiteral("R$ "));
     form->addRow(QStringLiteral("Mão de obra estimada"), labor_);
 
@@ -83,7 +90,10 @@ OpenOrderScreen::OpenOrderScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     deadline_->setObjectName(QStringLiteral("deadlineEdit"));
     deadline_->setRange(0, 3650);
     deadline_->setSuffix(QStringLiteral(" dias"));
-    form->addRow(QStringLiteral("Prazo estimado"), deadline_);
+    deadline_->setKeyboardTracking(false);
+    auto* deadlineRow = new QHBoxLayout();
+    auto* deadlineUnit = configureDeadline(deadline_, deadlineRow, this);
+    form->addRow(QStringLiteral("Prazo estimado"), deadlineRow);
     root->addLayout(form);
 
     auto* partsTitle = new QLabel(QStringLiteral("Peças necessárias"), this);
@@ -98,7 +108,12 @@ OpenOrderScreen::OpenOrderScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     parts_->verticalHeader()->setVisible(false);
     parts_->setSelectionBehavior(QAbstractItemView::SelectRows);
     parts_->setSelectionMode(QAbstractItemView::SingleSelection);
-    parts_->setMinimumHeight(110);
+    parts_->setMinimumHeight(145);
+    parts_->verticalHeader()->setDefaultSectionSize(44);
+    parts_->setAlternatingRowColors(true);
+    parts_->setEditTriggers(QAbstractItemView::DoubleClicked |
+                            QAbstractItemView::EditKeyPressed |
+                            QAbstractItemView::AnyKeyPressed);
     root->addWidget(parts_, 1);
 
     auto* partButtons = new QHBoxLayout();
@@ -122,6 +137,19 @@ OpenOrderScreen::OpenOrderScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     actions->addWidget(submit);
     root->addLayout(actions);
 
+    setTabOrder(clientId_, plate_);
+    setTabOrder(plate_, model_);
+    setTabOrder(model_, year_);
+    setTabOrder(year_, diagnosis_);
+    setTabOrder(diagnosis_, labor_);
+    setTabOrder(labor_, deadline_);
+    setTabOrder(deadline_, deadlineUnit);
+    setTabOrder(deadlineUnit, addPart);
+    setTabOrder(addPart, parts_);
+    setTabOrder(parts_, removePart);
+    setTabOrder(removePart, clear);
+    setTabOrder(clear, submit);
+
     connect(addPart, &QPushButton::clicked, this, [this]() { addPartRow(); });
     connect(removePart, &QPushButton::clicked, this, [this]() { removeSelectedPart(); });
     connect(clear, &QPushButton::clicked, this, [this]() { clearForm(); });
@@ -139,7 +167,12 @@ void OpenOrderScreen::addPartRow(const QString& description, int quantity) {
     auto* quantityEdit = new QSpinBox(parts_);
     quantityEdit->setRange(0, 100000);
     quantityEdit->setValue(quantity);
+    quantityEdit->setKeyboardTracking(false);
     parts_->setCellWidget(row, 1, quantityEdit);
+    if (description.isEmpty()) {
+        parts_->setCurrentCell(row, 0);
+        parts_->editItem(parts_->item(row, 0));
+    }
 }
 
 void OpenOrderScreen::removeSelectedPart() {
@@ -158,6 +191,7 @@ void OpenOrderScreen::clearForm() {
     parts_->setRowCount(0);
     labor_->setValue(0.0);
     deadline_->setValue(0);
+    resetDeadlineUnit(this);
 }
 
 OpeningData OpenOrderScreen::collect() const {
@@ -177,7 +211,7 @@ OpeningData OpenOrderScreen::collect() const {
         data.parts.emplace_back(description.toStdString(), quantity);
     }
     data.labor = labor_->value();
-    data.deadline = deadline_->value();
+    data.deadline = deadlineInDays(deadline_, this);
     return data;
 }
 

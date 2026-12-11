@@ -6,6 +6,7 @@
 #include "gui/OrderListScreen.h"
 
 #include <utility>
+#include <QColor>
 
 #include <QAbstractItemView>
 #include <QHBoxLayout>
@@ -54,7 +55,15 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     table_->setHorizontalHeaderLabels({QStringLiteral("OS"), QStringLiteral("Placa"),
                                        QStringLiteral("Modelo"), QStringLiteral("Estado"),
                                        QStringLiteral("Prazo (dias)")});
-    table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    auto* header = table_->horizontalHeader();
+    header->setSectionResizeMode(QHeaderView::ResizeToContents);
+    header->setSectionResizeMode(2, QHeaderView::Interactive);
+    header->resizeSection(2, 145);
+    header->setSectionResizeMode(3, QHeaderView::Stretch);
+    header->setMinimumSectionSize(55);
+    table_->verticalHeader()->setDefaultSectionSize(44);
+    table_->setAlternatingRowColors(true);
+    table_->setWordWrap(true);
     table_->verticalHeader()->setVisible(false);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -117,8 +126,33 @@ void OrderListScreen::refresh() {
                         new QTableWidgetItem(QString::fromStdString(order.vehicle().plate())));
         table_->setItem(row, 2,
                         new QTableWidgetItem(QString::fromStdString(order.vehicle().model())));
-        table_->setItem(row, 3, new QTableWidgetItem(statusName(order.state())));
+        auto* stateItem = new QTableWidgetItem(statusName(order.state()));
+
+        switch (order.state()) {
+            case OrderStatus::PendingBudget:
+                stateItem->setForeground(QColor("#E9A23B"));
+                break;
+            case OrderStatus::PendingAcceptance:
+                stateItem->setForeground(QColor("#60A5FA"));
+                break;
+            case OrderStatus::RejectedLackOfStock:
+                stateItem->setForeground(QColor("#FF6B6F"));
+                break;
+        }
+
+        table_->setItem(row, 3, stateItem);
         table_->setItem(row, 4, new QTableWidgetItem(QString::number(order.deadline())));
+    }
+    for (int row = 0; row < table_->rowCount(); ++row) {
+        for (int col = 0; col < table_->columnCount(); ++col) {
+            auto* item = table_->item(row, col);
+            if (item != nullptr) {
+                item->setToolTip(item->text());
+                if (col == 0 || col == 4) {
+                    item->setTextAlignment(Qt::AlignCenter);
+                }
+            }
+        }
     }
     emptyLabel_->setVisible(orders_.empty());
 }

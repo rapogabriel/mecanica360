@@ -210,7 +210,7 @@ SCENARIO("Almoxarife envia o orçamento de uma OS", "[acceptance][gui][stockroom
             REQUIRE(budget != nullptr);
             require<QDoubleSpinBox>(budget, "partsValueEdit")->setValue(250.5);
             require<QSpinBox>(budget, "deadlineEdit")->setValue(5);
-            REQUIRE((require<QLabel>(budget, "totalLabel")->text() == QStringLiteral("R$ 350.50")));
+            REQUIRE((require<QLabel>(budget, "totalLabel")->text() == QStringLiteral("R$ 350,50")));
             require<QPushButton>(budget, "sendButton")->click();
 
             THEN("a OS passa a aguardar o aceite do cliente com o orçamento e o histórico") {

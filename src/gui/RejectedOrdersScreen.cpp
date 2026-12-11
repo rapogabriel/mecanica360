@@ -38,7 +38,15 @@ RejectedOrdersScreen::RejectedOrdersScreen(OrderGateway& gateway, ErrorPresenter
     table_->setHorizontalHeaderLabels({QStringLiteral("OS"), QStringLiteral("Placa"),
                                        QStringLiteral("Modelo"), QStringLiteral("Diagnóstico"),
                                        QStringLiteral("Mecânico (código)")});
-    table_->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    auto* header = table_->horizontalHeader();
+    header->setSectionResizeMode(QHeaderView::ResizeToContents);
+    header->setSectionResizeMode(2, QHeaderView::Interactive);
+    header->resizeSection(2, 145);
+    header->setSectionResizeMode(3, QHeaderView::Stretch);
+    header->setMinimumSectionSize(55);
+    table_->verticalHeader()->setDefaultSectionSize(44);
+    table_->setAlternatingRowColors(true);
+    table_->setWordWrap(true);
     table_->verticalHeader()->setVisible(false);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -97,6 +105,17 @@ void RejectedOrdersScreen::refresh() {
                         new QTableWidgetItem(QString::fromStdString(order.vehicle().model())));
         table_->setItem(row, 3, new QTableWidgetItem(QString::fromStdString(order.diagnosis())));
         table_->setItem(row, 4, new QTableWidgetItem(QString::number(order.mechanicId())));
+    }
+    for (int row = 0; row < table_->rowCount(); ++row) {
+        for (int col = 0; col < table_->columnCount(); ++col) {
+            auto* item = table_->item(row, col);
+            if (item != nullptr) {
+                item->setToolTip(item->text());
+                if (col == 0 || col == 4) {
+                    item->setTextAlignment(Qt::AlignCenter);
+                }
+            }
+        }
     }
     emptyLabel_->setVisible(orders_.empty());
 }
