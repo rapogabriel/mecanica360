@@ -1,6 +1,10 @@
 /**
  * @file test_gui_send_budget.cpp
- * @brief Testes da tela de envio de orçamento (offscreen, gateway dublê).
+ * @brief Testes unitários da tela de envio de orçamento (@ref mecanica360::gui::SendBudgetScreen)
+ * e dos utilitários de entrada de prazo (@c DeadlineInput.h).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * validam o pré-preenchimento e recálculo do total, envio de orçamento, tratamento de erros,
+ * cancelamento e conversão/limites de unidades de prazo.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -11,6 +15,7 @@
 #include <QSpinBox>
 #include <QString>
 
+#include "../../src/gui/DeadlineInput.h"
 #include "../GuiTestApp.h"
 #include "../OrderSamples.h"
 #include "../StubOrderGateway.h"
@@ -25,7 +30,13 @@ using mecanica360::gui::errorMessage;
 using mecanica360::gui::ErrorPresenter;
 using mecanica360::gui::SendBudgetScreen;
 
-TEST_CASE("Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total", "[gui][budget]") {
+/**
+ * @test Verifica o pré-preenchimento dos campos e a atualização dinâmica do valor total.
+ * @details Ao definir uma OS via @ref SendBudgetScreen::setOrder, confirma os valores iniciais de
+ * mão de obra, prazo e @c totalLabel, além do recálculo formatado (@c R$ 350,50) ao alterar o
+ * valor das peças em @c partsValueEdit.
+ */
+TEST_CASE("Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total", "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     ErrorPresenter errors(nullptr);
@@ -44,7 +55,13 @@ TEST_CASE("Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total", "
              QStringLiteral("R$ 350,50")));
 }
 
-TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[gui][budget]") {
+/**
+ * @test Valida o envio bem-sucedido do orçamento ao gateway e a emissão de @ref SendBudgetScreen::budgetSent.
+ * @details Preenche valor de peças e prazo, aciona @c sendButton e confirma que os dados de usuário,
+ * identificador da OS e @ref Budget chegam corretamente ao @ref StubOrderGateway e que o sinal
+ * @ref SendBudgetScreen::budgetSent emite o ID da OS.
+ */
+TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.sendBudgetResult = std::expected<void, OrderError>{};
@@ -70,7 +87,13 @@ TEST_CASE("Orcamento: envio chega ao servico e emite budgetSent", "[gui][budget]
     REQUIRE((sent == 5));
 }
 
-TEST_CASE("Orcamento: erro do servico e mostrado e nada e emitido", "[gui][budget]") {
+/**
+ * @test Valida o tratamento de erro genérico retornado pelo serviço durante o envio do orçamento.
+ * @details Quando @ref StubOrderGateway::sendBudgetResult retorna @ref OrderError::InvalidData,
+ * confirma que @ref ErrorPresenter::errorShown é emitido, @ref SendBudgetScreen::budgetSent não
+ * é disparado e a OS selecionada permanece ativa na tela.
+ */
+TEST_CASE("Orcamento: erro do servico e mostrado e nada e emitido", "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.sendBudgetResult = std::unexpected(OrderError::InvalidData);
@@ -92,7 +115,10 @@ TEST_CASE("Orcamento: erro do servico e mostrado e nada e emitido", "[gui][budge
     REQUIRE((screen.orderId() == 5));
 }
 
-TEST_CASE("Orcamento: sem OS escolhida o servico nao e chamado", "[gui][budget]") {
+/**
+ * @test Garante que o gateway não é chamado quando não há OS associada à tela.
+ */
+TEST_CASE("Orcamento: sem OS escolhida o servico nao e chamado", "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     ErrorPresenter errors(nullptr);
@@ -104,7 +130,10 @@ TEST_CASE("Orcamento: sem OS escolhida o servico nao e chamado", "[gui][budget]"
     REQUIRE((gateway.sendBudgetCalls == 0));
 }
 
-TEST_CASE("Orcamento: voltar emite cancelled", "[gui][budget]") {
+/**
+ * @test Verifica a emissão do sinal @ref SendBudgetScreen::cancelled ao acionar @c backButton.
+ */
+TEST_CASE("Orcamento: voltar emite cancelled", "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     ErrorPresenter errors(nullptr);
@@ -117,7 +146,12 @@ TEST_CASE("Orcamento: voltar emite cancelled", "[gui][budget]") {
     REQUIRE(cancelled);
 }
 
-TEST_CASE("Orcamento: OS nao encontrada no envio mostra a mensagem correta", "[gui][budget]") {
+/**
+ * @test Verifica a mensagem específica exibida quando o gateway retorna @ref OrderError::ServiceOrderNotFound.
+ * @details Confirma que o erro é apresentado exatamente uma vez com o texto de @ref errorMessage,
+ * que @ref SendBudgetScreen::budgetSent não é emitido e que @ref SendBudgetScreen::orderId é mantido.
+ */
+TEST_CASE("Orcamento: OS nao encontrada no envio mostra a mensagem correta", "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.sendBudgetResult = std::unexpected(OrderError::ServiceOrderNotFound);
@@ -146,7 +180,14 @@ TEST_CASE("Orcamento: OS nao encontrada no envio mostra a mensagem correta", "[g
     REQUIRE((screen.orderId() == 5));
 }
 
-TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico", "[gui][budget]") {
+/**
+ * @test Verifica que tentar enviar orçamento sem OS definida exibe erro de OS não encontrada localmente.
+ * @details Garante que @ref StubOrderGateway::sendBudgetCalls permanece zero, que @ref ErrorPresenter::errorShown
+ * é disparado uma vez com a mensagem de @ref OrderError::ServiceOrderNotFound e que @ref SendBudgetScreen::orderId
+ * permanece vazio.
+ */
+TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico",
+          "[unit][gui][budget]") {
     ensureApp();
     StubOrderGateway gateway;
     ErrorPresenter errors(nullptr);
@@ -172,10 +213,12 @@ TEST_CASE("Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chama
     REQUIRE_FALSE(screen.orderId().has_value());
 }
 
-
-#include "../../src/gui/DeadlineInput.h"
-
-TEST_CASE("Prazo: converte unidades para dias", "[gui][deadline]") {
+/**
+ * @test Valida a conversão de diferentes unidades de prazo (horas, dias, semanas, meses e anos) para dias.
+ * @details Configura o seletor via @ref mecanica360::gui::configureDeadline e testa os fatores
+ * de conversão em @ref mecanica360::gui::deadlineInDays, incluindo arredondamento de horas para dias.
+ */
+TEST_CASE("Prazo: converte unidades para dias", "[unit][gui][deadline]") {
     ensureApp();
 
     QWidget parent;
@@ -205,8 +248,13 @@ TEST_CASE("Prazo: converte unidades para dias", "[gui][deadline]") {
     check(365, 1, 365);
 }
 
-TEST_CASE("Prazo: respeita limites e restaura unidade",
-          "[gui][deadline]") {
+/**
+ * @test Verifica o ajuste dinâmico do limite máximo do @c QSpinBox e a restauração da unidade padrão.
+ * @details Seleciona a unidade de anos (fator 365), valida que o máximo do campo reduz para 10
+ * (totalizando 3650 dias) e confirma que @ref mecanica360::gui::resetDeadlineUnit restaura o fator
+ * para dias (1) e o limite máximo para 3650.
+ */
+TEST_CASE("Prazo: respeita limites e restaura unidade", "[unit][gui][deadline]") {
     ensureApp();
 
     QWidget parent;

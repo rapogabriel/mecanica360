@@ -1,3 +1,12 @@
+/**
+ * @file test_sqlite_repository.cpp
+ * @brief Testes de integração do repositório SQLite (@ref mecanica360::SqliteRepository).
+ * @details Validam a criação e reabertura de bancos em disco e em memória, persistência completa
+ * de @ref mecanica360::ServiceOrder (incluindo proteção contra SQL injection e caracteres especiais),
+ * filtros e ordenação, rollback transacional sob falhas injetadas por triggers, integridade
+ * referencial, versionamento de esquema e limite de sequência de identificadores.
+ */
+
 #include <catch2/catch_test_macros.hpp>
 #include <sqlite3.h>
 
@@ -12,7 +21,14 @@
 
 using namespace fx;
 
-TEST_CASE("SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente", "[sqlite]") {
+/**
+ * @test Verifica criação de arquivo de banco, reabertura de esquema existente e rejeição de caminhos inválidos.
+ * @details Confirma em tempo de compilação que @ref SqliteRepository não é copiável, cria um banco
+ * em diretório temporário, reabre o arquivo existente validando estado vazio e testa o lançamento
+ * de @c std::invalid_argument (caminho vazio) e @c std::runtime_error (diretório inexistente).
+ */
+TEST_CASE("SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente",
+          "[integration][sqlite]") {
     static_assert(!std::is_copy_constructible_v<SqliteRepository>);
     TemporaryDirectory dir;
     const auto db = dir.path / "orders.db";
@@ -27,7 +43,13 @@ TEST_CASE("SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existe
                     std::runtime_error);
 }
 
-TEST_CASE("SQLite preserva a ordem completa em dois ciclos de reabertura", "[sqlite]") {
+/**
+ * @test Valida a persistência integral de uma @ref ServiceOrder em múltiplos ciclos de abertura e fechamento.
+ * @details Insere uma ordem contendo acentos, aspas e tentativa de SQL injection, reabre o banco
+ * para verificar todos os campos, anexa orçamento e registra transição de estado, e reabre novamente
+ * para confirmar a persistência do orçamento, do histórico (incluindo timestamp) e do incremento de IDs.
+ */
+TEST_CASE("SQLite preserva a ordem completa em dois ciclos de reabertura", "[integration][sqlite]") {
     TemporaryDirectory dir;
     const auto db = (dir.path / "orders.db").string();
     auto data = validOpening(23);
@@ -92,7 +114,15 @@ TEST_CASE("SQLite preserva a ordem completa em dois ciclos de reabertura", "[sql
     }
 }
 
-TEST_CASE("SQLite filtra e ordena por ID, e rejeita atualizacao inexistente", "[sqlite]") {
+/**
+ * @test Verifica consultas filtradas, ordenação crescente por ID e erro ao atualizar ordem inexistente.
+ * @details Utiliza banco SQLite em memória (@c ":memory:") para validar @ref SqliteRepository::listAll,
+ * @ref SqliteRepository::listByCustomer, @ref SqliteRepository::listByMechanic,
+ * @ref SqliteRepository::listByState, buscas sem resultado e o lançamento de @c std::out_of_range
+ * ao chamar @ref SqliteRepository::update com ID inexistente.
+ */
+TEST_CASE("SQLite filtra e ordena por ID, e rejeita atualizacao inexistente",
+          "[integration][sqlite]") {
     SqliteRepository repo(":memory:");
     const int a = seed(repo, 10, 7);
     const int b = seed(repo, 10, 8, OrderStatus::RejectedLackOfStock);
@@ -111,7 +141,13 @@ TEST_CASE("SQLite filtra e ordena por ID, e rejeita atualizacao inexistente", "[
     CHECK(repo.listAll().size() == 3);
 }
 
-TEST_CASE("SQLite reverte ordem e dependentes quando uma gravacao falha", "[sqlite]") {
+/**
+ * @test Garante a atomicidade transacional (rollback) quando ocorre erro ao gravar tabelas dependentes.
+ * @details Injeta um trigger @c BEFORE INSERT em @c order_history que aborta a operação e confirma
+ * que tanto @ref SqliteRepository::update quanto @ref SqliteRepository::insert lançam
+ * @c std::runtime_error preservando intactos o estado, peças, orçamento e histórico anteriores.
+ */
+TEST_CASE("SQLite reverte ordem e dependentes quando uma gravacao falha", "[integration][sqlite]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "orders.db").string();
     SqliteRepository repo(path);
@@ -138,7 +174,14 @@ TEST_CASE("SQLite reverte ordem e dependentes quando uma gravacao falha", "[sqli
     CHECK(previous.history().empty());
 }
 
-TEST_CASE("SQLite aplica chaves estrangeiras na propria conexao de escrita", "[sqlite]") {
+/**
+ * @test Verifica que @c PRAGMA foreign_keys está ativo na conexão de escrita do repositório.
+ * @details Cria um trigger @c AFTER INSERT em @c orders tentando inserir uma peça órfã em
+ * @c order_parts e confirma que a violação de chave estrangeira lança @c std::runtime_error
+ * e reverte a inserção da ordem.
+ */
+TEST_CASE("SQLite aplica chaves estrangeiras na propria conexao de escrita",
+          "[integration][sqlite]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "orders.db").string();
     SqliteRepository repo(path);
@@ -154,7 +197,12 @@ TEST_CASE("SQLite aplica chaves estrangeiras na propria conexao de escrita", "[s
     CHECK(repo.listAll().empty());
 }
 
-TEST_CASE("SQLite rejeita esquema mais novo e conserva os registros", "[sqlite]") {
+/**
+ * @test Garante a rejeição de bancos com @c PRAGMA user_version superior ao suportado sem perda de dados.
+ * @details Eleva @c user_version para 2, confirma o lançamento de @c std::runtime_error na abertura
+ * e valida que, ao restaurar @c user_version para 1, os registros originais permanecem acessíveis.
+ */
+TEST_CASE("SQLite rejeita esquema mais novo e conserva os registros", "[integration][sqlite]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "orders.db").string();
     {
@@ -173,7 +221,13 @@ TEST_CASE("SQLite rejeita esquema mais novo e conserva os registros", "[sqlite]"
     CHECK(repo.findById(1).has_value());
 }
 
-TEST_CASE("SQLite reverte gravação ignorada por trigger", "[sqlite][audit]") {
+/**
+ * @test Garante rollback quando um trigger ignora silenciosamente (@c RAISE(IGNORE)) a inserção de peças.
+ * @details Verifica que o repositório detecta a contagem inesperada de linhas afetadas em @c order_parts,
+ * lança @c std::runtime_error em @ref SqliteRepository::update e @ref SqliteRepository::insert
+ * e preserva o estado anterior da ordem.
+ */
+TEST_CASE("SQLite reverte gravação ignorada por trigger", "[integration][sqlite][audit]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "orders.db").string();
     SqliteRepository repo(path);
@@ -197,7 +251,14 @@ TEST_CASE("SQLite reverte gravação ignorada por trigger", "[sqlite][audit]") {
     CHECK(previous.history().empty());
 }
 
-TEST_CASE("SQLite recusa banco sem versão com tabela homônima e o preserva", "[sqlite][audit]") {
+/**
+ * @test Garante que o repositório recusa inicializar sobre um banco externo sem versão com tabela homônima.
+ * @details Cria um banco com @c user_version = 0 contendo uma tabela @c order_parts própria,
+ * confirma que @ref SqliteRepository lança @c std::runtime_error e verifica que @c user_version,
+ * o conteúdo original de @c order_parts e a ausência da tabela @c orders permanecem inalterados.
+ */
+TEST_CASE("SQLite recusa banco sem versão com tabela homônima e o preserva",
+          "[integration][sqlite][audit]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "foreign.db").string();
     sqlite3* raw = nullptr;
@@ -220,7 +281,14 @@ TEST_CASE("SQLite recusa banco sem versão com tabela homônima e o preserva", "
     CHECK(sqlite3_column_int(query.get(), 2) == 0);
 }
 
-TEST_CASE("SQLite reverte atualização quando trigger mantém dependente removido", "[sqlite][audit]") {
+/**
+ * @test Garante rollback quando um trigger impede a remoção de registro dependente durante @ref SqliteRepository::update.
+ * @details Injeta um trigger @c BEFORE DELETE em @c order_budgets com @c RAISE(IGNORE), tenta
+ * atualizar uma OS removendo seu orçamento e confirma o lançamento de @c std::runtime_error
+ * mantendo o estado, cliente, orçamento e histórico originais.
+ */
+TEST_CASE("SQLite reverte atualização quando trigger mantém dependente removido",
+          "[integration][sqlite][audit]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "orders.db").string();
     SqliteRepository repo(path);
@@ -243,7 +311,13 @@ TEST_CASE("SQLite reverte atualização quando trigger mantém dependente removi
     CHECK(saved.history().size() == 1);
 }
 
-TEST_CASE("SQLite desfaz inserção que excederia o intervalo de IDs", "[sqlite][rollback]") {
+/**
+ * @test Garante rollback quando a geração de novo ID excederia @c std::numeric_limits<int>::max().
+ * @details Ajusta @c sqlite_sequence da tabela @c orders para o limite máximo de @c int, tenta
+ * inserir nova ordem e confirma o lançamento de @c std::runtime_error sem persistir o novo registro.
+ */
+TEST_CASE("SQLite desfaz inserção que excederia o intervalo de IDs",
+          "[integration][sqlite][rollback]") {
     TemporaryDirectory dir;
     const auto path = (dir.path / "orders.db").string();
     SqliteRepository repo(path);

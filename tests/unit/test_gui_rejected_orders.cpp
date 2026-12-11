@@ -1,6 +1,9 @@
 /**
  * @file test_gui_rejected_orders.cpp
- * @brief Testes da listagem de OS recusadas por falta de estoque (offscreen, gateway dublê).
+ * @brief Testes unitários da tela de OS recusadas por falta de estoque (@ref mecanica360::gui::RejectedOrdersScreen).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@ref StubOrderGateway),
+ * validam o carregamento das ordens recusadas para o gerente, o tratamento de erro de acesso para
+ * outros perfis e a emissão do sinal de solicitação de detalhes da OS selecionada.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -21,7 +24,12 @@ using namespace mecanica360;
 using mecanica360::gui::ErrorPresenter;
 using mecanica360::gui::RejectedOrdersScreen;
 
-TEST_CASE("Recusadas: o Gerente ve as ordens devolvidas pelo servico", "[gui][rejected]") {
+/**
+ * @test Verifica o preenchimento da tabela de OS recusadas para o perfil @ref Role::Manager.
+ * @details Aciona @ref RejectedOrdersScreen::refresh e confirma a chamada ao gateway, a contagem
+ * em @ref RejectedOrdersScreen::orderCount e os valores de identificador e placa em @c rejectedTable.
+ */
+TEST_CASE("Recusadas: o Gerente ve as ordens devolvidas pelo servico", "[unit][gui][rejected]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.rejectedListResult = StubOrderGateway::Orders{makeOrder(9, "DDD4D44")};
@@ -38,7 +46,13 @@ TEST_CASE("Recusadas: o Gerente ve as ordens devolvidas pelo servico", "[gui][re
     REQUIRE((table->item(0, 1)->text() == QStringLiteral("DDD4D44")));
 }
 
-TEST_CASE("Recusadas: outro perfil recebe o erro do servico", "[gui][rejected]") {
+/**
+ * @test Valida o tratamento de erro quando um perfil sem permissão tenta listar OS recusadas.
+ * @details Utiliza o retorno padrão de acesso negado de @ref StubOrderGateway com um usuário
+ * @ref Role::Mechanic, garantindo que @ref ErrorPresenter::errorShown é emitido e que
+ * @ref RejectedOrdersScreen::orderCount permanece zero.
+ */
+TEST_CASE("Recusadas: outro perfil recebe o erro do servico", "[unit][gui][rejected]") {
     ensureApp();
     StubOrderGateway gateway;  // padrao: acesso negado
     ErrorPresenter errors(nullptr);
@@ -54,7 +68,12 @@ TEST_CASE("Recusadas: outro perfil recebe o erro do servico", "[gui][rejected]")
     REQUIRE((screen.orderCount() == 0));
 }
 
-TEST_CASE("Recusadas: pedir detalhe emite a OS selecionada", "[gui][rejected]") {
+/**
+ * @test Verifica a emissão de @ref RejectedOrdersScreen::detailRequested para a OS selecionada.
+ * @details Seleciona a primeira linha em @c rejectedTable, aciona @c rejectedDetailButton e
+ * confirma que o sinal emite o identificador da OS correspondente.
+ */
+TEST_CASE("Recusadas: pedir detalhe emite a OS selecionada", "[unit][gui][rejected]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.rejectedListResult = StubOrderGateway::Orders{makeOrder(9, "DDD4D44")};
