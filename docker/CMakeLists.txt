@@ -132,6 +132,7 @@ if(BUILD_TESTING)
     add_test_suite(unit_tests unit)
     add_test_suite(funcional_tests funcional)
     add_test_suite(integration_tests integration)
+    target_include_directories(integration_tests PRIVATE "${PROJECT_ROOT}/src/dataAccess")
     target_link_libraries(integration_tests PRIVATE dataAccess data_implementations SQLite::SQLite3 Threads::Threads)
     target_link_libraries(funcional_tests PRIVATE dataAccess)
     target_include_directories(unit_tests PRIVATE "${PROJECT_ROOT}/src/dataAccess"
