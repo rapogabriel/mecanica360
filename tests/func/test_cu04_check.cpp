@@ -15,9 +15,9 @@ SCENARIO("CT-04.1 - Lista do gerente", "[func][cu04]") {
           "pendente, enviada e recusada") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int a = seed(service, 10, 7, OrderStatus::PendingBudget);
-        const int b = seed(service, 11, 8, OrderStatus::PendingAcceptance);
-        const int c = seed(service, 12, 9, OrderStatus::RejectedLackOfStock);
+        const int a = seed(context.repository(), 10, 7, OrderStatus::PendingBudget);
+        const int b = seed(context.repository(), 11, 8, OrderStatus::PendingAcceptance);
+        const int c = seed(context.repository(), 12, 9, OrderStatus::RejectedLackOfStock);
 
         WHEN("o gerente solicita a listagem geral") {
             auto r = service.checkSO(manager());
@@ -37,10 +37,10 @@ SCENARIO("CT-04.2 - Lista do cliente", "[func][cu04]") {
           "cliente") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int own1 = seed(service, 10, 7, OrderStatus::PendingBudget);
-        const int own2 = seed(service, 10, 8, OrderStatus::PendingAcceptance);
-        const int ownRejected = seed(service, 10, 7, OrderStatus::RejectedLackOfStock);
-        const int other = seed(service, 11, 7, OrderStatus::PendingBudget);
+        const int own1 = seed(context.repository(), 10, 7, OrderStatus::PendingBudget);
+        const int own2 = seed(context.repository(), 10, 8, OrderStatus::PendingAcceptance);
+        const int ownRejected = seed(context.repository(), 10, 7, OrderStatus::RejectedLackOfStock);
+        const int other = seed(context.repository(), 11, 7, OrderStatus::PendingBudget);
 
         WHEN("o cliente 10 solicita sua lista") {
             auto r = service.checkSO(customer(10));
@@ -64,10 +64,10 @@ SCENARIO("CT-04.3 - Lista do mecanico", "[func][cu04]") {
           "OS") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int a = seed(service, 10, 7, OrderStatus::PendingBudget);
-        const int b = seed(service, 11, 7, OrderStatus::PendingAcceptance);
-        const int c = seed(service, 12, 7, OrderStatus::RejectedLackOfStock);
-        seed(service, 10, 8, OrderStatus::PendingBudget);
+        const int a = seed(context.repository(), 10, 7, OrderStatus::PendingBudget);
+        const int b = seed(context.repository(), 11, 7, OrderStatus::PendingAcceptance);
+        const int c = seed(context.repository(), 12, 7, OrderStatus::RejectedLackOfStock);
+        seed(context.repository(), 10, 8, OrderStatus::PendingBudget);
 
         WHEN("o mecanico 7 solicita sua lista") {
             auto r = service.checkSO(mechanic(7));
@@ -86,7 +86,7 @@ SCENARIO("CT-04.4 - Almoxarife na lista geral", "[func][cu04]") {
     GIVEN("um almoxarife autenticado e ordens registradas") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        seed(service, 10, 7);
+        seed(context.repository(), 10, 7);
 
         WHEN("ele solicita a lista geral de acompanhamento") {
             auto r = service.checkSO(stockroom());
@@ -105,7 +105,7 @@ SCENARIO("CT-04.5 - Numero visivel", "[func][cu04]") {
     GIVEN("uma OS do cliente 10, nao recusada") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7, OrderStatus::PendingAcceptance);
+        const int id = seed(context.repository(), 10, 7, OrderStatus::PendingAcceptance);
 
         WHEN("o cliente 10 consulta seu numero") {
             auto r = service.checkSOById(customer(10), id);
@@ -129,8 +129,8 @@ SCENARIO("CT-04.6 - Numero nao visivel", "[func][cu04]") {
           "estoque") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int third = seed(service, 11, 7, OrderStatus::PendingBudget);
-        const int ownRejected = seed(service, 10, 7, OrderStatus::RejectedLackOfStock);
+        const int third = seed(context.repository(), 11, 7, OrderStatus::PendingBudget);
+        const int ownRejected = seed(context.repository(), 10, 7, OrderStatus::RejectedLackOfStock);
 
         WHEN("ele consulta cada numero em tentativas separadas") {
             auto r1 = service.checkSOById(customer(10), third);
@@ -152,7 +152,7 @@ SCENARIO("CT-04.7 - Numero inexistente", "[func][cu04]") {
     GIVEN("um gerente autenticado e nenhuma OS de numero 999") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        seed(service, 10, 7);
+        seed(context.repository(), 10, 7);
 
         WHEN("o gerente consulta o numero 999") {
             auto r = service.checkSOById(manager(), 999);
@@ -171,10 +171,10 @@ SCENARIO("CT-04.8 - Relacao de recusas", "[func][cu04]") {
     GIVEN("um gerente autenticado e ordens recusadas e em outros estados") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        seed(service, 10, 7, OrderStatus::PendingBudget);
-        seed(service, 10, 7, OrderStatus::PendingAcceptance);
-        const int r1 = seed(service, 10, 7, OrderStatus::RejectedLackOfStock);
-        const int r2 = seed(service, 11, 8, OrderStatus::RejectedLackOfStock);
+        seed(context.repository(), 10, 7, OrderStatus::PendingBudget);
+        seed(context.repository(), 10, 7, OrderStatus::PendingAcceptance);
+        const int r1 = seed(context.repository(), 10, 7, OrderStatus::RejectedLackOfStock);
+        const int r2 = seed(context.repository(), 11, 8, OrderStatus::RejectedLackOfStock);
 
         WHEN("o gerente solicita a lista especifica de recusas por estoque") {
             auto r = service.listRejectedDueLackOfStock(manager());
@@ -194,7 +194,7 @@ SCENARIO("CT-04.9 - Recusas sem permissao", "[func][cu04]") {
     GIVEN("um cliente autenticado") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        seed(service, 10, 7, OrderStatus::RejectedLackOfStock);
+        seed(context.repository(), 10, 7, OrderStatus::RejectedLackOfStock);
 
         WHEN("o cliente realiza a consulta especifica de ordens recusadas") {
             auto r = service.listRejectedDueLackOfStock(customer());
@@ -213,7 +213,7 @@ SCENARIO("CT-04.10 - Somente leitura", "[func][cu04]") {
     GIVEN("uma OS que ja possui estado, orcamento e historico previamente registrados") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int id = seed(service, 10, 7, OrderStatus::PendingAcceptance);
+        const int id = seed(context.repository(), 10, 7, OrderStatus::PendingAcceptance);
         const auto before = snapOf(service, id);
         const std::time_t instant = service.checkSOById(manager(), id)->history()[0].instant();
 
@@ -241,8 +241,8 @@ SCENARIO("CT-04.11 - Numero pelo almoxarife", "[func][cu04]") {
           "aceitacao") {
         FunctionalContext context(backend);
         auto& service = context.service();
-        const int pendingBudget = seed(service, 10, 7, OrderStatus::PendingBudget);
-        const int pendingAcceptance = seed(service, 10, 7, OrderStatus::PendingAcceptance);
+        const int pendingBudget = seed(context.repository(), 10, 7, OrderStatus::PendingBudget);
+        const int pendingAcceptance = seed(context.repository(), 10, 7, OrderStatus::PendingAcceptance);
 
         WHEN("o almoxarife tenta consultar cada identificador") {
             auto ok = service.checkSOById(stockroom(), pendingBudget);
