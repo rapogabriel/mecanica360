@@ -60,7 +60,11 @@ public:
         OrderGatewayAdapter gateway(service);
         const auto company = QString::fromStdString(settings.companyName);
         gui::MainWindow window(company);
-        window.setWindowTitle(company + QStringLiteral(" — ") + QString::fromStdString(settings.brand));
+        const auto brand = QString::fromStdString(settings.brand);
+        window.setWindowTitle(
+            company.compare(brand, Qt::CaseInsensitive) == 0
+                ? company
+                : company + QStringLiteral(" — ") + brand);
         window.setOrderGateway(&gateway);
         window.show();
         return QApplication::exec();

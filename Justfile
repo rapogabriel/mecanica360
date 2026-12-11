@@ -50,8 +50,8 @@ teste branch='all':
             LABELS="^(unit|func|integration|gui)$"
             ;;
         develop)
-            TARGETS=(tests_unit tests_func)
-            LABELS="^(unit|func)$"
+            TARGETS=(tests_unit tests_func tests_gui_ioc tests_gui_persistence app_gui)
+            LABELS="^(unit|func|gui)$"
             ;;
         staging)
             TARGETS=(tests_func tests_integration)
@@ -84,6 +84,16 @@ run *args:
 build:
   cmake -S docker/ -B {{build_dir}} -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
   cmake --build {{build_dir}} --target app
+
+# Constrói o cliente gráfico (alvo app_gui), separado do executável console.
+build-gui:
+  cmake -S docker/ -B {{build_dir}} -G Ninja
+  cmake --build {{build_dir}} --target app_gui
+
+# Executa o cliente gráfico. Ex.: just run-gui --sqlite oficina.db --company "Minha Oficina"
+[positional-arguments]
+run-gui *args:
+  ./{{build_dir}}/bin/app_gui "$@"
 
 # Gera as bibliotecas compartilhadas disponíveis ou o componente solicitado.
 build-dll component='components':

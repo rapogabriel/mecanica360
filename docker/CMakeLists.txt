@@ -25,6 +25,14 @@ configure_component(logicaNegocio)
 target_link_libraries(logicaNegocio PRIVATE Threads::Threads)
 
 option(M360_BUSINESS_ONLY "Build and test the business module without SQLite or Qt" OFF)
+set(M360_SERVICE_POLICY "default" CACHE STRING "Compile-time service policy: default or example")
+set_property(CACHE M360_SERVICE_POLICY PROPERTY STRINGS default example)
+if(NOT M360_SERVICE_POLICY STREQUAL "default" AND NOT M360_SERVICE_POLICY STREQUAL "example")
+    message(FATAL_ERROR "M360_SERVICE_POLICY must be 'default' or 'example'")
+endif()
+if(M360_SERVICE_POLICY STREQUAL "example")
+    target_compile_definitions(logicaNegocio PRIVATE M360_USE_EXAMPLE_POLICY)
+endif()
 if(M360_BUSINESS_ONLY)
     include(CTest)
     if(BUILD_TESTING)
@@ -64,7 +72,7 @@ if(GUI_SOURCES)
     file(GLOB GUI_HEADERS CONFIGURE_DEPENDS "${M360_GUI_SOURCE_ROOT}/include/gui/*.h"
                                              "${M360_GUI_SOURCE_ROOT}/src/gui/*.h")
     find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS})
+    add_library(gui_widgets OBJECT ${GUI_SOURCES} ${GUI_HEADERS} "${M360_GUI_SOURCE_ROOT}/src/gui/resources.qrc")
     configure_component(gui_widgets)
     target_include_directories(gui_widgets PUBLIC "${M360_GUI_SOURCE_ROOT}/include")
     set_target_properties(gui_widgets PROPERTIES
@@ -79,6 +87,13 @@ endif()
 
 add_executable(app "${PROJECT_ROOT}/src/main.cpp" "${PROJECT_ROOT}/src/presentation/Console.cpp")
 target_link_libraries(app PRIVATE dataAccess logicaNegocio)
+
+# Cliente gráfico (issue #85): usa só cabeçalhos públicos e as bibliotecas dinâmicas.
+# O executável console `app` acima permanece inalterado.
+if(TARGET gui)
+    add_executable(app_gui "${PROJECT_ROOT}/src/gui_client/main.cpp")
+    target_link_libraries(app_gui PRIVATE gui dataAccess logicaNegocio Qt6::Widgets)
+endif()
 
 include(CTest)
 if(BUILD_TESTING)
@@ -117,7 +132,18 @@ if(BUILD_TESTING)
                                                  Catch2::Catch2WithMain)
         catch_discover_tests(tests_gui_ioc PROPERTIES LABELS gui
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+        add_executable(tests_gui_persistence "${PROJECT_ROOT}/tests/gui_ioc/test_gui_persistence.cpp")
+        target_link_libraries(tests_gui_persistence PRIVATE gui dataAccess Qt6::Widgets
+                                                 Catch2::Catch2WithMain)
+        catch_discover_tests(tests_gui_persistence PROPERTIES LABELS gui
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+        add_dependencies(tests_integration tests_gui_persistence)
         add_dependencies(tests_integration tests_gui_ioc)
+        add_dependencies(tests_integration app_gui)
+        add_test(NAME "[gui] app grafico" COMMAND "${CMAKE_COMMAND}"
+            "-DAPP=$<TARGET_FILE:app_gui>" -P "${PROJECT_ROOT}/tests/integration/test_app_gui.cmake")
+        set_tests_properties("[gui] app grafico" PROPERTIES LABELS gui
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         set(gui_export_argument "-DGUI=$<TARGET_FILE:gui>")
     endif()
 

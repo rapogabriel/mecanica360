@@ -7,6 +7,7 @@
 
 #include <QComboBox>
 #include <QLabel>
+#include <QPixmap>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QSpinBox>
@@ -22,12 +23,13 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
     outer->addStretch(1);
 
     auto* box = new QWidget(this);
-    box->setFixedWidth(380);
+    box->setObjectName(QStringLiteral("loginCard"));
+    box->setFixedWidth(440);
     auto* form = new QVBoxLayout(box);
-    form->setContentsMargins(0, 0, 0, 0);
-    form->setSpacing(8);
+    form->setContentsMargins(30, 26, 30, 30);
+    form->setSpacing(10);
 
-    auto* title = new QLabel(QStringLiteral("Quem está usando o sistema?"), box);
+    auto* title = new QLabel(QStringLiteral("Identificação do usuário"), box);
     title->setObjectName(QStringLiteral("title"));
     auto* subtitle = new QLabel(QStringLiteral("Escolha o usuário e o perfil para continuar."), box);
     subtitle->setObjectName(QStringLiteral("subtitle"));
@@ -61,6 +63,19 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
         form->addWidget(hint);
     };
 
+    auto* logo = new QLabel(box);
+    logo->setObjectName(QStringLiteral("logo"));
+    logo->setAlignment(Qt::AlignCenter);
+    logo->setPixmap(QPixmap(QStringLiteral(":/mecanica360/logo.png"))
+        .scaled(300, 108, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+
+    title->setAlignment(Qt::AlignCenter);
+    title->setWordWrap(true);
+    subtitle->setAlignment(Qt::AlignCenter);
+    subtitle->setWordWrap(true);
+
+    form->addWidget(logo);
+    form->addSpacing(12);
     form->addWidget(title);
     form->addWidget(subtitle);
     form->addSpacing(8);
@@ -76,6 +91,10 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
 
     outer->addWidget(box, 0, Qt::AlignHCenter);
     outer->addStretch(2);
+
+    setTabOrder(idEdit_, nameEdit_);
+    setTabOrder(nameEdit_, roleCombo_);
+    setTabOrder(roleCombo_, confirmButton_);
 
     connect(confirmButton_, &QPushButton::clicked, this, &IdentificationScreen::confirm);
     connect(nameEdit_, &QLineEdit::returnPressed, this, &IdentificationScreen::confirm);

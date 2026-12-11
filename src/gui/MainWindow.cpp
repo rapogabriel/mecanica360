@@ -7,6 +7,7 @@
 
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QPixmap>
 #include <QListWidget>
 #include <QListWidgetItem>
 #include <QPushButton>
@@ -32,7 +33,7 @@ namespace mecanica360::gui {
 MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindow(parent) {
     setWindowTitle(companyName);
     setStyleSheet(theme::styleSheet());
-    resize(1000, 640);
+    resize(1180, 800);
 
     auto* central = new QWidget(this);
     auto* layout = new QHBoxLayout(central);
@@ -41,7 +42,7 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
 
     sidebar_ = new QWidget(central);
     sidebar_->setObjectName(QStringLiteral("sidebar"));
-    sidebar_->setFixedWidth(240);
+    sidebar_->setFixedWidth(280);
     auto* sideLayout = new QVBoxLayout(sidebar_);
     sideLayout->setContentsMargins(0, 16, 0, 16);
     sideLayout->setSpacing(0);
@@ -55,6 +56,8 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
 
     nav_ = new QListWidget(sidebar_);
     nav_->setObjectName(QStringLiteral("navigation"));
+    nav_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    nav_->setWordWrap(true);
 
     auto* buttonBox = new QWidget(sidebar_);
     auto* buttonLayout = new QHBoxLayout(buttonBox);
@@ -63,7 +66,20 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
     logoutButton->setObjectName(QStringLiteral("logoutButton"));
     buttonLayout->addWidget(logoutButton);
 
+    auto* logo = new QLabel(sidebar_);
+    logo->setObjectName(QStringLiteral("logo"));
+    logo->setAlignment(Qt::AlignCenter);
+    logo->setPixmap(QPixmap(QStringLiteral(":/mecanica360/logo.png"))
+        .scaled(200, 72, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+
+    sideLayout->addWidget(logo, 0, Qt::AlignHCenter);
+    sideLayout->addSpacing(16);
     sideLayout->addWidget(brand);
+    brand->setVisible(
+        companyName.compare(QStringLiteral("Mecânica360"),
+                            Qt::CaseInsensitive) != 0 &&
+        companyName.compare(QStringLiteral("Mecânica360 — Mecânica360"),
+                            Qt::CaseInsensitive) != 0);
     sideLayout->addWidget(userLabel_);
     sideLayout->addWidget(nav_, 1);
     sideLayout->addWidget(buttonBox);
@@ -102,6 +118,8 @@ void MainWindow::setCurrentUser(const User& user) {
         nav_->clear();
         for (Screen screen : menuFor(user.role())) {
             auto* item = new QListWidgetItem(screenTitle(screen));
+            item->setToolTip(screenTitle(screen));
+            item->setSizeHint(QSize(250, 56));
             item->setData(Qt::UserRole, static_cast<int>(screen));
             nav_->addItem(item);
         }
@@ -114,6 +132,9 @@ void MainWindow::logout() {
     user_.reset();
     if (openOrder_ != nullptr) {
         openOrder_->clearForm();  // não deixa dados do usuário anterior no formulário
+    }
+    if (orderList_ != nullptr) {
+        orderList_->clearSearch();  // idem para o campo "Número da OS"
     }
     {
         const QSignalBlocker blocker(nav_);

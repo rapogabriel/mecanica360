@@ -70,7 +70,14 @@ struct AcceptanceWorld {
     }
 };
 
-/// @brief Localiza um filho pelo nome do objeto e falha o teste (sem travar) se não existir.
+/**
+ * @brief Localiza um filho pelo nome do objeto e falha o teste (sem travar) se não existir.
+ *
+ * É chamada em quase todos os cenários; o grafo de chamadores (acima de `DOT_GRAPH_MAX_NODES`)
+ * não agrega informação e por isso é omitido.
+ *
+ * @hidecallergraph
+ */
 template <typename T>
 T* require(QObject* root, const char* objectName) {
     T* child = root->findChild<T*>(QString::fromLatin1(objectName));

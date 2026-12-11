@@ -47,7 +47,12 @@ OrderDetailScreen::OrderDetailScreen(OrderGateway& gateway, ErrorPresenter& erro
     history_->setHorizontalHeaderLabels({QStringLiteral("Data e hora"), QStringLiteral("De"),
                                          QStringLiteral("Para"),
                                          QStringLiteral("Responsável (código)")});
-    history_->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    history_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    history_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
+    history_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
+    history_->verticalHeader()->setDefaultSectionSize(48);
+    history_->setAlternatingRowColors(true);
+    history_->setWordWrap(true);
     history_->verticalHeader()->setVisible(false);
     history_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     history_->setSelectionMode(QAbstractItemView::NoSelection);
@@ -122,7 +127,7 @@ void OrderDetailScreen::display(const ServiceOrder& order) {
     } else {
         lines << QStringLiteral("Orçamento: ainda não enviado");
     }
-    text_->setText(lines.join(QLatin1Char('\n')));
+    text_->setText(lines.join(QStringLiteral("\n\n")));
 
     history_->setRowCount(0);
     for (const StatusHistory& entry : order.history()) {

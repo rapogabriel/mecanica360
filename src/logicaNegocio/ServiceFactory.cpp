@@ -7,6 +7,14 @@
 namespace mecanica360 {
 namespace {
 
+#if defined(M360_USE_EXAMPLE_POLICY)
+using BuiltServicePolicy = ExampleOpenAccessPolicy;
+#else
+using BuiltServicePolicy = DefaultServicePolicy;
+#endif
+
+static_assert(ServicePolicy<BuiltServicePolicy>);
+
 class ServiceFactory final : public IServiceFactory {
 public:
     explicit ServiceFactory(ServiceRules rules = {}) : rules_(std::move(rules)) {}
@@ -22,7 +30,10 @@ private:
 }  // namespace
 
 const IServiceFactory& defaultServiceFactory() {
-    static const ServiceFactory factory;
+    static const ServiceFactory factory([] {
+        auto policy = std::make_shared<const StaticServicePolicy<BuiltServicePolicy>>();
+        return ServiceRules{policy, policy, policy};
+    }());
     return factory;
 }
 
