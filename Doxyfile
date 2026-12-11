@@ -25,7 +25,7 @@ EXTRACT_PRIVATE        = YES
 #---------------------------------------------------------------------------
 # Inclua "src" para os .cpp (necessário para os grafos de chamada).
 # Se a pasta não existir, remova "src" daqui.
-INPUT                  = include src tests doc/IndiceDoxygen.dox \
+INPUT                  = include src test doc/IndiceDoxygen.dox \
                          doc/API.md doc/Arquitetura.md doc/Dependencias.md \
                          doc/Integracao.md doc/Historico.md doc/exemplos
 INPUT_ENCODING         = UTF-8

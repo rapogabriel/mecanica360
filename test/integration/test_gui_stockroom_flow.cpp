@@ -1,6 +1,11 @@
 /**
  * @file test_gui_stockroom_flow.cpp
- * @brief Fluxo da janela principal com as telas reais de Mecanico e Almoxarife (gateway duble).
+ * @brief Testes de integração do fluxo da janela principal (@c mecanica360::gui::MainWindow)
+ * com as telas reais de Mecânico e Almoxarife.
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
+ * validam o carregamento do formulário real de abertura de OS para o mecânico e o fluxo completo
+ * do almoxarife entre @c mecanica360::gui::Screen::PendingOrders e
+ * @c mecanica360::gui::Screen::SendBudget (envio com feedback e cancelamento).
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -21,7 +26,12 @@ using namespace mecanica360;
 using mecanica360::gui::MainWindow;
 using mecanica360::gui::Screen;
 
-TEST_CASE("Janela: com gateway o Mecanico recebe o formulario real", "[gui][flow]") {
+/**
+ * @test Verifica que a janela carrega o formulário real de abertura de OS para o perfil @c Role::Mechanic.
+ * @details Configura @c StubOrderGateway na janela, autentica um mecânico e confirma que a tela
+ * ativa é @c Screen::OpenOrder contendo o botão real @c submitButton.
+ */
+TEST_CASE("Janela: com gateway o Mecanico recebe o formulario real", "[integration][gui][flow]") {
     ensureApp();
     StubOrderGateway gateway;
     MainWindow window(QStringLiteral("Oficina Teste"));
@@ -33,7 +43,15 @@ TEST_CASE("Janela: com gateway o Mecanico recebe o formulario real", "[gui][flow
     REQUIRE(window.findChild<QPushButton*>(QStringLiteral("submitButton")) != nullptr);
 }
 
-TEST_CASE("Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar", "[gui][flow]") {
+/**
+ * @test Valida o fluxo completo do almoxarife: listar pendentes, enviar orçamento e retornar à lista.
+ * @details Autentica um @c Role::Stockroom, seleciona uma OS em @c ordersTable, navega para
+ * @c Screen::SendBudget e confirma o envio via @c sendButton. Verifica a chamada ao gateway,
+ * o retorno automático para @c Screen::PendingOrders, o recarregamento da lista e a mensagem
+ * de confirmação na barra de status.
+ */
+TEST_CASE("Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar",
+          "[integration][gui][flow]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.searchResult = StubOrderGateway::Orders{makeOrder(5, "AAA1A11")};
@@ -60,7 +78,12 @@ TEST_CASE("Janela: Almoxarife lista, abre o orcamento e volta a lista apos envia
              QStringLiteral("Orçamento da OS #5 enviado com sucesso.")));
 }
 
-TEST_CASE("Janela: voltar do orcamento retorna a lista de pendentes", "[gui][flow]") {
+/**
+ * @test Valida o cancelamento na tela de orçamento retornando à lista de OS pendentes sem enviar dados.
+ * @details Abre @c Screen::SendBudget a partir de uma OS selecionada, aciona @c backButton e
+ * confirma o retorno para @c Screen::PendingOrders com @c StubOrderGateway::sendBudgetCalls zerado.
+ */
+TEST_CASE("Janela: voltar do orcamento retorna a lista de pendentes", "[integration][gui][flow]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.searchResult = StubOrderGateway::Orders{makeOrder(5, "AAA1A11")};

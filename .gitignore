@@ -1,7 +1,6 @@
-bin/*.o
-bin/*.dll
-bin/*.so
-bin/app
+/build/
+/bin/*
+!/bin/.gitkeep
 doc/html
 doc/latex
 .cache

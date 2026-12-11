@@ -17,5 +17,5 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(BUILD_TESTING OFF)
 add_subdirectory("${PROJECT_ROOT}/docker" components EXCLUDE_FROM_ALL)
 
-add_executable(gui_preview main.cpp)
+add_executable(gui_preview preview.cpp)
 target_link_libraries(gui_preview PRIVATE gui_widgets)

@@ -3,7 +3,7 @@
 #include "FakeRepository.h"
 #include "IServiceOrderService.h"
 #include "IServiceFactory.h"
-#include "../../tests/Fixtures.h"
+#include "../Fixtures.h"
 
 using namespace fx;
 

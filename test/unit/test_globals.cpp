@@ -4,7 +4,7 @@
 
 #include "AppConfig.h"
 #include "ServiceRules.h"
-#include "../../tests/Fixtures.h"
+#include "../Fixtures.h"
 
 using namespace mecanica360;
 

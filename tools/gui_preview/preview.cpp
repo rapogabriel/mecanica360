@@ -1,5 +1,5 @@
 /**
- * @file main.cpp
+ * @file preview.cpp
  * @brief Pre-visualizacao da GUI com usuarios de DEMONSTRACAO (nao usa negocio nem dados reais).
  */
 

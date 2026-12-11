@@ -28,7 +28,6 @@ test-docker: docker-build
     docker run --rm \
         -v "{{justfile_directory()}}/include:/workspace/include:ro" \
         -v "{{justfile_directory()}}/src:/workspace/src:ro" \
-        -v "{{justfile_directory()}}/tests:/workspace/tests:ro" \
         -v "{{justfile_directory()}}/test:/workspace/test:ro" \
         -v "{{justfile_directory()}}/docker/CMakeLists.txt:/workspace/docker/CMakeLists.txt:ro" \
         -v {{build_vol}}:/workspace/build \
@@ -41,28 +40,47 @@ test-docker-clean:
 
 build_dir := "build"
 
-ci-build:
+teste branch='all':
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    case "{{branch}}" in
+        all)
+            TARGETS=(unit_tests funcional_tests integration_tests)
+            LABELS="^(unit|funcional|integration|gui)$"
+            ;;
+        develop)
+            TARGETS=(unit_tests funcional_tests integration_tests)
+            LABELS="^(unit|funcional|integration|gui)$"
+            ;;
+        staging)
+            TARGETS=(funcional_tests integration_tests)
+            LABELS="^(funcional|integration|gui)$"
+            ;;
+        main)
+            TARGETS=(integration_tests)
+            LABELS="^(integration|gui)$"
+            ;;
+        *)
+            echo "Branch '{{branch}}' nao mapeada; executando todas as suites."
+            TARGETS=(unit_tests funcional_tests integration_tests)
+            LABELS="^(unit|funcional|integration|gui)$"
+            ;;
+    esac
+
     cmake -S docker/ -B {{build_dir}} -G Ninja -DBUILD_TESTING=ON
-    cmake --build {{build_dir}} --parallel
-
-ci-test:
-    mkdir -p {{build_dir}}/reports/{unit,func,integration,gui_ioc,gui_persistence}
-    ctest --test-dir {{build_dir}} --output-on-failure
-
-teste: ci-build ci-test
-    @true
-
-doxygen:
-    doxygen Doxyfile
+    cmake --build {{build_dir}} --target "${TARGETS[@]}"
+    mkdir -p {{build_dir}}/reports/{unit,funcional,integration,gui}
+    ctest --test-dir {{build_dir}} -L "$LABELS" --output-on-failure
 
 # Cria as pastas
 start:
-  @mkdir -p bin doc include lib lib_backup src test test/func test/unit
+  @mkdir -p bin doc include lib lib_backup src test/unit test/funcional test/integration
 
 # Runner do executável montado pelo CMake.
 [positional-arguments]
 run *args:
-  ./{{build_dir}}/bin/app "$@"
+  ./bin/app "$@"
 
 build:
   cmake -S docker/ -B {{build_dir}} -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
@@ -76,12 +94,16 @@ build-gui:
 # Executa o cliente gráfico. Ex.: just run-gui --sqlite oficina.db --company "Minha Oficina"
 [positional-arguments]
 run-gui *args:
-  ./{{build_dir}}/bin/app_gui "$@"
+  ./bin/app_gui "$@"
 
 # Gera as bibliotecas compartilhadas disponíveis ou o componente solicitado.
 build-dll component='components':
   cmake -S docker/ -B {{build_dir}} -G Ninja
   cmake --build {{build_dir}} --target {{component}}
+
+# Gera as entradas usadas pelo clangd.
+bear:
+  just build
 
 clean:
   cmake --build {{build_dir}} --target clean

@@ -88,11 +88,11 @@ negócio e de Qt. As fontes de tela seguem idênticas à revisão oficial
 | Auditoria ELF | Visibilidade dos símbolos de negócio e dados verificada. | As três `.so` foram inspecionadas. `gui` e `dataAccess` dependem de `logicaNegocio`, com SQLite ligado apenas a `dataAccess`. |
 | Just por destino de CI | Receitas validadas localmente. | `develop` 128, `staging` 71 e `main` 32 casos aprovados localmente. |
 
-As evidências de persistência estão em `tests/unit/test_sqlite_repository.cpp`,
-`tests/unit/test_file_repository.cpp` e `tests/unit/test_fake_repository.cpp`.
+As evidências de persistência estão em `test/unit/test_sqlite_repository.cpp`,
+`test/unit/test_file_repository.cpp` e `test/unit/test_fake_repository.cpp`.
 A corrida é controlada pela barreira em `test_concurrent_transitions.cpp`.
 O comportamento e as extensões da API aparecem em `test_public_api.cpp`.
-O teste de IoC está em `tests/gui_ioc/`. O teste `check_exports.cmake`
+O teste de IoC está em `test/integration/gui_ioc/`. O teste `check_exports.cmake`
 inspeciona símbolos e dependências. A inspeção e as suítes Qt validadas
 são Linux. O pipeline GitLab e a build Windows não fizeram parte das
 execuções registradas.

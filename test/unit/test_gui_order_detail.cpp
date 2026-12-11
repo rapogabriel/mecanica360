@@ -1,6 +1,9 @@
 /**
  * @file test_gui_order_detail.cpp
- * @brief Testes do detalhe da OS e do histórico de estados (offscreen, gateway dublê).
+ * @brief Testes unitários da tela de detalhes da OS (@c mecanica360::gui::OrderDetailScreen).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
+ * validam a exibição de dados de uma OS com e sem orçamento, a tabela de histórico de transições,
+ * o tratamento de erros na busca e o sinal de retorno da tela.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -22,7 +25,13 @@ using namespace mecanica360;
 using mecanica360::gui::ErrorPresenter;
 using mecanica360::gui::OrderDetailScreen;
 
-TEST_CASE("Detalhe: OS sem orcamento mostra dados e historico vazio", "[gui][detail]") {
+/**
+ * @test Verifica a exibição de uma OS sem orçamento e sem histórico de transições.
+ * @details Aciona @c OrderDetailScreen::showOrder e confirma a chamada ao gateway, a atualização
+ * de @c OrderDetailScreen::orderId, a presença de placa, diagnóstico, estado inicial e indicação
+ * de orçamento ainda não enviado em @c detailText, além de @c historyTable vazia.
+ */
+TEST_CASE("Detalhe: OS sem orcamento mostra dados e historico vazio", "[unit][gui][detail]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.byIdResult = makeOrder(5, "AAA1A11");
@@ -43,7 +52,13 @@ TEST_CASE("Detalhe: OS sem orcamento mostra dados e historico vazio", "[gui][det
     REQUIRE((screen.findChild<QTableWidget*>(QStringLiteral("historyTable"))->rowCount() == 0));
 }
 
-TEST_CASE("Detalhe: OS com orcamento mostra total e historico de transicoes", "[gui][detail]") {
+/**
+ * @test Verifica a exibição do valor total do orçamento e do histórico de transições de estado.
+ * @details Configura uma @c ServiceOrder com orçamento anexado e uma transição para
+ * @c OrderStatus::PendingAcceptance, confirmando a formatação monetária (@c R$ 300,00),
+ * o estado atual em @c detailText e o preenchimento correto das colunas de @c historyTable.
+ */
+TEST_CASE("Detalhe: OS com orcamento mostra total e historico de transicoes", "[unit][gui][detail]") {
     ensureApp();
     ServiceOrder order = makeOrder(8, "CCC3C33");
     order.attachBudget(Budget(200.0, 100.0, 5));
@@ -66,7 +81,13 @@ TEST_CASE("Detalhe: OS com orcamento mostra total e historico de transicoes", "[
     REQUIRE((history->item(0, 3)->text() == QStringLiteral("3")));
 }
 
-TEST_CASE("Detalhe: erro do servico e mostrado e nada fica exibido", "[gui][detail]") {
+/**
+ * @test Valida o tratamento de erro retornado pelo gateway ao consultar uma OS.
+ * @details Quando @c StubOrderGateway::byIdResult retorna @c OrderError::ServiceOrderNotFound,
+ * garante que @c ErrorPresenter::errorShown é emitido, @c OrderDetailScreen::orderId permanece
+ * vazio e @c detailText não exibe dados residuais.
+ */
+TEST_CASE("Detalhe: erro do servico e mostrado e nada fica exibido", "[unit][gui][detail]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.byIdResult = std::unexpected(OrderError::ServiceOrderNotFound);
@@ -84,7 +105,10 @@ TEST_CASE("Detalhe: erro do servico e mostrado e nada fica exibido", "[gui][deta
     REQUIRE(screen.findChild<QLabel*>(QStringLiteral("detailText"))->text().isEmpty());
 }
 
-TEST_CASE("Detalhe: voltar emite backRequested", "[gui][detail]") {
+/**
+ * @test Verifica a emissão do sinal @c OrderDetailScreen::backRequested ao acionar o botão voltar.
+ */
+TEST_CASE("Detalhe: voltar emite backRequested", "[unit][gui][detail]") {
     ensureApp();
     StubOrderGateway gateway;
     ErrorPresenter errors(nullptr);

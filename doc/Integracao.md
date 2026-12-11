@@ -35,13 +35,13 @@ just teste all
 just test-docker
 
 # Console na árvore atual
-build/bin/app --help
+bin/app --help
 ```
 
 O CMake registra as suítes Catch2. A integração testa os controles Qt com
 plataforma `offscreen`. A aceitação oficial usa Catch2. O teste de IoC também
 usa `QTest::mouseClick`. Os filtros do CI localmente reproduzíveis são
-`just teste develop` (unitários e funcionais), `just teste staging`
+`just teste develop` (unitários, funcionais e integração), `just teste staging`
 (funcionais, integração e IoC Qt) e `just teste main` (integração e IoC Qt).
 Na árvore de trabalho, sem GUI, as receitas selecionam os casos disponíveis.
 
@@ -51,7 +51,7 @@ Execute em uma pasta temporária para evitar gravar em dados de trabalho.
 O caminho padrão é `mecanica360.db`, relativo ao diretório de execução.
 
 ```sh
-m360_app="$PWD/build/bin/app"
+m360_app="$PWD/bin/app"
 m360_demo="$(mktemp -d)"
 (
   cd "$m360_demo"
@@ -179,9 +179,9 @@ sem `--smoke` e sem a variável `QT_QPA_PLATFORM=offscreen`.
 | Issue | Arquivos a conhecer | Como integrar |
 | --- | --- | --- |
 | S6-E1-01 (#43) | `include/IServiceOrderService.h`, `include/ServiceOrderApi.h` | Use as oito assinaturas do [contrato](API.md). Implemente a interface em serviços próprios e forneça uma fábrica. Substitua construções de `ServiceOrderService` por `defaultServiceFactory().create(*repository)` onde o padrão servir. |
-| Repositórios externos e dublês (#54, #60) | `include/ServiceOrderRepository.h`, `include/IRepositoryFactory.h`, `tests/integration/test_concurrent_transitions.cpp` | Implemente `updateIfState` atomicamente e recompile. Faça `IRepositoryFactory::create(settings)` devolver seu backend e passe a fábrica como terceiro argumento de `runApplication`. Para usar memória ou SQLite, basta escolher `RepositoryKind`. |
-| GUI (#64–#72), adaptador #75 e testes #76–#77 | `include/gui/OrderGateway.h`, `src/presentation/QtViewFactory.cpp`, `tests/AcceptanceSupport.h` na integração | Reuse a porta da GUI. Trabalho visual fica nas telas. Lógica de casos de uso continua no serviço. Para escrita e leitura, o adaptador recebe o serviço e encaminha erros e resultados. Fixtures criam memória/serviço pelas fábricas. |
-| S10-E3-03 (#62) | `include/ServiceRules.h`, `include/IServiceFactory.h`, `tests/integration/test_public_api.cpp` | Implemente as regras desejadas e use `makeServiceFactory(rules)` como quarta dependência de `runApplication`. Validadores de entrada e política de acesso são extensões do serviço. A seleção da fábrica em execução e a escolha de políticas C++ em compilação são decisões distintas. |
+| Repositórios externos e dublês (#54, #60) | `include/ServiceOrderRepository.h`, `include/IRepositoryFactory.h`, `test/integration/test_concurrent_transitions.cpp` | Implemente `updateIfState` atomicamente e recompile. Faça `IRepositoryFactory::create(settings)` devolver seu backend e passe a fábrica como terceiro argumento de `runApplication`. Para usar memória ou SQLite, basta escolher `RepositoryKind`. |
+| GUI (#64–#72), adaptador #75 e testes #76–#77 | `include/gui/OrderGateway.h`, `src/presentation/QtViewFactory.cpp`, `test/AcceptanceSupport.h` na integração | Reuse a porta da GUI. Trabalho visual fica nas telas. Lógica de casos de uso continua no serviço. Para escrita e leitura, o adaptador recebe o serviço e encaminha erros e resultados. Fixtures criam memória/serviço pelas fábricas. |
+| S10-E3-03 (#62) | `include/ServiceRules.h`, `include/IServiceFactory.h`, `test/integration/test_public_api.cpp` | Implemente as regras desejadas e use `makeServiceFactory(rules)` como quarta dependência de `runApplication`. Validadores de entrada e política de acesso são extensões do serviço. A seleção da fábrica em execução e a escolha de políticas C++ em compilação são decisões distintas. |
 | S10-E3-08 | `src/main.cpp`, `include/Application.h`, `doc/exemplos/cliente_qt.cpp` | A composição convencional continua explícita. A futura aplicação cliente fornece configurações e fábricas. Para Qt, crie `QApplication` na thread gráfica e chame `runApplication(qtViewFactory(), settings)` antes do loop de eventos. |
 | S8-E2-01 e S8-E3-01 | `src/dataAccess/SqliteRepository.cpp`, `include/ServiceOrder.h`, `include/OpeningData.h` | O handle SQLite já preserva a posse e a conexão em `Body`. O template da equipe não aparece nas referências locais. Ao migrar os tipos de domínio, preserve cópias independentes, os contratos de serialização ainda públicos, IDs, orçamento e histórico. Reavalie os contratos que hoje retornam ordens por valor. |
 | S9-E3-01 | `SqliteOrderMapper` em `src/dataAccess/SqliteRepository.cpp` | Se Composite for adotado, desenhe uma migração de esquema versionada após definir a relação entre peças e itens. Uma representação relacional pode usar ordem, nó pai, posição e tipo, com validação de referências e ciclos. Preserve leitura e migração do esquema de versão 1. A implementação do Composite não está nas referências locais conferidas. |

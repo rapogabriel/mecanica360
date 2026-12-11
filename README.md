@@ -112,7 +112,7 @@ raiz da branch de trabalho.
 cmake -S docker -B build -G Ninja
 cmake --build build
 ctest --test-dir build --output-on-failure
-build/bin/app --help
+bin/app --help
 ```
 
 As regras do serviço são selecionadas na compilação com

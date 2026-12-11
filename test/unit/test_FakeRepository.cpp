@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 #include "FakeRepository.h"
-#include "../../tests/Fixtures.h"
+#include "../Fixtures.h"
 
 using namespace fx;
 

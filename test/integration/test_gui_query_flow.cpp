@@ -1,6 +1,9 @@
 /**
  * @file test_gui_query_flow.cpp
- * @brief Fluxo de consulta (lista, detalhe, recusadas) na janela principal com gateway dublê.
+ * @brief Testes de integração do fluxo de consulta na janela principal (@c mecanica360::gui::MainWindow).
+ * @details Executados sobre a plataforma Qt @c offscreen com gateway dublê (@c StubOrderGateway),
+ * validam a navegação integrada entre listagem geral, listagem de OS recusadas e tela de detalhes,
+ * além do bloqueio de acesso a telas não autorizadas pelo perfil ativo.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -20,7 +23,13 @@ using namespace mecanica360;
 using mecanica360::gui::MainWindow;
 using mecanica360::gui::Screen;
 
-TEST_CASE("Janela: lista, detalhe e volta para a lista", "[gui][flow]") {
+/**
+ * @test Valida o fluxo completo de navegação entre a lista de OS e a tela de detalhes.
+ * @details Autentica um @c Role::Customer, verifica o carregamento inicial de @c Screen::OrderList,
+ * seleciona uma OS para abrir @c Screen::OrderDetail (confirmando a consulta por ID no gateway)
+ * e aciona @c detailBackButton para retornar à lista, garantindo o recarregamento dos dados.
+ */
+TEST_CASE("Janela: lista, detalhe e volta para a lista", "[integration][gui][flow]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.checkResult = StubOrderGateway::Orders{makeOrder(5, "AAA1A11")};
@@ -46,7 +55,14 @@ TEST_CASE("Janela: lista, detalhe e volta para a lista", "[gui][flow]") {
     REQUIRE((gateway.checkCalls == 2));
 }
 
-TEST_CASE("Janela: Gerente abre o detalhe a partir das recusadas e volta a elas", "[gui][flow]") {
+/**
+ * @test Valida o fluxo do gerente ao abrir detalhes a partir das OS recusadas e retornar à origem.
+ * @details Autentica um @c Role::Manager, navega para @c Screen::RejectedOrders, abre
+ * @c Screen::OrderDetail para a OS selecionada em @c rejectedTable e confirma que o botão
+ * @c detailBackButton retorna exatamente para @c Screen::RejectedOrders.
+ */
+TEST_CASE("Janela: Gerente abre o detalhe a partir das recusadas e volta a elas",
+          "[integration][gui][flow]") {
     ensureApp();
     StubOrderGateway gateway;
     gateway.checkResult = StubOrderGateway::Orders{makeOrder(5, "AAA1A11")};
@@ -68,7 +84,13 @@ TEST_CASE("Janela: Gerente abre o detalhe a partir das recusadas e volta a elas"
     REQUIRE((window.currentScreen() == Screen::RejectedOrders));
 }
 
-TEST_CASE("Janela: perfil sem permissao nao alcanca as recusadas", "[gui][flow]") {
+/**
+ * @test Garante que um perfil sem permissão não acessa a tela de OS recusadas nem aciona o gateway.
+ * @details Autentica um @c Role::Mechanic, tenta abrir @c Screen::RejectedOrders via
+ * @c MainWindow::showScreen e verifica que nenhuma consulta de recusadas é feita e a tela
+ * permanece diferente de @c Screen::RejectedOrders.
+ */
+TEST_CASE("Janela: perfil sem permissao nao alcanca as recusadas", "[integration][gui][flow]") {
     ensureApp();
     StubOrderGateway gateway;
     MainWindow window(QStringLiteral("Oficina Teste"));
