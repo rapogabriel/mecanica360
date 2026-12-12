@@ -1,3 +1,8 @@
+/**
+ * @file RepositoryFactory.cpp
+ * @brief Seleciona memória ou SQLite e devolve a implementação pelo contrato de persistência.
+ */
+
 #include "IRepositoryFactory.h"
 
 #include <stdexcept>
@@ -9,7 +14,10 @@
 namespace mecanica360 {
 namespace {
 
+/// @brief Concentra a seleção do backend na biblioteca de acesso a dados.
 class RepositoryFactory final : public IRepositoryFactory {
+    /// @brief Valida as opções antes de criar uma instância independente de memória ou SQLite.
+    /// @return Propriedade exclusiva do repositório por sua interface.
     std::unique_ptr<ServiceOrderRepository> create(const ApplicationSettings& settings) const override {
         validateSettings(settings);
         switch (settings.repository) {
@@ -24,6 +32,7 @@ class RepositoryFactory final : public IRepositoryFactory {
 
 }  // namespace
 
+/// @brief Compartilha a fábrica sem compartilhar a instância de armazenamento criada.
 const IRepositoryFactory& defaultRepositoryFactory() {
     static const RepositoryFactory factory;
     return factory;

@@ -11,6 +11,7 @@ namespace mecanica360::gui {
 
 namespace {
 
+/// @brief Inclui destinos secundários alcançáveis pelo perfil mesmo fora do menu.
 std::vector<Screen> allowedScreens(Role role) {
     switch (role) {
         case Role::Mechanic:
@@ -27,6 +28,7 @@ std::vector<Screen> allowedScreens(Role role) {
 
 }  // namespace
 
+/// @brief Traduz o destino para o título usado na navegação.
 QString screenTitle(Screen screen) {
     switch (screen) {
         case Screen::Identification:
@@ -47,6 +49,7 @@ QString screenTitle(Screen screen) {
     return {};
 }
 
+/// @brief Apresenta o perfil em português na identificação da sessão.
 QString roleName(Role role) {
     switch (role) {
         case Role::Customer:
@@ -61,6 +64,7 @@ QString roleName(Role role) {
     return {};
 }
 
+/// @brief Ordena os pontos de entrada do perfil, com a tela inicial na primeira posição.
 std::vector<Screen> menuFor(Role role) {
     switch (role) {
         case Role::Mechanic:
@@ -75,6 +79,7 @@ std::vector<Screen> menuFor(Role role) {
     return {};
 }
 
+/// @brief Libera a identificação e restringe os demais destinos pelo mapa do perfil.
 bool isAllowed(Role role, Screen screen) {
     if (screen == Screen::Identification) {
         return true;

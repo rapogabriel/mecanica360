@@ -1,3 +1,8 @@
+/**
+ * @file Console.cpp
+ * @brief Interpreta argumentos e traduz resultados do serviço em texto e códigos de saída.
+ */
+
 #include "Console.h"
 
 #include <charconv>
@@ -12,6 +17,10 @@
 namespace mecanica360 {
 namespace {
 
+/// @brief Converte o argumento completo sem aceitar sufixos residuais.
+/// @tparam T Tipo numérico aceito por std::from_chars.
+/// @param text Argumento da linha de comando.
+/// @throws std::invalid_argument Se a conversão falhar ou restarem caracteres.
 template<class T>
 T number(std::string_view text) {
     T value{};
@@ -23,6 +32,7 @@ T number(std::string_view text) {
     return value;
 }
 
+/// @brief Mapeia o identificador textual do perfil e rejeita nomes desconhecidos.
 Role role(std::string_view name) {
     if (name == "mechanic") return Role::Mechanic;
     if (name == "customer") return Role::Customer;
@@ -31,6 +41,7 @@ Role role(std::string_view name) {
     throw std::invalid_argument("Perfil inválido");
 }
 
+/// @brief Produz o identificador estável do estado para a saída textual.
 std::string_view stateName(OrderStatus state) {
     switch (state) {
         case OrderStatus::PendingBudget: return "PendingBudget";
@@ -40,6 +51,7 @@ std::string_view stateName(OrderStatus state) {
     throw std::logic_error("Estado desconhecido");
 }
 
+/// @brief Escreve o erro de domínio em stderr e devolve o código de falha 1.
 int report(OrderError error) {
     switch (error) {
         case OrderError::AcessDenied: std::cerr << "AcessDenied"; break;
@@ -51,6 +63,7 @@ int report(OrderError error) {
     return 1;
 }
 
+/// @brief Resume chave, estado e diagnóstico, incluindo o total apenas quando há orçamento.
 void show(const ServiceOrder& order) {
     std::cout << order.id() << ' ' << stateName(order.state()) << ' ' << order.diagnosis();
     if (auto budget = order.budget()) std::cout << " | Orçamento: " << budget->total();
@@ -59,6 +72,7 @@ void show(const ServiceOrder& order) {
 
 }  // namespace
 
+/// @brief Apresenta a sintaxe das operações e opções de persistência.
 void printUsage() {
     std::cout << "app [--sqlite BANCO] COMANDO PERFIL USUARIO [ARGUMENTOS]\n"
                  "  open      CLIENTE PLACA MODELO ANO DIAGNOSTICO MAO_DE_OBRA PRAZO PECA QUANTIDADE [...]\n"
@@ -71,6 +85,9 @@ void printUsage() {
                  "Perfis: mechanic, stockroom, customer, manager\n";
 }
 
+/// @brief Converte os argumentos de cada comando em chamadas ao serviço público.
+/// @param service Serviço vinculado à persistência escolhida.
+/// @param args Comando e operandos após consumir as opções globais.
 int runConsole(IServiceOrderService& service, std::span<char* const> args) {
     if (args.size() < 3) throw std::invalid_argument("Informe comando, perfil e usuário");
     const std::string_view command = args[0];

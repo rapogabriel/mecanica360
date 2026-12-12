@@ -1,3 +1,8 @@
+/**
+ * @file AppConfig.h
+ * @brief Reúne a identidade visual e as opções de persistência em uma configuração compartilhada.
+ */
+
 #pragma once
 
 #include "ComponentExport.h"

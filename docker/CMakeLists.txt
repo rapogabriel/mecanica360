@@ -11,8 +11,20 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 cmake_path(GET CMAKE_CURRENT_SOURCE_DIR PARENT_PATH PROJECT_ROOT)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_ROOT}/bin")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${PROJECT_ROOT}/bin")
+set(M360_BIN_DIR "${PROJECT_ROOT}/bin" CACHE PATH "Component and executable output directory")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${M360_BIN_DIR}")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${M360_BIN_DIR}")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${M360_BIN_DIR}")
+
+option(M360_SANITIZERS "Enable AddressSanitizer, leak detection where supported, and UBSan" OFF)
+if(M360_SANITIZERS)
+    if(NOT CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$" OR MSVC OR WIN32)
+        message(FATAL_ERROR "M360_SANITIZERS requires GCC or Clang on a supported Unix platform")
+    endif()
+    add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=undefined
+                        -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address,undefined)
+endif()
 find_package(Threads REQUIRED)
 
 function(configure_component target)
@@ -42,6 +54,8 @@ if(M360_BUSINESS_ONLY)
         include(Catch)
         add_executable(unit_tests
             "${PROJECT_ROOT}/test/unit/test_app_config.cpp"
+            "${PROJECT_ROOT}/test/unit/test_HandleBody.cpp"
+            "${PROJECT_ROOT}/test/unit/test_ServiceItems.cpp"
             "${PROJECT_ROOT}/test/unit/test_User.cpp"
             "${PROJECT_ROOT}/test/unit/test_Vehicle.cpp"
             "${PROJECT_ROOT}/test/unit/test_NecessaryPart.cpp"
@@ -93,17 +107,22 @@ if(GUI_SOURCES)
     add_library(gui SHARED "${PROJECT_ROOT}/src/presentation/QtViewFactory.cpp")
     configure_component(gui)
     target_link_libraries(gui PUBLIC logicaNegocio PRIVATE gui_widgets)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        set(gui_exports "${CMAKE_CURRENT_SOURCE_DIR}/gui.exports")
+        target_link_options(gui PRIVATE "LINKER:--version-script=${gui_exports}")
+        set_property(TARGET gui APPEND PROPERTY LINK_DEPENDS "${gui_exports}")
+    endif()
     add_dependencies(components gui)
 endif()
 
-add_executable(app "${PROJECT_ROOT}/src/main.cpp" "${PROJECT_ROOT}/src/presentation/Console.cpp")
-target_link_libraries(app PRIVATE dataAccess logicaNegocio)
+foreach(console_target IN ITEMS app app_conventional)
+    add_executable(${console_target} "${PROJECT_ROOT}/src/presentation/ConsoleMain.cpp"
+                                     "${PROJECT_ROOT}/src/presentation/Console.cpp")
+    target_link_libraries(${console_target} PRIVATE dataAccess logicaNegocio)
+endforeach()
 
-# Cliente gráfico (issue #85): usa só cabeçalhos públicos e as bibliotecas dinâmicas.
-# O executável console `app` acima permanece inalterado.
 if(TARGET gui)
     add_executable(app_gui "${PROJECT_ROOT}/src/main.cpp")
-    target_compile_definitions(app_gui PRIVATE M360_GUI_CLIENT)
     target_link_libraries(app_gui PRIVATE gui dataAccess logicaNegocio Qt6::Widgets)
 endif()
 
@@ -113,25 +132,52 @@ if(BUILD_TESTING)
     include(Catch)
 
     function(add_test_suite target_name suite_name)
-        file(GLOB_RECURSE SUITE_SOURCES CONFIGURE_DEPENDS
-            "${PROJECT_ROOT}/test/${suite_name}/*.cpp")
-        if(NOT TARGET gui)
-            list(FILTER SUITE_SOURCES EXCLUDE REGEX "test_gui_.*\\.cpp$")
+        if(ARGN)
+            set(SUITE_SOURCES ${ARGN})
+        else()
+            file(GLOB_RECURSE SUITE_SOURCES CONFIGURE_DEPENDS
+                "${PROJECT_ROOT}/test/${suite_name}/*.cpp")
+            list(FILTER SUITE_SOURCES EXCLUDE REGEX "/test_(permissions|order_journeys|policy|gui_persistence)[.]cpp$")
         endif()
+        if(NOT TARGET gui)
+            list(FILTER SUITE_SOURCES EXCLUDE REGEX "/gui_widgets/|test_gui_.*\\.cpp$")
+        endif()
+        list(FILTER SUITE_SOURCES EXCLUDE REGEX "/gui_ioc/|/test_public_api[.]cpp$")
         add_executable(${target_name} ${SUITE_SOURCES})
         target_link_libraries(${target_name} PRIVATE logicaNegocio Catch2::Catch2WithMain)
         file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/reports/${suite_name}")
+        if(target_name STREQUAL "acceptance_api_tests")
+            set(suite_timeout TIMEOUT 25)
+        endif()
         catch_discover_tests(${target_name}
             TEST_PREFIX "[${target_name}] "
             REPORTER JUnit
             OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/${suite_name}"
             OUTPUT_SUFFIX .xml
-            PROPERTIES LABELS "${suite_name}" ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_NUMERIC=C")
+            PROPERTIES LABELS "${suite_name}" ${suite_timeout}
+                ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+                ENVIRONMENT_MODIFICATION "LC_NUMERIC=set:C")
     endfunction()
 
     add_test_suite(unit_tests unit)
     add_test_suite(funcional_tests funcional)
     add_test_suite(integration_tests integration)
+
+    # As jornadas e permissões continuam obrigatórias nas branches de entrega.
+    add_test_suite(policy_tests unit "${PROJECT_ROOT}/test/unit/test_policy.cpp")
+    add_test_suite(workflow_tests funcional
+        "${PROJECT_ROOT}/test/funcional/test_permissions.cpp"
+        "${PROJECT_ROOT}/test/funcional/test_order_journeys.cpp")
+    target_link_libraries(workflow_tests PRIVATE dataAccess)
+    add_dependencies(unit_tests policy_tests)
+    add_dependencies(funcional_tests workflow_tests)
+    add_executable(public_api_tests "${PROJECT_ROOT}/test/integration/test_public_api.cpp")
+    target_link_libraries(public_api_tests PRIVATE dataAccess logicaNegocio Catch2::Catch2WithMain)
+    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/reports/integration")
+    catch_discover_tests(public_api_tests TEST_PREFIX "[integration_tests]"
+        REPORTER JUnit OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/integration" OUTPUT_SUFFIX .xml
+        PROPERTIES LABELS integration)
+    add_dependencies(integration_tests public_api_tests)
     target_include_directories(integration_tests PRIVATE "${PROJECT_ROOT}/src/dataAccess")
     target_link_libraries(integration_tests PRIVATE dataAccess data_implementations SQLite::SQLite3 Threads::Threads)
     target_link_libraries(funcional_tests PRIVATE dataAccess)
@@ -142,12 +188,37 @@ if(BUILD_TESTING)
     if(TARGET gui)
         find_package(Qt6 REQUIRED COMPONENTS Test)
         target_link_libraries(unit_tests PRIVATE gui_widgets Qt6::Widgets Qt6::Test)
-        target_link_libraries(funcional_tests PRIVATE gui_widgets Qt6::Widgets Qt6::Test)
         target_link_libraries(integration_tests PRIVATE gui gui_widgets Qt6::Widgets Qt6::Test)
-        add_dependencies(integration_tests app_gui)
+        add_test_suite(acceptance_tests acceptance)
+        target_link_libraries(acceptance_tests PRIVATE dataAccess gui_widgets Qt6::Widgets Qt6::Test)
+        # As jornadas pela IoC só enxergam as bibliotecas públicas.
+        add_test_suite(acceptance_api_tests acceptance
+            "${PROJECT_ROOT}/test/acceptance/test_gui_persistence.cpp")
+        target_link_libraries(acceptance_api_tests PRIVATE gui dataAccess Qt6::Widgets Qt6::Test)
+        add_dependencies(acceptance_tests acceptance_api_tests)
+        foreach(test_target IN ITEMS unit_tests integration_tests acceptance_tests acceptance_api_tests)
+            target_sources(${test_target} PRIVATE "${PROJECT_ROOT}/test/GuiTestLifecycle.cpp")
+        endforeach()
+
+        add_executable(gui_api_tests
+            "${PROJECT_ROOT}/test/integration/gui_ioc/test_gui_ioc.cpp"
+            "${PROJECT_ROOT}/test/integration/gui_ioc/test_gui_backends.cpp"
+            "${PROJECT_ROOT}/test/GuiTestLifecycle.cpp")
+        target_link_libraries(gui_api_tests PRIVATE gui dataAccess Qt6::Widgets Qt6::Test
+                                                   Catch2::Catch2WithMain)
+        catch_discover_tests(gui_api_tests TEST_PREFIX "[integration_tests]"
+            REPORTER JUnit OUTPUT_DIR "${CMAKE_BINARY_DIR}/reports/integration" OUTPUT_SUFFIX .xml
+            PROPERTIES LABELS integration TIMEOUT 25 ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+                ENVIRONMENT_MODIFICATION "LC_NUMERIC=set:C")
+        add_dependencies(integration_tests app_gui gui_api_tests)
+        add_test(NAME "[gui] SQLite após reinício da GUI" COMMAND "${CMAKE_COMMAND}"
+            "-DTEST_APP=$<TARGET_FILE:acceptance_api_tests>"
+            -P "${PROJECT_ROOT}/test/acceptance/test_gui_restart.cmake")
+        set_tests_properties("[gui] SQLite após reinício da GUI" PROPERTIES LABELS acceptance
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_NUMERIC=C" TIMEOUT 45)
         add_test(NAME "[gui] app grafico" COMMAND "${CMAKE_COMMAND}"
             "-DAPP=$<TARGET_FILE:app_gui>" -P "${PROJECT_ROOT}/test/integration/test_app_gui.cmake")
-        set_tests_properties("[gui] app grafico" PROPERTIES LABELS gui
+        set_tests_properties("[gui] app grafico" PROPERTIES LABELS integration
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         set(gui_export_argument "-DGUI=$<TARGET_FILE:gui>")
     endif()
@@ -165,8 +236,11 @@ if(BUILD_TESTING)
         set_tests_properties("[integration] símbolos públicos" PROPERTIES LABELS integration)
     endif()
 
-    add_dependencies(integration_tests app)
+    add_dependencies(integration_tests app app_conventional)
     add_test(NAME "[integration] app convencional" COMMAND "${CMAKE_COMMAND}"
-        "-DAPP=$<TARGET_FILE:app>" -P "${PROJECT_ROOT}/test/integration/test_app.cmake")
+        "-DAPP=$<TARGET_FILE:app_conventional>" -P "${PROJECT_ROOT}/test/integration/test_app.cmake")
     set_tests_properties("[integration] app convencional" PROPERTIES LABELS integration)
+    add_test(NAME "[integration] CLI compatível da develop" COMMAND "${CMAKE_COMMAND}"
+        "-DAPP=$<TARGET_FILE:app>" -P "${PROJECT_ROOT}/test/integration/test_app.cmake")
+    set_tests_properties("[integration] CLI compatível da develop" PROPERTIES LABELS integration)
 endif()

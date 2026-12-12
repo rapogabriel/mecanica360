@@ -21,13 +21,21 @@ namespace mecanica360 {
  */
 class FakeRepository : public ServiceOrderRepository {
 public:
+    /// @brief Persiste a ordem e devolve a chave gerada.
     int insert(ServiceOrder order) override;
+    /// @brief Substitui o agregado identificado pela chave recebida.
     void update(const ServiceOrder& order) override;
+    /// @brief Substitui a ordem somente se o estado persistido ainda coincidir.
     bool updateIfState(const ServiceOrder& order, OrderStatus expected) override;
+    /// @brief Obtém uma cópia opcional sem expor referências internas.
     std::optional<ServiceOrder> findById(int id) const override;
+    /// @brief Seleciona por etapa do ciclo de vida.
     std::vector<ServiceOrder> listByState(OrderStatus status) const override;
+    /// @brief Filtra pelo vínculo com o cliente.
     std::vector<ServiceOrder> listByCustomer(int clientId) const override;
+    /// @brief Filtra pelo autor da abertura.
     std::vector<ServiceOrder> listByMechanic(int mechanicId) const override;
+    /// @brief Obtém as ordens sem filtro de perfil.
     std::vector<ServiceOrder> listAll() const override;
 
 private:

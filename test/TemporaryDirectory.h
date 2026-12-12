@@ -1,3 +1,8 @@
+/**
+ * @file TemporaryDirectory.h
+ * @brief Isola os arquivos de cada cenário em um diretório de duração limitada.
+ */
+
 #pragma once
 
 #include <cstdlib>

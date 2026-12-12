@@ -1,3 +1,8 @@
+/**
+ * @file GuiViewFactory.h
+ * @brief Exporta a fábrica Qt sem exigir que clientes conheçam as telas concretas.
+ */
+
 #pragma once
 
 #include "ComponentExport.h"

@@ -87,8 +87,7 @@ Cada perfil possui responsabilidades e permissões específicas.
 O núcleo implementa abertura de ordem de serviço, orçamento, recusa por falta
 de estoque e acompanhamento. O console reconhece os perfis `mechanic`,
 `stockroom`, `customer` e `manager`. O código está organizado em
-`logicaNegocio`, `dataAccess` e apresentação. A GUI Qt oficial está no worktree
-de integração. Veja [arquitetura, padrões e persistência](doc/Arquitetura.md).
+`logicaNegocio`, `dataAccess` e apresentação. A GUI Qt oficial está em `src/gui`. Veja [arquitetura, padrões e persistência](doc/Arquitetura.md).
 
 ## 🤝 Colaboração entre grupos — BCC322
 
@@ -105,7 +104,7 @@ Essa colaboração envolve o alinhamento de responsabilidades, requisitos, entre
 
 ## Compilação rápida
 
-Com C++23, CMake 3.25+, Ninja, SQLite 3.37+ e Catch2 3 disponíveis, execute na
+Com C++23, CMake 3.25+, Ninja, SQLite 3.37+, Qt 6 e Catch2 3 disponíveis, execute na
 raiz da branch de trabalho.
 
 ```sh
@@ -113,29 +112,40 @@ cmake -S docker -B build -G Ninja
 cmake --build build
 ctest --test-dir build --output-on-failure
 bin/app --help
+bin/app_gui --help
 ```
 
-As regras do serviço são selecionadas na compilação com
-`-DM360_SERVICE_POLICY=default` (padrão) ou
-`-DM360_SERVICE_POLICY=example`. A política padrão preserva permissões por
-perfil e validação atual. A política `example` permite acesso e aceita os
-dados sem validação, apenas para demonstrar como um cliente pode substituir
-as regras; não a use como configuração de produção. O contrato
-`ServicePolicy` em `include/ServiceRules.h` define os quatro métodos exigidos
-para uma política própria. A seleção vale para a biblioteca `logicaNegocio`,
-portanto reconfigure e recompile-a ao trocar a opção:
+A aplicação gráfica é `bin/app_gui`. Para abrir um banco existente, use
+`just run-gui --sqlite oficina.db`. A opção `--memory` é útil em demonstrações
+com dados descartáveis. O console da develop continua disponível como
+`bin/app`. O exemplo de composição convencional também é gerado em
+`bin/app_conventional`, com atalhos `just build-console` e `just run-console`.
+
+### Testes
+
+As [quatro suítes](doc/Testes.md) ficam em `test/`. Para compilar e executar
+somente as jornadas de aceitação com Qt offscreen e SQLite, rode
+`just teste acceptance`. O relatório consolidado fica em
+`build/reports/acceptance.xml`. A sequência equivalente sem Just é
 
 ```sh
-cmake -S docker -B build-cliente -G Ninja -DM360_SERVICE_POLICY=example
-cmake --build build-cliente --target app
+cmake -S docker -B build -G Ninja -DBUILD_TESTING=ON
+cmake --build build --target acceptance_tests
+ctest --test-dir build -L '^acceptance$' --output-on-failure --no-tests=error --output-junit reports/acceptance.xml
 ```
 
-O console usa SQLite e cria `mecanica360.db` no diretório de execução.
-Para trocar o caminho, adicione `--sqlite CAMINHO` antes do comando.
-Clientes C++ também podem selecionar o backend em memória.
-O `FileRepository` foi aposentado após a definição acadêmica de usar um
-banco de dados. A integração com a GUI exige Qt6. Consulte os comandos
-completos, inclusive para Just, Docker, Doxygen e sanitizers, no guia abaixo.
+Para validar as suítes Catch2 e QTest, execute `just teste all` ou
+`just test-docker`. Os sanitizers podem ser ativados em uma compilação
+separada com `just test-sanitizers` ou `just test-docker-sanitizers`.
+
+### Clientes externos
+
+A API pública permite montar clientes externos com as bibliotecas
+`dataAccess`, `logicaNegocio` e `gui`. O exemplo Qt seleciona uma política
+de autorização e visibilidade por tipo no próprio cliente. A API também aceita implementações de regras
+injetadas em execução, sem alterar as transições de estado. Para ativar a
+política alternativa na compilação da biblioteca, use
+`-DM360_SERVICE_POLICY=example` em um build dedicado de demonstração.
 
 ## Documentação técnica
 
@@ -145,6 +155,7 @@ completos, inclusive para Just, Docker, Doxygen e sanitizers, no guia abaixo.
 | [Dependências](doc/Dependencias.md) | Versões mínimas e verificadas, pacotes Ubuntu e diferenças no Docker e no CI. |
 | [Arquitetura e persistência](doc/Arquitetura.md) | Dependências entre módulos, padrões, seleção do backend, esquema SQLite e concorrência. |
 | [Guia de integração](doc/Integracao.md) | Build por branch, exemplos compiláveis e pontos de integração para as issues da equipe. |
+| [Requisitos e rastreabilidade](doc/Requisitos.md) | Critérios acadêmicos, casos de uso, cobertura e aceites. |
 | [Histórico e evidências](doc/Historico.md) | As dez issues, commits, arquivos e resultados verificados. |
 
 O documento acadêmico **ERS-M360-1.4.1 — Especificação de Requisitos**,
@@ -163,3 +174,9 @@ Projeto desenvolvido por estudantes de Ciência da Computação da **Universidad
 ---
 
 *Mecânica360 — organização, acompanhamento e informação para uma gestão mais eficiente de oficinas mecânicas.*
+
+## Interface em janelas pequenas
+
+Na abertura da ordem, o formulário rola acima dos botões Limpar e Abrir ordem de serviço.
+Consulte o [guia de teclado](include/gui/GuiaUsuario.md), a [revisão de usabilidade](doc/Usabilidade.md)
+e as [capturas offscreen](docs/evidencias/usabilidade/).

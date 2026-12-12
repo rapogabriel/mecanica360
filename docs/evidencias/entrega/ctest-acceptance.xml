@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="27"
+	failures="0"
+	disabled="0"
+	skipped="0"
+
+	time="2"
+	timestamp="2026-12-11T22:35:10"
+	>
+	<testcase name="[acceptance_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra" classname="[acceptance_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra" time="0.074307" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id" classname="[acceptance_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id" time="0.130534" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id" classname="[acceptance_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id" time="0.0945395" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço" classname="[acceptance_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço" time="0.165852" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI" classname="[acceptance_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI" time="0.0627987" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife lista as OS pendentes de orçamento" classname="[acceptance_tests]Scenario: Almoxarife lista as OS pendentes de orçamento" time="0.0612923" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife envia o orçamento de uma OS" classname="[acceptance_tests]Scenario: Almoxarife envia o orçamento de uma OS" time="0.0886881" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife recusa uma OS por falta de estoque" classname="[acceptance_tests]Scenario: Almoxarife recusa uma OS por falta de estoque" time="0.0373859" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas" classname="[acceptance_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas" time="0.0393686" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Mecânico consulta apenas as OS que ele abriu" classname="[acceptance_tests]Scenario: Mecânico consulta apenas as OS que ele abriu" time="0.0438641" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma" classname="[acceptance_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma" time="0.0494651" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" classname="[acceptance_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" time="0.0633727" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" classname="[acceptance_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" time="0.0502491" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" classname="[acceptance_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" time="0.0936089" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Perfis não alcançam telas de outros perfis" classname="[acceptance_tests]Scenario: Perfis não alcançam telas de outros perfis" time="0.0722239" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" classname="[acceptance_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" time="0.0573408" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" classname="[acceptance_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" time="0.0345358" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" classname="[acceptance_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" time="0.0539183" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife" classname="[acceptance_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife" time="0.101639" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" classname="[acceptance_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" time="0.092188" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista" classname="[acceptance_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista" time="0.0854124" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada" classname="[acceptance_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada" time="0.0970647" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" classname="[acceptance_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" time="0.0745453" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_api_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" classname="[acceptance_api_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" time="0.0678069" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_api_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis" classname="[acceptance_api_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis" time="0.102952" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_api_tests]Scenario: GUI SQLite recusa OS somente após confirmação" classname="[acceptance_api_tests]Scenario: GUI SQLite recusa OS somente após confirmação" time="0.0751444" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[gui] SQLite após reinício da GUI" classname="[gui] SQLite após reinício da GUI" time="0.119788" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>-- write: Filters: [restart-write]
+Randomness seeded to: 2441372165
+===============================================================================
+All tests passed (31 assertions in 1 test case)
+
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+
+-- read: Filters: [restart-read]
+Randomness seeded to: 593277173
+===============================================================================
+All tests passed (17 assertions in 1 test case)
+
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+
+</system-out>
+	</testcase>
+</testsuite>

@@ -7,6 +7,7 @@
 
 namespace mecanica360::gui {
 
+/// @brief Mapeia os erros do serviço para mensagens em português.
 QString errorMessage(OrderError error) {
     switch (error) {
         case OrderError::AcessDenied:

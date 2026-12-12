@@ -1,11 +1,12 @@
 /**
  * @file ServiceOrder.h
- * @brief Definição da classe mecanica360::ServiceOrder.
+ * @brief Representa a ordem de serviço e controla orçamento, transições e histórico.
  */
 
 #pragma once
 
 #include "ComponentExport.h"
+#include "HandleBody.h"
 
 #include <optional>
 #include <string>
@@ -42,14 +43,14 @@ public:
      * @param[in] mechanicId Identificador do mecânico responsável pela execução.
      */
     ServiceOrder(const OpeningData& data, int mechanicId);
-    /// @name Forma canônica: cópias independentes e movimentação por membro.
+    /// @name Forma canônica: cópias independentes. A origem movida se comporta como ordem vazia.
     /// @{
-    ServiceOrder() = default;
-    ServiceOrder(const ServiceOrder&) = default;
-    ServiceOrder& operator=(const ServiceOrder&) = default;
-    ServiceOrder(ServiceOrder&&) noexcept = default;
-    ServiceOrder& operator=(ServiceOrder&&) noexcept = default;
-    ~ServiceOrder() override = default;
+    ServiceOrder();
+    ServiceOrder(const ServiceOrder&);
+    ServiceOrder& operator=(const ServiceOrder&);
+    ServiceOrder(ServiceOrder&&) noexcept;
+    ServiceOrder& operator=(ServiceOrder&&) noexcept;
+    ~ServiceOrder() override;
     /// @}
     /// @brief Obtém o identificador único da ordem.
     /// @return ID da ordem (retorna 0 se a ordem ainda não foi persistida).
@@ -134,33 +135,33 @@ public:
      */
     void attachBudget(const Budget& budget);
 
+    /**
+     * @brief Reconstitui uma ordem persistida sem reexecutar transições.
+     * @details Destina-se a repositórios. Preserva orçamento, histórico e instantes
+     * fornecidos pelo snapshot, inclusive para regras de abertura customizadas.
+     * @param id Identificador persistido, estritamente positivo.
+     * @param data Dados de abertura.
+     * @param mechanicId Identificador do mecânico que abriu a ordem.
+     * @param state Estado registrado no snapshot.
+     * @param budget Orçamento registrado, se existir.
+     * @param history Eventos na ordem em que foram persistidos.
+     * @throws std::invalid_argument Se a identificação ou o estado forem inválidos.
+     */
+    static ServiceOrder fromSnapshot(int id, OpeningData data, int mechanicId,
+                                     OrderStatus state, std::optional<Budget> budget,
+                                     std::vector<StatusHistory> history);
+
     void serialize(std::ofstream& out) const override;
     void deserialize(std::ifstream& in) override;
 
 
 
 private:
-    friend class SqliteOrderMapper;
-    /// @brief Identificador único da ordem de serviço.
-    int id_ = 0;
-    
-    /// @brief Identificador do mecânico alocado.
-    int mechanicId_ = 0;
-    
-    /// @brief Estrutura que agrupa os dados de abertura extraídos (DTO).
-    OpeningData data_;
-    
-    /// @brief Estado atual na máquina de estados.
-    OrderStatus state_ = OrderStatus::PendingBudget;
-    
-    /// @brief Orçamento aprovado (pode estar vazio antes do aceite do cliente).
-    std::optional<Budget> budget_;
-    
-    /// @brief Registro cronológico das mudanças de estado.
-    std::vector<StatusHistory> history_;
+    struct Body;
+    M360_LOCAL const Body& readBody() const;
+    M360_LOCAL Body& writeBody();
 
-
-
+    HandleBody<Body> body_;
 };
 
 }  // namespace mecanica360

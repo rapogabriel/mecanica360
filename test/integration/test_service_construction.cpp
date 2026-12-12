@@ -1,3 +1,8 @@
+/**
+ * @file test_service_construction.cpp
+ * @brief Verifica injeção, compartilhamento de repositórios e seleção de políticas pelo cliente.
+ */
+
 // Tarefa #13: ServiceOrderService (construtor e injecao do repositorio).
 #include <catch2/catch_test_macros.hpp>
 
@@ -76,4 +81,98 @@ TEST_CASE("Service: servicos com repositorios distintos sao isolados", "[service
     auto r = b->checkSOById(manager(), *id);
     REQUIRE(!r.has_value());
     CHECK(r.error() == OrderError::ServiceOrderNotFound);
+}
+
+/** @brief O cliente seleciona a política pelo tipo e reutiliza as mesmas bibliotecas. */
+TEST_CASE("O cliente escolhe a política do serviço em compilação", "[service][policy]") {
+    auto repository = repositoryForConstructionTest();
+    auto restricted = makeServiceFactory<DefaultServicePolicy>()->create(*repository);
+    auto permissive = makeServiceFactory<ExampleOpenAccessPolicy>()->create(*repository);
+    const auto denied = restricted->openSO(customer(), validOpening());
+    REQUIRE_FALSE(denied);
+    CHECK(denied.error() == OrderError::AcessDenied);
+    REQUIRE(permissive->openSO(customer(), validOpening()));
+}
+
+namespace {
+struct ImportedVehiclesOnly {
+    static std::expected<void, OrderError> validate(const OpeningData& data) {
+        if (data.vehicle.plate() != "IMP1234") {
+            return std::unexpected(OrderError::InvalidData);
+        }
+        return {};
+    }
+};
+
+struct RejectAllBudgets {
+    static std::expected<void, OrderError> validate(const Budget&) {
+        return std::unexpected(OrderError::InvalidData);
+    }
+};
+
+struct ReadOnlyAccess {
+    static bool allows(const User&, Operation operation) {
+        return operation == Operation::Find || operation == Operation::List;
+    }
+
+    static bool canView(const User&, const ServiceOrder&) {
+        return false;
+    }
+};
+}  // namespace
+
+SCENARIO("Clientes selecionam políticas de abertura e orçamento pelo tipo", "[service][policies]") {
+    GIVEN("o mesmo repositório e dois serviços configurados na compilação") {
+        auto repository = repositoryForConstructionTest();
+        auto defaults = makeServiceFactory<>()->create(*repository);
+        auto custom = makeServiceFactory<ImportedVehiclesOnly, RejectAllBudgets>()->create(*repository);
+
+        WHEN("as mesmas operações são encaminhadas a ambos os serviços") {
+            auto ordinary = validOpening();
+            auto ordinaryId = defaults->openSO(mechanic(), ordinary);
+            const auto denied = custom->openSO(mechanic(), ordinary);
+
+            auto imported = ordinary;
+            imported.vehicle = Vehicle("IMP1234", "Gol", 2015);
+            const auto importedId = custom->openSO(mechanic(), imported);
+
+            THEN("cada serviço aplica suas políticas e o orçamento inválido preserva a ordem") {
+                REQUIRE(ordinaryId.has_value());
+                REQUIRE(!denied.has_value());
+                CHECK(denied.error() == OrderError::InvalidData);
+                REQUIRE(importedId.has_value());
+
+                const Budget budget(100, 200, 3);
+                REQUIRE(defaults->sendBudget(stockroom(), *ordinaryId, budget).has_value());
+                const auto rejected = custom->sendBudget(stockroom(), *importedId, budget);
+                REQUIRE(!rejected.has_value());
+                CHECK(rejected.error() == OrderError::InvalidData);
+                const auto pending = repository->findById(*importedId);
+                REQUIRE(pending.has_value());
+                CHECK(pending->state() == OrderStatus::PendingBudget);
+            }
+        }
+    }
+}
+
+SCENARIO("Cliente seleciona autorização e visibilidade pelo tipo", "[service][policies]") {
+    GIVEN("uma ordem existente e um serviço com visibilidade restrita") {
+        auto repository = repositoryForConstructionTest();
+        const auto id = seed(*repository, 10, 7);
+        auto service = makeServiceFactory<void, void, ReadOnlyAccess>()->create(*repository);
+
+        WHEN("o gerente lista a ordem e o mecânico tenta abrir outra") {
+            const auto listed = service->checkSO(manager());
+            const auto opened = service->openSO(mechanic(), validOpening());
+
+            THEN("a consulta é filtrada e a escrita é proibida") {
+                REQUIRE(listed.has_value());
+                CHECK(listed->empty());
+                REQUIRE(!opened.has_value());
+                CHECK(opened.error() == OrderError::AcessDenied);
+                CHECK(repository->listAll().size() == 1);
+                CHECK(repository->findById(id).has_value());
+            }
+        }
+    }
 }

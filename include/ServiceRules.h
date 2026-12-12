@@ -1,3 +1,8 @@
+/**
+ * @file ServiceRules.h
+ * @brief Define políticas de acesso e validadores substituíveis para abertura e orçamento.
+ */
+
 #pragma once
 
 #include <expected>

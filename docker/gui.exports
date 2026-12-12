@@ -1,0 +1,5 @@
+/* ELF: publica exclusivamente a fábrica da vista Qt (ABI C++ Itanium). */
+{
+    global: _ZN11mecanica36013qtViewFactoryEv;
+    local: *;
+};

@@ -18,18 +18,11 @@ namespace mecanica360 {
 
 /**
  * @brief Representa um usuário do sistema.
- * 
+ *
  * Armazena os dados básicos de identificação e o nível de acesso (Role).
  */
 class M360_BUSINESS_API User {
 public:
-    /**
-     * @brief Constrói um novo usuário.
-     * 
-     * @param[in] id Identificador único do usuário no sistema.
-     * @param[in] name Nome completo ou de exibição do usuário.
-     * @param[in] role Papel/Nível de permissão (ex: Mecânico).
-     */
     /// @name Forma canônica: cópias independentes e movimentação por membro.
     /// @{
     User() = delete;
@@ -40,6 +33,13 @@ public:
     ~User() = default;
     /// @}
 
+    /**
+     * @brief Constrói um novo usuário.
+     *
+     * @param[in] id Identificador único do usuário no sistema.
+     * @param[in] name Nome completo ou de exibição do usuário.
+     * @param[in] role Papel/Nível de permissão (ex: Mecânico).
+     */
     User(int id, std::string name, Role role);
 
     /// @brief Obtém o identificador do usuário.
@@ -62,15 +62,15 @@ private:
 
 /**
  * @brief Representa um veículo de um cliente.
- * 
- * Classe de valor que encapsula os dados básicos de um automóvel 
+ *
+ * Classe de valor que encapsula os dados básicos de um automóvel
  * para registro nas ordens de serviço.
  */
 class M360_BUSINESS_API Vehicle: public ISerializable {
 public:
     /**
      * @brief Construtor padrão.
-     * @note Necessário para inicialização de instâncias vazias, especialmente 
+     * @note Necessário para inicialização de instâncias vazias, especialmente
      * no struct OpeningData e durante a execução de testes automatizados.
      */
     /// @name Forma canônica: cópias independentes e movimentação por membro.
@@ -85,7 +85,7 @@ public:
 
     /**
      * @brief Constrói um veículo com dados preenchidos.
-     * 
+     *
      * @param[in] plate Placa de identificação do veículo.
      * @param[in] model Modelo e/ou fabricante (ex: "Fiat Uno").
      * @param[in] year Ano de fabricação ou modelo.
@@ -120,7 +120,7 @@ class M360_BUSINESS_API NecessaryPart: public ISerializable {
 public:
     /**
      * @brief Constrói o registro de uma peça necessária.
-     * 
+     *
      * @param[in] description Descrição ou nome da peça.
      * @param[in] quantity Quantidade de unidades necessárias.
      */
@@ -157,7 +157,7 @@ class M360_BUSINESS_API Budget: public ISerializable {
 public:
     /**
      * @brief Constrói um novo orçamento.
-     * 
+     *
      * @param[in] partsValue Custo total calculado para as peças.
      * @param[in] laborValue Custo total calculado para a mão de obra.
      * @param[in] deadline Prazo estimado em dias para a entrega do veículo.
@@ -202,15 +202,15 @@ private:
 
 /**
  * @brief Representa um registro histórico de mudança de estado de uma Ordem.
- * 
- * Utilizado para rastrear quando uma ordem avançou ou retrocedeu no fluxo, 
+ *
+ * Utilizado para rastrear quando uma ordem avançou ou retrocedeu no fluxo,
  * quem foi o responsável e exatamente quando isso ocorreu.
  */
 class M360_BUSINESS_API StatusHistory: public ISerializable {
 public:
     /**
      * @brief Constrói um novo registro de transição de estado.
-     * 
+     *
      * @param[in] previousState O estado no qual a ordem se encontrava antes da mudança.
      * @param[in] newState O novo estado assumido pela ordem.
      * @param[in] responsibleId ID do usuário (funcionário) que efetuou a alteração.

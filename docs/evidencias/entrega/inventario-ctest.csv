@@ -1,0 +1,249 @@
+ordem_antes,rotulo_antes,id_ctest_antes,ordem_depois,rotulo_depois,id_ctest_depois
+1,unit,[unit_tests]Budget::Budget cria orçamento vazio ou preenchido,1,unit,[unit_tests]Budget::Budget cria orçamento vazio ou preenchido
+2,unit,[unit_tests]Budget::partsValue retorna o valor das peças,2,unit,[unit_tests]Budget::partsValue retorna o valor das peças
+3,unit,[unit_tests]Budget::laborValue retorna o valor da mão de obra,3,unit,[unit_tests]Budget::laborValue retorna o valor da mão de obra
+4,unit,[unit_tests]Budget::deadline retorna o prazo,4,unit,[unit_tests]Budget::deadline retorna o prazo
+5,unit,[unit_tests]Budget::total soma peças e mão de obra,5,unit,[unit_tests]Budget::total soma peças e mão de obra
+6,unit,[unit_tests]Budget::serialize e deserialize preservam os valores,6,unit,[unit_tests]Budget::serialize e deserialize preservam os valores
+7,unit,[unit_tests]Budget preserva valores ao copiar e mover,7,unit,[unit_tests]Budget preserva valores ao copiar e mover
+8,unit,[unit_tests]OrderStatus enum mantém estados distintos,8,unit,[unit_tests]OrderStatus enum mantém estados distintos
+9,unit,[unit_tests]OrderError enum mantém erros distintos,9,unit,[unit_tests]OrderError enum mantém erros distintos
+10,unit,[unit_tests]FakeRepository::insert atribui IDs sequenciais,10,unit,[unit_tests]FakeRepository::insert atribui IDs sequenciais
+11,unit,[unit_tests]FakeRepository funciona pela interface ServiceOrderRepository,11,unit,[unit_tests]FakeRepository funciona pela interface ServiceOrderRepository
+12,unit,"[unit_tests]FakeRepository::findById trata IDs existentes, ausentes e cópias",12,unit,"[unit_tests]FakeRepository::findById trata IDs existentes, ausentes e cópias"
+13,unit,[unit_tests]FakeRepository::update substitui somente a ordem identificada,13,unit,[unit_tests]FakeRepository::update substitui somente a ordem identificada
+14,unit,[unit_tests]FakeRepository::update rejeita ordem sem ID armazenado,14,unit,[unit_tests]FakeRepository::update rejeita ordem sem ID armazenado
+15,unit,[unit_tests]FakeRepository::updateIfState grava apenas no estado esperado,15,unit,[unit_tests]FakeRepository::updateIfState grava apenas no estado esperado
+16,unit,[unit_tests]FakeRepository::listByState filtra cada estado,16,unit,[unit_tests]FakeRepository::listByState filtra cada estado
+17,unit,[unit_tests]FakeRepository::listByCustomer filtra pelo cliente,17,unit,[unit_tests]FakeRepository::listByCustomer filtra pelo cliente
+18,unit,[unit_tests]FakeRepository::listByMechanic filtra pelo mecânico,18,unit,[unit_tests]FakeRepository::listByMechanic filtra pelo mecânico
+19,unit,[unit_tests]FakeRepository::listAll preserva ordem de inserção,19,unit,[unit_tests]FakeRepository::listAll preserva ordem de inserção
+20,unit,[unit_tests]HandleBody copia com posse independente e protege a autoatribuição,20,unit,[unit_tests]HandleBody copia com posse independente e protege a autoatribuição
+21,unit,[unit_tests]HandleBody preserva destino quando a cópia do corpo falha,21,unit,[unit_tests]HandleBody preserva destino quando a cópia do corpo falha
+22,unit,[unit_tests]NecessaryPart::NecessaryPart cria peças vazias ou preenchidas,22,unit,[unit_tests]NecessaryPart::NecessaryPart cria peças vazias ou preenchidas
+23,unit,[unit_tests]NecessaryPart::description retorna a descrição,23,unit,[unit_tests]NecessaryPart::description retorna a descrição
+24,unit,[unit_tests]NecessaryPart::quantity retorna a quantidade,24,unit,[unit_tests]NecessaryPart::quantity retorna a quantidade
+25,unit,[unit_tests]NecessaryPart::serialize e deserialize preservam os dados,25,unit,[unit_tests]NecessaryPart::serialize e deserialize preservam os dados
+26,unit,[unit_tests]NecessaryPart preserva os dados ao copiar e mover,26,unit,[unit_tests]NecessaryPart preserva os dados ao copiar e mover
+27,unit,[unit_tests]OpeningData suporta inicialização padrão e completa,27,unit,[unit_tests]OpeningData suporta inicialização padrão e completa
+28,unit,[unit_tests]OpeningData::OpeningData recebe dados de abertura,28,unit,[unit_tests]OpeningData::OpeningData recebe dados de abertura
+29,unit,[unit_tests]OpeningData permite atribuição e movimentação independentes,29,unit,[unit_tests]OpeningData permite atribuição e movimentação independentes
+30,unit,[unit_tests]Pacote agrega itens em três níveis e remove filhos em ordem,30,unit,[unit_tests]Pacote agrega itens em três níveis e remove filhos em ordem
+31,unit,[unit_tests]Itens inválidos e somas fora da faixa são rejeitados,31,unit,[unit_tests]Itens inválidos e somas fora da faixa são rejeitados
+32,unit,[unit_tests]Cópia de pacote é profunda e movimento conserva os filhos,32,unit,[unit_tests]Cópia de pacote é profunda e movimento conserva os filhos
+33,unit,[unit_tests]Pacote rejeita inclusão de um ancestral e mantém a propriedade,33,unit,[unit_tests]Pacote rejeita inclusão de um ancestral e mantém a propriedade
+34,unit,[unit_tests]ServiceOrder::ServiceOrder inicia uma ordem válida,34,unit,[unit_tests]ServiceOrder::ServiceOrder inicia uma ordem válida
+35,unit,[unit_tests]ServiceOrder::id retorna o identificador,35,unit,[unit_tests]ServiceOrder::id retorna o identificador
+36,unit,[unit_tests]ServiceOrder::clientId retorna o cliente,36,unit,[unit_tests]ServiceOrder::clientId retorna o cliente
+37,unit,[unit_tests]ServiceOrder::mechanicId retorna o mecânico,37,unit,[unit_tests]ServiceOrder::mechanicId retorna o mecânico
+38,unit,[unit_tests]ServiceOrder::vehicle retorna o veículo,38,unit,[unit_tests]ServiceOrder::vehicle retorna o veículo
+39,unit,[unit_tests]ServiceOrder::diagnosis retorna o diagnóstico,39,unit,[unit_tests]ServiceOrder::diagnosis retorna o diagnóstico
+40,unit,[unit_tests]ServiceOrder::parts retorna as peças,40,unit,[unit_tests]ServiceOrder::parts retorna as peças
+41,unit,[unit_tests]ServiceOrder::labor retorna a mão de obra,41,unit,[unit_tests]ServiceOrder::labor retorna a mão de obra
+42,unit,[unit_tests]ServiceOrder::deadline retorna o prazo,42,unit,[unit_tests]ServiceOrder::deadline retorna o prazo
+43,unit,[unit_tests]ServiceOrder::state retorna o estado atual,43,unit,[unit_tests]ServiceOrder::state retorna o estado atual
+44,unit,[unit_tests]ServiceOrder::budget retorna orçamento vazio ou anexado,44,unit,[unit_tests]ServiceOrder::budget retorna orçamento vazio ou anexado
+45,unit,[unit_tests]ServiceOrder::history retorna transições cronológicas,45,unit,[unit_tests]ServiceOrder::history retorna transições cronológicas
+46,unit,[unit_tests]ServiceOrder::assignId define o identificador,46,unit,[unit_tests]ServiceOrder::assignId define o identificador
+47,unit,[unit_tests]ServiceOrder::canTransition aceita apenas saídas de PendingBudget,47,unit,[unit_tests]ServiceOrder::canTransition aceita apenas saídas de PendingBudget
+48,unit,"[unit_tests]ServiceOrder::transition registra estado, responsável e instante",48,unit,"[unit_tests]ServiceOrder::transition registra estado, responsável e instante"
+49,unit,[unit_tests]ServiceOrder::attachBudget respeita o estado da ordem,49,unit,[unit_tests]ServiceOrder::attachBudget respeita o estado da ordem
+50,unit,[unit_tests]ServiceOrder::serialize e deserialize preservam o estado completo,50,unit,[unit_tests]ServiceOrder::serialize e deserialize preservam o estado completo
+51,unit,[unit_tests]ServiceOrder mantém cópias independentes,51,unit,[unit_tests]ServiceOrder mantém cópias independentes
+52,unit,[unit_tests]ServiceOrder movida reinicia como ordem vazia,52,unit,[unit_tests]ServiceOrder movida reinicia como ordem vazia
+53,unit,[unit_tests]ServiceOrder::fromSnapshot preserva dados históricos e orçamento,53,unit,[unit_tests]ServiceOrder::fromSnapshot preserva dados históricos e orçamento
+54,unit,[unit_tests]ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido,54,unit,[unit_tests]ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido
+55,unit,[unit_tests]ServiceOrderService::openSO valida permissao e cria ordem,55,unit,[unit_tests]ServiceOrderService::openSO valida permissao e cria ordem
+56,unit,[unit_tests]ServiceOrderService::searchNewSO lista OS pendentes,56,unit,[unit_tests]ServiceOrderService::searchNewSO lista OS pendentes
+57,unit,[unit_tests]ServiceOrderService::sendBudget atualiza somente uma OS elegivel,57,unit,[unit_tests]ServiceOrderService::sendBudget atualiza somente uma OS elegivel
+58,unit,[unit_tests]ServiceOrderService::rejectDueLackOfStock registra recusa,58,unit,[unit_tests]ServiceOrderService::rejectDueLackOfStock registra recusa
+59,unit,[unit_tests]ServiceOrderService::checkSO aplica visibilidade por perfil,59,unit,[unit_tests]ServiceOrderService::checkSO aplica visibilidade por perfil
+60,unit,[unit_tests]ServiceOrderService::checkSOById e alias checkSO distinguem acesso,60,unit,[unit_tests]ServiceOrderService::checkSOById e alias checkSO distinguem acesso
+61,unit,[unit_tests]ServiceOrderService::listRejectedDueLackOfStock restringe perfil,61,unit,[unit_tests]ServiceOrderService::listRejectedDueLackOfStock restringe perfil
+62,unit,[unit_tests]SqliteRepository insert e findById persistem ordens,156,integration,[integration_tests]SqliteRepository insert e findById persistem ordens
+63,unit,[unit_tests]SqliteRepository update altera a ordem gravada,157,integration,[integration_tests]SqliteRepository update altera a ordem gravada
+64,unit,[unit_tests]SqliteRepository listBy filtra registros,158,integration,[integration_tests]SqliteRepository listBy filtra registros
+65,unit,[unit_tests]SqliteRepository rejeita update de identificador inexistente,159,integration,[integration_tests]SqliteRepository rejeita update de identificador inexistente
+66,unit,[unit_tests]SqliteRepository remove banco temporario ao sair do escopo,160,integration,[integration_tests]SqliteRepository remove banco temporario ao sair do escopo
+67,unit,[unit_tests]StatusHistory::StatusHistory cria histórico padrão ou preenchido,62,unit,[unit_tests]StatusHistory::StatusHistory cria histórico padrão ou preenchido
+68,unit,[unit_tests]StatusHistory::previousState retorna o estado anterior,63,unit,[unit_tests]StatusHistory::previousState retorna o estado anterior
+69,unit,[unit_tests]StatusHistory::newState retorna o novo estado,64,unit,[unit_tests]StatusHistory::newState retorna o novo estado
+70,unit,[unit_tests]StatusHistory::responsibleId retorna o responsável,65,unit,[unit_tests]StatusHistory::responsibleId retorna o responsável
+71,unit,[unit_tests]StatusHistory::instant retorna o instante,66,unit,[unit_tests]StatusHistory::instant retorna o instante
+72,unit,[unit_tests]StatusHistory::serialize e deserialize preservam os dados,67,unit,[unit_tests]StatusHistory::serialize e deserialize preservam os dados
+73,unit,[unit_tests]StatusHistory preserva valores ao copiar e mover,68,unit,[unit_tests]StatusHistory preserva valores ao copiar e mover
+74,unit,[unit_tests]User::User constrói usuários com perfis distintos,69,unit,[unit_tests]User::User constrói usuários com perfis distintos
+75,unit,[unit_tests]User::id retorna o identificador,70,unit,[unit_tests]User::id retorna o identificador
+76,unit,[unit_tests]User::name retorna o nome,71,unit,[unit_tests]User::name retorna o nome
+77,unit,[unit_tests]User::role retorna o perfil,72,unit,[unit_tests]User::role retorna o perfil
+78,unit,"[unit_tests]User preserva valores ao copiar, atribuir e mover",73,unit,"[unit_tests]User preserva valores ao copiar, atribuir e mover"
+79,unit,[unit_tests]User não pode ser construído sem argumentos,74,unit,[unit_tests]User não pode ser construído sem argumentos
+80,unit,[unit_tests]Vehicle::Vehicle cria veículo vazio ou preenchido,75,unit,[unit_tests]Vehicle::Vehicle cria veículo vazio ou preenchido
+81,unit,[unit_tests]Vehicle::plate retorna a placa,76,unit,[unit_tests]Vehicle::plate retorna a placa
+82,unit,[unit_tests]Vehicle::model retorna o modelo,77,unit,[unit_tests]Vehicle::model retorna o modelo
+83,unit,[unit_tests]Vehicle::year retorna o ano,78,unit,[unit_tests]Vehicle::year retorna o ano
+84,unit,[unit_tests]Vehicle::serialize e Vehicle::deserialize preservam os dados,79,unit,[unit_tests]Vehicle::serialize e Vehicle::deserialize preservam os dados
+85,unit,[unit_tests]Vehicle preserva os dados ao copiar e mover,80,unit,[unit_tests]Vehicle preserva os dados ao copiar e mover
+86,unit,[unit_tests]AppConfig tem instancia unica e padroes explicitos,81,unit,[unit_tests]AppConfig tem instancia unica e padroes explicitos
+87,unit,[unit_tests]AppConfig valida e conserva snapshots independentes,82,unit,[unit_tests]AppConfig valida e conserva snapshots independentes
+88,unit,[unit_tests]validateSettings aceita configuração válida e rejeita valores inválidos,83,unit,[unit_tests]validateSettings aceita configuração válida e rejeita valores inválidos
+89,unit,[unit_tests]DefaultServicePolicy valida acesso e dados,84,unit,[unit_tests]DefaultServicePolicy valida acesso e dados
+90,unit,[unit_tests]Cada OrderError tem mensagem definida,85,unit,[unit_tests]Cada OrderError tem mensagem definida
+91,unit,[unit_tests]As mensagens de erro sao distintas entre si,86,unit,[unit_tests]As mensagens de erro sao distintas entre si
+92,unit,[unit_tests]As mensagens estao em portugues conforme o contrato da GUI,87,unit,[unit_tests]As mensagens estao em portugues conforme o contrato da GUI
+93,unit,[unit_tests]kAll lista todos os valores de OrderError e nenhum cai na mensagem generica,88,unit,[unit_tests]kAll lista todos os valores de OrderError e nenhum cai na mensagem generica
+94,unit,[unit_tests]Valor fora do enum resulta em mensagem generica,89,unit,[unit_tests]Valor fora do enum resulta em mensagem generica
+95,unit,[unit_tests]A janela principal abre com o nome da empresa e sem navegacao,90,unit,[unit_tests]A janela principal abre com o nome da empresa e sem navegacao
+96,unit,[unit_tests]Cada perfil ve so as telas do seu mapa,91,unit,[unit_tests]Cada perfil ve so as telas do seu mapa
+97,unit,[unit_tests]Telas nao permitidas ao perfil sao ignoradas,92,unit,[unit_tests]Telas nao permitidas ao perfil sao ignoradas
+98,unit,[unit_tests]A tela de identificacao entrega o User escolhido,93,unit,[unit_tests]A tela de identificacao entrega o User escolhido
+99,unit,[unit_tests]Trocar usuario remove a navegacao,94,unit,[unit_tests]Trocar usuario remove a navegacao
+100,unit,[unit_tests]Erros sao exibidos na barra de status com a mensagem em portugues,95,unit,[unit_tests]Erros sao exibidos na barra de status com a mensagem em portugues
+101,unit,[unit_tests]Cada perfil ve so o menu do seu mapa,96,unit,[unit_tests]Cada perfil ve so o menu do seu mapa
+102,unit,[unit_tests]Telas restritas nao sao acessiveis a outros perfis,97,unit,[unit_tests]Telas restritas nao sao acessiveis a outros perfis
+103,unit,[unit_tests]Almoxarife nao acessa a consulta de OS,98,unit,[unit_tests]Almoxarife nao acessa a consulta de OS
+104,unit,[unit_tests]Todo perfil acessa a identificacao e todo item de menu e permitido,99,unit,[unit_tests]Todo perfil acessa a identificacao e todo item de menu e permitido
+105,unit,[unit_tests]Titulos e nomes de perfil estao definidos,100,unit,[unit_tests]Titulos e nomes de perfil estao definidos
+106,unit,[unit_tests]Abrir OS: sem usuario o servico nao e chamado,101,unit,[unit_tests]Abrir OS: sem usuario o servico nao e chamado
+107,unit,[unit_tests]Abrir OS: os dados do formulario chegam ao servico,102,unit,[unit_tests]Abrir OS: os dados do formulario chegam ao servico
+108,unit,[unit_tests]Abrir OS: sucesso emite o identificador e limpa o formulario,103,unit,[unit_tests]Abrir OS: sucesso emite o identificador e limpa o formulario
+109,unit,[unit_tests]Abrir OS: erro do servico e mostrado e o formulario e mantido,104,unit,[unit_tests]Abrir OS: erro do servico e mostrado e o formulario e mantido
+110,unit,[unit_tests]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas,105,unit,[unit_tests]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas
+111,unit,[unit_tests]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico,106,unit,[unit_tests]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico
+112,unit,"[unit_tests]Abrir OS: sem pecas o formulario segue para o servico, que decide",107,unit,"[unit_tests]Abrir OS: sem pecas o formulario segue para o servico, que decide"
+113,unit,[unit_tests]Detalhe: OS sem orcamento mostra dados e historico vazio,108,unit,[unit_tests]Detalhe: OS sem orcamento mostra dados e historico vazio
+114,unit,[unit_tests]Detalhe: OS com orcamento mostra total e historico de transicoes,109,unit,[unit_tests]Detalhe: OS com orcamento mostra total e historico de transicoes
+115,unit,[unit_tests]Detalhe: erro do servico e mostrado e nada fica exibido,110,unit,[unit_tests]Detalhe: erro do servico e mostrado e nada fica exibido
+116,unit,[unit_tests]Detalhe: voltar emite backRequested,111,unit,[unit_tests]Detalhe: voltar emite backRequested
+117,unit,[unit_tests]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues,112,unit,[unit_tests]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues
+118,unit,[unit_tests]Listagem: erro do servico e mostrado e a lista fica vazia,113,unit,[unit_tests]Listagem: erro do servico e mostrado e a lista fica vazia
+119,unit,[unit_tests]Listagem: pedir detalhe emite o identificador da OS selecionada,114,unit,[unit_tests]Listagem: pedir detalhe emite o identificador da OS selecionada
+120,unit,[unit_tests]OS pendentes: a lista mostra as ordens devolvidas pelo servico,115,unit,[unit_tests]OS pendentes: a lista mostra as ordens devolvidas pelo servico
+121,unit,[unit_tests]OS pendentes: erro do servico e mostrado e a lista fica vazia,116,unit,[unit_tests]OS pendentes: erro do servico e mostrado e a lista fica vazia
+122,unit,[unit_tests]OS pendentes: enviar orcamento entrega a OS selecionada,117,unit,[unit_tests]OS pendentes: enviar orcamento entrega a OS selecionada
+123,unit,[unit_tests]OS pendentes: recusa por falta de estoque,118,unit,[unit_tests]OS pendentes: recusa por falta de estoque
+124,unit,[unit_tests]Recusadas: o Gerente ve as ordens devolvidas pelo servico,119,unit,[unit_tests]Recusadas: o Gerente ve as ordens devolvidas pelo servico
+125,unit,[unit_tests]Recusadas: outro perfil recebe o erro do servico,120,unit,[unit_tests]Recusadas: outro perfil recebe o erro do servico
+126,unit,[unit_tests]Recusadas: pedir detalhe emite a OS selecionada,121,unit,[unit_tests]Recusadas: pedir detalhe emite a OS selecionada
+127,unit,"[unit_tests]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total",122,unit,"[unit_tests]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total"
+128,unit,[unit_tests]Orcamento: envio chega ao servico e emite budgetSent,123,unit,[unit_tests]Orcamento: envio chega ao servico e emite budgetSent
+129,unit,[unit_tests]Orcamento: erro do servico e mostrado e nada e emitido,124,unit,[unit_tests]Orcamento: erro do servico e mostrado e nada e emitido
+130,unit,[unit_tests]Orcamento: sem OS escolhida o servico nao e chamado,125,unit,[unit_tests]Orcamento: sem OS escolhida o servico nao e chamado
+131,unit,[unit_tests]Orcamento: voltar emite cancelled,126,unit,[unit_tests]Orcamento: voltar emite cancelled
+132,unit,[unit_tests]Orcamento: OS nao encontrada no envio mostra a mensagem correta,127,unit,[unit_tests]Orcamento: OS nao encontrada no envio mostra a mensagem correta
+133,unit,[unit_tests]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico,128,unit,[unit_tests]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico
+134,unit,[unit_tests]Prazo: converte unidades para dias,129,unit,[unit_tests]Prazo: converte unidades para dias
+135,unit,[unit_tests]Prazo: respeita limites e restaura unidade,130,unit,[unit_tests]Prazo: respeita limites e restaura unidade
+136,funcional,[funcional_tests]Scenario: CT-01.1 - Abertura valida,131,funcional,[funcional_tests]Scenario: CT-01.1 - Abertura valida
+137,funcional,[funcional_tests]Scenario: CT-01.2 - Unicidade,132,funcional,[funcional_tests]Scenario: CT-01.2 - Unicidade
+138,funcional,[funcional_tests]Scenario: CT-01.3 - Dados invalidos,133,funcional,[funcional_tests]Scenario: CT-01.3 - Dados invalidos
+139,funcional,[funcional_tests]Scenario: CT-02.1 - Pesquisa de OS pendentes,134,funcional,[funcional_tests]Scenario: CT-02.1 - Pesquisa de OS pendentes
+140,funcional,[funcional_tests]Scenario: CT-02.2 - Orcamento valido,135,funcional,[funcional_tests]Scenario: CT-02.2 - Orcamento valido
+141,funcional,[funcional_tests]Scenario: CT-02.3 - Perfil indevido,136,funcional,[funcional_tests]Scenario: CT-02.3 - Perfil indevido
+142,funcional,[funcional_tests]Scenario: CT-02.4 - Dados do orcamento invalidos,137,funcional,[funcional_tests]Scenario: CT-02.4 - Dados do orcamento invalidos
+143,funcional,[funcional_tests]Scenario: CT-02.5 - Numero inexistente,138,funcional,[funcional_tests]Scenario: CT-02.5 - Numero inexistente
+144,funcional,[funcional_tests]Scenario: CT-02.6 - Estado incompativel,139,funcional,[funcional_tests]Scenario: CT-02.6 - Estado incompativel
+145,funcional,[funcional_tests]Scenario: CT-02.2 - Orçamento elaborado com pacote de três níveis,140,funcional,[funcional_tests]Scenario: CT-02.2 - Orçamento elaborado com pacote de três níveis
+146,funcional,[funcional_tests]Scenario: CT-03.1 - Recusa valida,141,funcional,[funcional_tests]Scenario: CT-03.1 - Recusa valida
+147,funcional,[funcional_tests]Scenario: CT-03.2 - Recusa sem permissao,142,funcional,[funcional_tests]Scenario: CT-03.2 - Recusa sem permissao
+148,funcional,[funcional_tests]Scenario: CT-03.3 - Transicao proibida,143,funcional,[funcional_tests]Scenario: CT-03.3 - Transicao proibida
+149,funcional,[funcional_tests]Scenario: CT-03.4 - OS inexistente,144,funcional,[funcional_tests]Scenario: CT-03.4 - OS inexistente
+150,funcional,[funcional_tests]Scenario: CT-04.1 - Lista do gerente,145,funcional,[funcional_tests]Scenario: CT-04.1 - Lista do gerente
+151,funcional,[funcional_tests]Scenario: CT-04.2 - Lista do cliente,146,funcional,[funcional_tests]Scenario: CT-04.2 - Lista do cliente
+152,funcional,[funcional_tests]Scenario: CT-04.3 - Lista do mecanico,147,funcional,[funcional_tests]Scenario: CT-04.3 - Lista do mecanico
+153,funcional,[funcional_tests]Scenario: CT-04.4 - Almoxarife na lista geral,148,funcional,[funcional_tests]Scenario: CT-04.4 - Almoxarife na lista geral
+154,funcional,[funcional_tests]Scenario: CT-04.5 - Numero visivel,149,funcional,[funcional_tests]Scenario: CT-04.5 - Numero visivel
+155,funcional,[funcional_tests]Scenario: CT-04.6 - Numero nao visivel,150,funcional,[funcional_tests]Scenario: CT-04.6 - Numero nao visivel
+156,funcional,[funcional_tests]Scenario: CT-04.7 - Numero inexistente,151,funcional,[funcional_tests]Scenario: CT-04.7 - Numero inexistente
+157,funcional,[funcional_tests]Scenario: CT-04.8 - Relacao de recusas,152,funcional,[funcional_tests]Scenario: CT-04.8 - Relacao de recusas
+158,funcional,[funcional_tests]Scenario: CT-04.9 - Recusas sem permissao,153,funcional,[funcional_tests]Scenario: CT-04.9 - Recusas sem permissao
+159,funcional,[funcional_tests]Scenario: CT-04.10 - Somente leitura,154,funcional,[funcional_tests]Scenario: CT-04.10 - Somente leitura
+160,funcional,[funcional_tests]Scenario: CT-04.11 - Numero pelo almoxarife,155,funcional,[funcional_tests]Scenario: CT-04.11 - Numero pelo almoxarife
+161,integration,[integration_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra,215,acceptance,[acceptance_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra
+162,integration,[integration_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id,216,acceptance,[acceptance_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id
+163,integration,[integration_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id,217,acceptance,[acceptance_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id
+164,integration,[integration_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço,218,acceptance,[acceptance_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço
+165,integration,[integration_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI,219,acceptance,[acceptance_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI
+166,integration,[integration_tests]Scenario: Almoxarife lista as OS pendentes de orçamento,220,acceptance,[acceptance_tests]Scenario: Almoxarife lista as OS pendentes de orçamento
+167,integration,[integration_tests]Scenario: Almoxarife envia o orçamento de uma OS,221,acceptance,[acceptance_tests]Scenario: Almoxarife envia o orçamento de uma OS
+168,integration,[integration_tests]Scenario: Almoxarife recusa uma OS por falta de estoque,222,acceptance,[acceptance_tests]Scenario: Almoxarife recusa uma OS por falta de estoque
+169,integration,[integration_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas,223,acceptance,[acceptance_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas
+170,integration,[integration_tests]Scenario: Mecânico consulta apenas as OS que ele abriu,224,acceptance,[acceptance_tests]Scenario: Mecânico consulta apenas as OS que ele abriu
+171,integration,[integration_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma,225,acceptance,[acceptance_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma
+172,integration,"[integration_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico",226,acceptance,"[acceptance_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico"
+173,integration,[integration_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado,227,acceptance,[acceptance_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado
+174,integration,[integration_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe,228,acceptance,[acceptance_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe
+175,integration,[integration_tests]Scenario: Perfis não alcançam telas de outros perfis,229,acceptance,[acceptance_tests]Scenario: Perfis não alcançam telas de outros perfis
+176,integration,[integration_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português,230,acceptance,[acceptance_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português
+177,integration,[integration_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição,231,acceptance,[acceptance_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição
+178,integration,[integration_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição,232,acceptance,[acceptance_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição
+179,integration,[integration_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife,233,acceptance,[acceptance_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife
+180,integration,[integration_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico,234,acceptance,[acceptance_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico
+181,integration,[integration_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista,235,acceptance,[acceptance_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista
+182,integration,[integration_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada,236,acceptance,[acceptance_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada
+183,integration,[integration_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço,237,acceptance,[acceptance_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço
+184,integration,[integration_tests]Transicoes concorrentes confirmam apenas um resultado,161,integration,[integration_tests]Transicoes concorrentes confirmam apenas um resultado
+185,integration,"[integration_tests]Janela: lista, detalhe e volta para a lista",162,integration,"[integration_tests]Janela: lista, detalhe e volta para a lista"
+186,integration,[integration_tests]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas,163,integration,[integration_tests]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas
+187,integration,[integration_tests]Janela: perfil sem permissao nao alcanca as recusadas,164,integration,[integration_tests]Janela: perfil sem permissao nao alcanca as recusadas
+188,integration,[integration_tests]Janela: com gateway o Mecanico recebe o formulario real,165,integration,[integration_tests]Janela: com gateway o Mecanico recebe o formulario real
+189,integration,"[integration_tests]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar",166,integration,"[integration_tests]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar"
+190,integration,[integration_tests]Janela: voltar do orcamento retorna a lista de pendentes,167,integration,[integration_tests]Janela: voltar do orcamento retorna a lista de pendentes
+191,integration,[integration_tests]Trocar de usuario limpa o formulario de abertura de OS,168,integration,[integration_tests]Trocar de usuario limpa o formulario de abertura de OS
+192,integration,[integration_tests]Trocar de usuario limpa o campo de busca por numero da OS,169,integration,[integration_tests]Trocar de usuario limpa o campo de busca por numero da OS
+193,integration,[integration_tests]As politicas padrao e alternativa satisfazem o contrato estatico,194,unit,[policy_tests]As politicas padrao e alternativa satisfazem o contrato estatico
+194,integration,[integration_tests]Permissoes: openSO somente Mecanico,195,funcional,[workflow_tests]Permissoes: openSO somente Mecanico
+195,integration,"[integration_tests]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife",196,funcional,"[workflow_tests]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife"
+196,integration,[integration_tests]Permissoes: permissao e verificada antes de dados invalidos e de existencia,197,funcional,[workflow_tests]Permissoes: permissao e verificada antes de dados invalidos e de existencia
+197,integration,[integration_tests]Permissoes: dados invalidos sao verificados antes da existencia da OS,198,funcional,[workflow_tests]Permissoes: dados invalidos sao verificados antes da existencia da OS
+198,integration,"[integration_tests]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao",199,funcional,"[workflow_tests]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao"
+199,integration,[integration_tests]Permissoes: lista de recusadas somente Gerente,200,funcional,[workflow_tests]Permissoes: lista de recusadas somente Gerente
+200,integration,[integration_tests]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia,201,funcional,[workflow_tests]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia
+201,integration,"[integration_tests]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)",202,funcional,"[workflow_tests]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)"
+202,integration,[integration_tests]Service: usa o repositorio injetado (le dados ja existentes),170,integration,[integration_tests]Service: usa o repositorio injetado (le dados ja existentes)
+203,integration,[integration_tests]Service: contrato atende chamadas por referencia e ponteiro da interface,171,integration,[integration_tests]Service: contrato atende chamadas por referencia e ponteiro da interface
+204,integration,[integration_tests]Service: grava no repositorio injetado,172,integration,[integration_tests]Service: grava no repositorio injetado
+205,integration,[integration_tests]Service: dois servicos sobre o mesmo repositorio compartilham os dados,173,integration,[integration_tests]Service: dois servicos sobre o mesmo repositorio compartilham os dados
+206,integration,[integration_tests]Service: servicos com repositorios distintos sao isolados,174,integration,[integration_tests]Service: servicos com repositorios distintos sao isolados
+207,integration,[integration_tests]O cliente escolhe a política do serviço em compilação,175,integration,[integration_tests]O cliente escolhe a política do serviço em compilação
+208,integration,[integration_tests]Scenario: Clientes selecionam políticas de abertura e orçamento pelo tipo,176,integration,[integration_tests]Scenario: Clientes selecionam políticas de abertura e orçamento pelo tipo
+209,integration,[integration_tests]Scenario: Cliente seleciona autorização e visibilidade pelo tipo,177,integration,[integration_tests]Scenario: Cliente seleciona autorização e visibilidade pelo tipo
+210,integration,[integration_tests]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository,178,integration,[integration_tests]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository
+211,integration,[integration_tests]Integracao: erros de negocio nao chamam insert nem update,179,integration,[integration_tests]Integracao: erros de negocio nao chamam insert nem update
+212,integration,[integration_tests]Integracao: consultas nao escrevem no repositorio,180,integration,[integration_tests]Integracao: consultas nao escrevem no repositorio
+213,integration,"[integration_tests]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar",203,funcional,"[workflow_tests]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar"
+214,integration,"[integration_tests]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente",204,funcional,"[workflow_tests]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente"
+215,integration,[integration_tests]Integracao: identificadores gerados sao unicos em varias aberturas,181,integration,[integration_tests]Integracao: identificadores gerados sao unicos em varias aberturas
+216,integration,[integration_tests]Integracao: OS aberta guarda o mecanico do usuario autenticado,182,integration,[integration_tests]Integracao: OS aberta guarda o mecanico do usuario autenticado
+217,integration,"[integration_tests]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente",183,integration,"[integration_tests]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente"
+218,integration,[integration_tests]SQLite preserva a ordem completa em dois ciclos de reabertura,184,integration,[integration_tests]SQLite preserva a ordem completa em dois ciclos de reabertura
+219,integration,"[integration_tests]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente",185,integration,"[integration_tests]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente"
+220,integration,[integration_tests]SQLite reverte ordem e dependentes quando uma gravacao falha,186,integration,[integration_tests]SQLite reverte ordem e dependentes quando uma gravacao falha
+221,integration,[integration_tests]SQLite aplica chaves estrangeiras na propria conexao de escrita,187,integration,[integration_tests]SQLite aplica chaves estrangeiras na propria conexao de escrita
+222,integration,[integration_tests]SQLite rejeita esquema mais novo e conserva os registros,188,integration,[integration_tests]SQLite rejeita esquema mais novo e conserva os registros
+223,integration,[integration_tests]SQLite reverte gravação ignorada por trigger,189,integration,[integration_tests]SQLite reverte gravação ignorada por trigger
+224,integration,[integration_tests]SQLite recusa banco sem versão com tabela homônima e o preserva,190,integration,[integration_tests]SQLite recusa banco sem versão com tabela homônima e o preserva
+225,integration,[integration_tests]SQLite reverte atualização quando trigger mantém dependente removido,191,integration,[integration_tests]SQLite reverte atualização quando trigger mantém dependente removido
+226,integration,[integration_tests]SQLite desfaz inserção que excederia o intervalo de IDs,192,integration,[integration_tests]SQLite desfaz inserção que excederia o intervalo de IDs
+227,integration,[integration_tests]Scenario: SQLite recupera orçamento consolidado de pacote após reabrir,193,integration,[integration_tests]Scenario: SQLite recupera orçamento consolidado de pacote após reabrir
+228,integration,[integration_tests]Fabricas da API criam repositorios em memoria e SQLite,205,integration,[integration_tests]Fabricas da API criam repositorios em memoria e SQLite
+229,integration,[integration_tests]Fabrica padrão persiste em SQLite sem selecionar um backend,206,integration,[integration_tests]Fabrica padrão persiste em SQLite sem selecionar um backend
+230,integration,[integration_tests]Fabrica padrão rejeita o valor legado do backend de arquivo,207,integration,[integration_tests]Fabrica padrão rejeita o valor legado do backend de arquivo
+231,integration,[integration_tests]Fabrica padrao rejeita repositorio desconhecido,208,integration,[integration_tests]Fabrica padrao rejeita repositorio desconhecido
+232,integration,[integration_tests]IoC executa os quatro casos de uso e aceita substituicao,209,integration,[integration_tests]IoC executa os quatro casos de uso e aceita substituicao
+233,integration,[integration_tests]IoC rejeita dependencias ausentes,210,integration,[integration_tests]IoC rejeita dependencias ausentes
+234,integration,[integration_tests]IoC gerencia a vida de componentes fornecidos pelo cliente,211,integration,[integration_tests]IoC gerencia a vida de componentes fornecidos pelo cliente
+235,integration,[integration_tests]IoC valida a configuracao e exige uma apresentacao,212,integration,[integration_tests]IoC valida a configuracao e exige uma apresentacao
+236,integration,[integration_tests]IoC delega a validação da persistência à fábrica fornecida,213,integration,[integration_tests]IoC delega a validação da persistência à fábrica fornecida
+237,integration,[integration_tests]Cliente injeta validadores e política no serviço padrão,214,integration,[integration_tests]Cliente injeta validadores e política no serviço padrão
+238,gui,[integration_tests]IoC abre a GUI oficial e persiste a ordem criada pelo formulario,241,integration,[integration_tests]IoC abre a GUI oficial e persiste a ordem criada pelo formulario
+239,gui,[integration_tests]Fabrica Qt rejeita execucao fora de uma QApplication,242,integration,[integration_tests]Fabrica Qt rejeita execucao fora de uma QApplication
+240,gui,[integration_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite),238,acceptance,[acceptance_api_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)
+241,gui,[integration_tests]A mesma GUI funciona com os repositórios Sqlite e Memory,243,integration,[integration_tests]A mesma GUI funciona com os repositórios Sqlite e Memory
+242,gui,[integration_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis,239,acceptance,[acceptance_api_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis
+243,gui,[integration_tests]Scenario: GUI SQLite recusa OS somente após confirmação,240,acceptance,[acceptance_api_tests]Scenario: GUI SQLite recusa OS somente após confirmação
+244,gui,[gui] SQLite após reinício da GUI,244,acceptance,[gui] SQLite após reinício da GUI
+245,gui,[gui] app grafico,245,integration,[gui] app grafico
+246,integration,[integration] símbolos públicos,246,integration,[integration] símbolos públicos
+247,integration,[integration] app convencional,247,integration,[integration] app convencional
+248,integration,[integration] CLI compatível da develop,248,integration,[integration] CLI compatível da develop

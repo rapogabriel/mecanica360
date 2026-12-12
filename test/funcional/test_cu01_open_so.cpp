@@ -1,3 +1,7 @@
+/**
+ * @file test_cu01_open_so.cpp
+ * @brief Cenários CU-01 nos backends memória e SQLite, pelo contrato do serviço.
+ */
 // CU-01 (openSO): Cenarios CT-01.1 a CT-01.3.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -8,6 +12,7 @@
 
 using namespace fx;
 
+/** @test Abre a OS com cliente 10, diagnóstico, peças e prazo. Verifica identidade, responsável, estado inicial e ausência de orçamento. */
 SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -43,6 +48,7 @@ SCENARIO("CT-01.1 - Abertura valida", "[func][cu01]") {
     }
 }
 
+/** @test Abre duas OS com a mesma entrada válida. Compara seus identificadores e confirma que ambas continuam consultáveis. */
 SCENARIO("CT-01.2 - Unicidade", "[func][cu01]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -64,6 +70,7 @@ SCENARIO("CT-01.2 - Unicidade", "[func][cu01]") {
     }
 }
 
+/** @test Altera um campo obrigatório por vez e verifica que o serviço rejeita cada entrada sem criar uma OS. */
 SCENARIO("CT-01.3 - Dados invalidos", "[func][cu01]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);

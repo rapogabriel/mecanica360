@@ -97,3 +97,15 @@ outro perfil. A navegação é reconstruída conforme suas permissões.
 
 As regras de acesso e validação permanecem sob responsabilidade
 da lógica de negócio.
+
+@section guia_janela 10. Trabalhar em uma janela pequena
+
+Na abertura, use a barra à direita do formulário ou Tab para chegar às peças.
+Limpar e Abrir ordem de serviço ficam no rodapé. Inclua pelo menos uma peça com
+descrição e quantidade. Para excluir uma linha, selecione-a e use Remover peça.
+Espaço aciona o botão em foco. Se faltar o código do cliente, a placa, o modelo
+ou o diagnóstico, o foco volta ao primeiro desses campos incompletos.
+
+Use as setas nas tabelas e a barra inferior para ver outras colunas.
+No detalhe, role até o histórico e Voltar. Esc cancela a confirmação de recusa.
+Limpar e Trocar usuário descartam os dados da abertura sem pedir confirmação.

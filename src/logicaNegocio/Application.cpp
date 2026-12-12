@@ -1,3 +1,8 @@
+/**
+ * @file Application.cpp
+ * @brief Compõe os componentes por inversão de controle e conduz a execução da visão.
+ */
+
 #include "Application.h"
 #include "ApplicationSettingsValidation.h"
 
@@ -11,6 +16,13 @@
 
 namespace mecanica360 {
 
+/// @brief Monta repositório, serviço e visão nessa ordem e os destrói na ordem inversa.
+/// @param viewFactory Fornece a apresentação escolhida pelo cliente.
+/// @param settings Configuração copiada antes da criação das dependências.
+/// @param repositoryFactory Decide a persistência e valida suas opções específicas.
+/// @param serviceFactory Constrói o serviço sobre o repositório ainda vivo.
+/// @return Código devolvido pela visão.
+/// @throws std::logic_error Se qualquer fábrica devolver ponteiro nulo.
 int runApplication(const IViewFactory& viewFactory, const ApplicationSettings& settings,
                    const IRepositoryFactory& repositoryFactory, const IServiceFactory& serviceFactory) {
     const auto configuration = settings;

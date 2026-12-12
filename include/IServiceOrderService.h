@@ -1,3 +1,8 @@
+/**
+ * @file IServiceOrderService.h
+ * @brief Expõe operações de abertura, orçamento, recusa e consulta e seus erros de domínio.
+ */
+
 #pragma once
 
 #include <expected>

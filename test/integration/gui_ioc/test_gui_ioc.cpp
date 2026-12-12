@@ -1,3 +1,8 @@
+/**
+ * @file test_gui_ioc.cpp
+ * @brief Verifica a ligação da fábrica Qt ao serviço e a exigência de uma QApplication.
+ */
+
 #include <catch2/catch_test_macros.hpp>
 
 #include <QApplication>

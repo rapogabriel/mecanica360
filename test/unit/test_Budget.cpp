@@ -1,10 +1,14 @@
+/**
+ * @file test_Budget.cpp
+ * @brief Compara custos, prazo, cópia e serialização de um orçamento. Valores destinados ao serviço são validados em CU-02.
+ */
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <fstream>
 
 #include "ValueClasses.h"
-#include "TemporaryTestDirectory.h"
+#include "../TemporaryTestDirectory.h"
 
 using namespace mecanica360;
 
@@ -74,7 +78,8 @@ TEST_CASE("Budget preserva valores ao copiar e mover", "[unit][Budget]") {
         CHECK(assigned.total() == Catch::Approx(original.total()));
     }
     SECTION("movimentação") {
-        Budget moved(std::move(Budget(original)));
+        Budget source(original);
+        Budget moved(std::move(source));
         CHECK(moved.total() == Catch::Approx(original.total()));
         Budget assigned;
         assigned = std::move(moved);

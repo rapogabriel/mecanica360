@@ -1,0 +1,1930 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="248"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="709a3b060085"
+	time="6"
+	timestamp="2026-12-11T23:03:08"
+	>
+	<testcase name="[unit_tests]Budget::Budget cria orçamento vazio ou preenchido" classname="[unit_tests]Budget::Budget cria orçamento vazio ou preenchido" time="0.0152129" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::partsValue retorna o valor das peças" classname="[unit_tests]Budget::partsValue retorna o valor das peças" time="0.0130206" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::laborValue retorna o valor da mão de obra" classname="[unit_tests]Budget::laborValue retorna o valor da mão de obra" time="0.0189095" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::deadline retorna o prazo" classname="[unit_tests]Budget::deadline retorna o prazo" time="0.0168241" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::total soma peças e mão de obra" classname="[unit_tests]Budget::total soma peças e mão de obra" time="0.0104228" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::serialize e deserialize preservam os valores" classname="[unit_tests]Budget::serialize e deserialize preservam os valores" time="0.0102858" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget preserva valores ao copiar e mover" classname="[unit_tests]Budget preserva valores ao copiar e mover" time="0.0128438" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OrderStatus enum mantém estados distintos" classname="[unit_tests]OrderStatus enum mantém estados distintos" time="0.0137821" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OrderError enum mantém erros distintos" classname="[unit_tests]OrderError enum mantém erros distintos" time="0.0126765" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::insert atribui IDs sequenciais" classname="[unit_tests]FakeRepository::insert atribui IDs sequenciais" time="0.0109596" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository funciona pela interface ServiceOrderRepository" classname="[unit_tests]FakeRepository funciona pela interface ServiceOrderRepository" time="0.0101052" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::findById trata IDs existentes, ausentes e cópias" classname="[unit_tests]FakeRepository::findById trata IDs existentes, ausentes e cópias" time="0.0115373" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::update substitui somente a ordem identificada" classname="[unit_tests]FakeRepository::update substitui somente a ordem identificada" time="0.0114588" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::update rejeita ordem sem ID armazenado" classname="[unit_tests]FakeRepository::update rejeita ordem sem ID armazenado" time="0.0116604" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::updateIfState grava apenas no estado esperado" classname="[unit_tests]FakeRepository::updateIfState grava apenas no estado esperado" time="0.0124079" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listByState filtra cada estado" classname="[unit_tests]FakeRepository::listByState filtra cada estado" time="0.0131926" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listByCustomer filtra pelo cliente" classname="[unit_tests]FakeRepository::listByCustomer filtra pelo cliente" time="0.0142625" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listByMechanic filtra pelo mecânico" classname="[unit_tests]FakeRepository::listByMechanic filtra pelo mecânico" time="0.0159023" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listAll preserva ordem de inserção" classname="[unit_tests]FakeRepository::listAll preserva ordem de inserção" time="0.0178142" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]HandleBody copia com posse independente e protege a autoatribuição" classname="[unit_tests]HandleBody copia com posse independente e protege a autoatribuição" time="0.0180067" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]HandleBody preserva destino quando a cópia do corpo falha" classname="[unit_tests]HandleBody preserva destino quando a cópia do corpo falha" time="0.0192775" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::NecessaryPart cria peças vazias ou preenchidas" classname="[unit_tests]NecessaryPart::NecessaryPart cria peças vazias ou preenchidas" time="0.0202394" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::description retorna a descrição" classname="[unit_tests]NecessaryPart::description retorna a descrição" time="0.0139815" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::quantity retorna a quantidade" classname="[unit_tests]NecessaryPart::quantity retorna a quantidade" time="0.00947189" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::serialize e deserialize preservam os dados" classname="[unit_tests]NecessaryPart::serialize e deserialize preservam os dados" time="0.0110829" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart preserva os dados ao copiar e mover" classname="[unit_tests]NecessaryPart preserva os dados ao copiar e mover" time="0.0120092" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OpeningData suporta inicialização padrão e completa" classname="[unit_tests]OpeningData suporta inicialização padrão e completa" time="0.0118997" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OpeningData::OpeningData recebe dados de abertura" classname="[unit_tests]OpeningData::OpeningData recebe dados de abertura" time="0.0187557" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OpeningData permite atribuição e movimentação independentes" classname="[unit_tests]OpeningData permite atribuição e movimentação independentes" time="0.0115278" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Pacote agrega itens em três níveis e remove filhos em ordem" classname="[unit_tests]Pacote agrega itens em três níveis e remove filhos em ordem" time="0.0135622" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Itens inválidos e somas fora da faixa são rejeitados" classname="[unit_tests]Itens inválidos e somas fora da faixa são rejeitados" time="0.0104249" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cópia de pacote é profunda e movimento conserva os filhos" classname="[unit_tests]Cópia de pacote é profunda e movimento conserva os filhos" time="0.0109415" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Pacote rejeita inclusão de um ancestral e mantém a propriedade" classname="[unit_tests]Pacote rejeita inclusão de um ancestral e mantém a propriedade" time="0.0110272" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::ServiceOrder inicia uma ordem válida" classname="[unit_tests]ServiceOrder::ServiceOrder inicia uma ordem válida" time="0.0164169" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::id retorna o identificador" classname="[unit_tests]ServiceOrder::id retorna o identificador" time="0.0163879" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::clientId retorna o cliente" classname="[unit_tests]ServiceOrder::clientId retorna o cliente" time="0.0201673" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::mechanicId retorna o mecânico" classname="[unit_tests]ServiceOrder::mechanicId retorna o mecânico" time="0.0187967" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::vehicle retorna o veículo" classname="[unit_tests]ServiceOrder::vehicle retorna o veículo" time="0.0183543" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::diagnosis retorna o diagnóstico" classname="[unit_tests]ServiceOrder::diagnosis retorna o diagnóstico" time="0.0159417" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::parts retorna as peças" classname="[unit_tests]ServiceOrder::parts retorna as peças" time="0.0237114" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::labor retorna a mão de obra" classname="[unit_tests]ServiceOrder::labor retorna a mão de obra" time="0.0142849" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::deadline retorna o prazo" classname="[unit_tests]ServiceOrder::deadline retorna o prazo" time="0.0172389" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::state retorna o estado atual" classname="[unit_tests]ServiceOrder::state retorna o estado atual" time="0.014643" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::budget retorna orçamento vazio ou anexado" classname="[unit_tests]ServiceOrder::budget retorna orçamento vazio ou anexado" time="0.0162947" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::history retorna transições cronológicas" classname="[unit_tests]ServiceOrder::history retorna transições cronológicas" time="0.0207505" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::assignId define o identificador" classname="[unit_tests]ServiceOrder::assignId define o identificador" time="0.0185028" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::canTransition aceita apenas saídas de PendingBudget" classname="[unit_tests]ServiceOrder::canTransition aceita apenas saídas de PendingBudget" time="0.0184187" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::transition registra estado, responsável e instante" classname="[unit_tests]ServiceOrder::transition registra estado, responsável e instante" time="0.019715" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::attachBudget respeita o estado da ordem" classname="[unit_tests]ServiceOrder::attachBudget respeita o estado da ordem" time="0.020126" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::serialize e deserialize preservam o estado completo" classname="[unit_tests]ServiceOrder::serialize e deserialize preservam o estado completo" time="0.0217441" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder mantém cópias independentes" classname="[unit_tests]ServiceOrder mantém cópias independentes" time="0.0217443" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder movida reinicia como ordem vazia" classname="[unit_tests]ServiceOrder movida reinicia como ordem vazia" time="0.0181451" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::fromSnapshot preserva dados históricos e orçamento" classname="[unit_tests]ServiceOrder::fromSnapshot preserva dados históricos e orçamento" time="0.0206501" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido" classname="[unit_tests]ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido" time="0.0215048" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::openSO valida permissao e cria ordem" classname="[unit_tests]ServiceOrderService::openSO valida permissao e cria ordem" time="0.019418" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::searchNewSO lista OS pendentes" classname="[unit_tests]ServiceOrderService::searchNewSO lista OS pendentes" time="0.0191356" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::sendBudget atualiza somente uma OS elegivel" classname="[unit_tests]ServiceOrderService::sendBudget atualiza somente uma OS elegivel" time="0.0227479" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::rejectDueLackOfStock registra recusa" classname="[unit_tests]ServiceOrderService::rejectDueLackOfStock registra recusa" time="0.0210711" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::checkSO aplica visibilidade por perfil" classname="[unit_tests]ServiceOrderService::checkSO aplica visibilidade por perfil" time="0.0189964" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::checkSOById e alias checkSO distinguem acesso" classname="[unit_tests]ServiceOrderService::checkSOById e alias checkSO distinguem acesso" time="0.0210334" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::listRejectedDueLackOfStock restringe perfil" classname="[unit_tests]ServiceOrderService::listRejectedDueLackOfStock restringe perfil" time="0.0187617" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]SqliteRepository insert e findById persistem ordens" classname="[unit_tests]SqliteRepository insert e findById persistem ordens" time="0.022449" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]SqliteRepository update altera a ordem gravada" classname="[unit_tests]SqliteRepository update altera a ordem gravada" time="0.0321744" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]SqliteRepository listBy filtra registros" classname="[unit_tests]SqliteRepository listBy filtra registros" time="0.0262981" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]SqliteRepository rejeita update de identificador inexistente" classname="[unit_tests]SqliteRepository rejeita update de identificador inexistente" time="0.029315" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]SqliteRepository remove banco temporario ao sair do escopo" classname="[unit_tests]SqliteRepository remove banco temporario ao sair do escopo" time="0.0268188" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::StatusHistory cria histórico padrão ou preenchido" classname="[unit_tests]StatusHistory::StatusHistory cria histórico padrão ou preenchido" time="0.0172061" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::previousState retorna o estado anterior" classname="[unit_tests]StatusHistory::previousState retorna o estado anterior" time="0.0189532" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::newState retorna o novo estado" classname="[unit_tests]StatusHistory::newState retorna o novo estado" time="0.018502" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::responsibleId retorna o responsável" classname="[unit_tests]StatusHistory::responsibleId retorna o responsável" time="0.0231192" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::instant retorna o instante" classname="[unit_tests]StatusHistory::instant retorna o instante" time="0.0214451" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::serialize e deserialize preservam os dados" classname="[unit_tests]StatusHistory::serialize e deserialize preservam os dados" time="0.0141734" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory preserva valores ao copiar e mover" classname="[unit_tests]StatusHistory preserva valores ao copiar e mover" time="0.0130153" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::User constrói usuários com perfis distintos" classname="[unit_tests]User::User constrói usuários com perfis distintos" time="0.0218456" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::id retorna o identificador" classname="[unit_tests]User::id retorna o identificador" time="0.0110924" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::name retorna o nome" classname="[unit_tests]User::name retorna o nome" time="0.0105186" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::role retorna o perfil" classname="[unit_tests]User::role retorna o perfil" time="0.0114429" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User preserva valores ao copiar, atribuir e mover" classname="[unit_tests]User preserva valores ao copiar, atribuir e mover" time="0.0120162" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User não pode ser construído sem argumentos" classname="[unit_tests]User não pode ser construído sem argumentos" time="0.0111032" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::Vehicle cria veículo vazio ou preenchido" classname="[unit_tests]Vehicle::Vehicle cria veículo vazio ou preenchido" time="0.011554" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::plate retorna a placa" classname="[unit_tests]Vehicle::plate retorna a placa" time="0.0123543" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::model retorna o modelo" classname="[unit_tests]Vehicle::model retorna o modelo" time="0.0116901" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::year retorna o ano" classname="[unit_tests]Vehicle::year retorna o ano" time="0.0117942" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::serialize e Vehicle::deserialize preservam os dados" classname="[unit_tests]Vehicle::serialize e Vehicle::deserialize preservam os dados" time="0.0121342" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle preserva os dados ao copiar e mover" classname="[unit_tests]Vehicle preserva os dados ao copiar e mover" time="0.0125646" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]AppConfig tem instancia unica e padroes explicitos" classname="[unit_tests]AppConfig tem instancia unica e padroes explicitos" time="0.0117494" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]AppConfig valida e conserva snapshots independentes" classname="[unit_tests]AppConfig valida e conserva snapshots independentes" time="0.0119637" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]validateSettings aceita configuração válida e rejeita valores inválidos" classname="[unit_tests]validateSettings aceita configuração válida e rejeita valores inválidos" time="0.0119975" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]DefaultServicePolicy valida acesso e dados" classname="[unit_tests]DefaultServicePolicy valida acesso e dados" time="0.0124596" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cada OrderError tem mensagem definida" classname="[unit_tests]Cada OrderError tem mensagem definida" time="0.0114044" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]As mensagens de erro sao distintas entre si" classname="[unit_tests]As mensagens de erro sao distintas entre si" time="0.0113791" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]As mensagens estao em portugues conforme o contrato da GUI" classname="[unit_tests]As mensagens estao em portugues conforme o contrato da GUI" time="0.0123706" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]kAll lista todos os valores de OrderError e nenhum cai na mensagem generica" classname="[unit_tests]kAll lista todos os valores de OrderError e nenhum cai na mensagem generica" time="0.0118827" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Valor fora do enum resulta em mensagem generica" classname="[unit_tests]Valor fora do enum resulta em mensagem generica" time="0.0118294" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]A janela principal abre com o nome da empresa e sem navegacao" classname="[unit_tests]A janela principal abre com o nome da empresa e sem navegacao" time="0.0277638" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cada perfil ve so as telas do seu mapa" classname="[unit_tests]Cada perfil ve so as telas do seu mapa" time="0.0238972" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Telas nao permitidas ao perfil sao ignoradas" classname="[unit_tests]Telas nao permitidas ao perfil sao ignoradas" time="0.0350718" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]A tela de identificacao entrega o User escolhido" classname="[unit_tests]A tela de identificacao entrega o User escolhido" time="0.0231768" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Trocar usuario remove a navegacao" classname="[unit_tests]Trocar usuario remove a navegacao" time="0.0286941" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Erros sao exibidos na barra de status com a mensagem em portugues" classname="[unit_tests]Erros sao exibidos na barra de status com a mensagem em portugues" time="0.0262087" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cada perfil ve so o menu do seu mapa" classname="[unit_tests]Cada perfil ve so o menu do seu mapa" time="0.0182566" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Telas restritas nao sao acessiveis a outros perfis" classname="[unit_tests]Telas restritas nao sao acessiveis a outros perfis" time="0.0130048" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Almoxarife nao acessa a consulta de OS" classname="[unit_tests]Almoxarife nao acessa a consulta de OS" time="0.0224286" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Todo perfil acessa a identificacao e todo item de menu e permitido" classname="[unit_tests]Todo perfil acessa a identificacao e todo item de menu e permitido" time="0.0201893" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Titulos e nomes de perfil estao definidos" classname="[unit_tests]Titulos e nomes de perfil estao definidos" time="0.0194632" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: sem usuario o servico nao e chamado" classname="[unit_tests]Abrir OS: sem usuario o servico nao e chamado" time="0.0272906" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: os dados do formulario chegam ao servico" classname="[unit_tests]Abrir OS: os dados do formulario chegam ao servico" time="0.030325" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: sucesso emite o identificador e limpa o formulario" classname="[unit_tests]Abrir OS: sucesso emite o identificador e limpa o formulario" time="0.0295905" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: erro do servico e mostrado e o formulario e mantido" classname="[unit_tests]Abrir OS: erro do servico e mostrado e o formulario e mantido" time="0.0312318" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas" classname="[unit_tests]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas" time="0.0298248" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico" classname="[unit_tests]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico" time="0.032448" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: sem pecas o formulario segue para o servico, que decide" classname="[unit_tests]Abrir OS: sem pecas o formulario segue para o servico, que decide" time="0.0226202" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: OS sem orcamento mostra dados e historico vazio" classname="[unit_tests]Detalhe: OS sem orcamento mostra dados e historico vazio" time="0.0272656" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: OS com orcamento mostra total e historico de transicoes" classname="[unit_tests]Detalhe: OS com orcamento mostra total e historico de transicoes" time="0.02122" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: erro do servico e mostrado e nada fica exibido" classname="[unit_tests]Detalhe: erro do servico e mostrado e nada fica exibido" time="0.0212107" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: voltar emite backRequested" classname="[unit_tests]Detalhe: voltar emite backRequested" time="0.0221495" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues" classname="[unit_tests]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues" time="0.0259918" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Listagem: erro do servico e mostrado e a lista fica vazia" classname="[unit_tests]Listagem: erro do servico e mostrado e a lista fica vazia" time="0.0280983" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Listagem: pedir detalhe emite o identificador da OS selecionada" classname="[unit_tests]Listagem: pedir detalhe emite o identificador da OS selecionada" time="0.0300963" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: a lista mostra as ordens devolvidas pelo servico" classname="[unit_tests]OS pendentes: a lista mostra as ordens devolvidas pelo servico" time="0.0218849" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: erro do servico e mostrado e a lista fica vazia" classname="[unit_tests]OS pendentes: erro do servico e mostrado e a lista fica vazia" time="0.0188026" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: enviar orcamento entrega a OS selecionada" classname="[unit_tests]OS pendentes: enviar orcamento entrega a OS selecionada" time="0.0206701" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: recusa por falta de estoque" classname="[unit_tests]OS pendentes: recusa por falta de estoque" time="0.0218337" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Recusadas: o Gerente ve as ordens devolvidas pelo servico" classname="[unit_tests]Recusadas: o Gerente ve as ordens devolvidas pelo servico" time="0.0193261" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Recusadas: outro perfil recebe o erro do servico" classname="[unit_tests]Recusadas: outro perfil recebe o erro do servico" time="0.0156912" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Recusadas: pedir detalhe emite a OS selecionada" classname="[unit_tests]Recusadas: pedir detalhe emite a OS selecionada" time="0.0160249" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total" classname="[unit_tests]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total" time="0.0153764" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: envio chega ao servico e emite budgetSent" classname="[unit_tests]Orcamento: envio chega ao servico e emite budgetSent" time="0.0168734" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: erro do servico e mostrado e nada e emitido" classname="[unit_tests]Orcamento: erro do servico e mostrado e nada e emitido" time="0.0231193" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: sem OS escolhida o servico nao e chamado" classname="[unit_tests]Orcamento: sem OS escolhida o servico nao e chamado" time="0.0157863" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: voltar emite cancelled" classname="[unit_tests]Orcamento: voltar emite cancelled" time="0.0155811" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: OS nao encontrada no envio mostra a mensagem correta" classname="[unit_tests]Orcamento: OS nao encontrada no envio mostra a mensagem correta" time="0.0195846" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico" classname="[unit_tests]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico" time="0.022731" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Prazo: converte unidades para dias" classname="[unit_tests]Prazo: converte unidades para dias" time="0.0160668" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[unit_tests]Prazo: respeita limites e restaura unidade" classname="[unit_tests]Prazo: respeita limites e restaura unidade" time="0.0182563" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-01.1 - Abertura valida" classname="[funcional_tests]Scenario: CT-01.1 - Abertura valida" time="0.0257926" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-01.2 - Unicidade" classname="[funcional_tests]Scenario: CT-01.2 - Unicidade" time="0.0289104" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-01.3 - Dados invalidos" classname="[funcional_tests]Scenario: CT-01.3 - Dados invalidos" time="0.0465219" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.1 - Pesquisa de OS pendentes" classname="[funcional_tests]Scenario: CT-02.1 - Pesquisa de OS pendentes" time="0.0288185" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.2 - Orcamento valido" classname="[funcional_tests]Scenario: CT-02.2 - Orcamento valido" time="0.0266449" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.3 - Perfil indevido" classname="[funcional_tests]Scenario: CT-02.3 - Perfil indevido" time="0.0256906" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.4 - Dados do orcamento invalidos" classname="[funcional_tests]Scenario: CT-02.4 - Dados do orcamento invalidos" time="0.0342231" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.5 - Numero inexistente" classname="[funcional_tests]Scenario: CT-02.5 - Numero inexistente" time="0.030874" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.6 - Estado incompativel" classname="[funcional_tests]Scenario: CT-02.6 - Estado incompativel" time="0.0388241" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.2 - Orçamento elaborado com pacote de três níveis" classname="[funcional_tests]Scenario: CT-02.2 - Orçamento elaborado com pacote de três níveis" time="0.0266156" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.1 - Recusa valida" classname="[funcional_tests]Scenario: CT-03.1 - Recusa valida" time="0.0302695" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.2 - Recusa sem permissao" classname="[funcional_tests]Scenario: CT-03.2 - Recusa sem permissao" time="0.0278208" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.3 - Transicao proibida" classname="[funcional_tests]Scenario: CT-03.3 - Transicao proibida" time="0.0354763" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.4 - OS inexistente" classname="[funcional_tests]Scenario: CT-03.4 - OS inexistente" time="0.0285542" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.1 - Lista do gerente" classname="[funcional_tests]Scenario: CT-04.1 - Lista do gerente" time="0.0248439" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.2 - Lista do cliente" classname="[funcional_tests]Scenario: CT-04.2 - Lista do cliente" time="0.0401795" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.3 - Lista do mecanico" classname="[funcional_tests]Scenario: CT-04.3 - Lista do mecanico" time="0.0304884" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.4 - Almoxarife na lista geral" classname="[funcional_tests]Scenario: CT-04.4 - Almoxarife na lista geral" time="0.0290794" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.5 - Numero visivel" classname="[funcional_tests]Scenario: CT-04.5 - Numero visivel" time="0.0259878" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.6 - Numero nao visivel" classname="[funcional_tests]Scenario: CT-04.6 - Numero nao visivel" time="0.0236948" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.7 - Numero inexistente" classname="[funcional_tests]Scenario: CT-04.7 - Numero inexistente" time="0.0256113" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.8 - Relacao de recusas" classname="[funcional_tests]Scenario: CT-04.8 - Relacao de recusas" time="0.0359017" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.9 - Recusas sem permissao" classname="[funcional_tests]Scenario: CT-04.9 - Recusas sem permissao" time="0.0243945" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.10 - Somente leitura" classname="[funcional_tests]Scenario: CT-04.10 - Somente leitura" time="0.0297086" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.11 - Numero pelo almoxarife" classname="[funcional_tests]Scenario: CT-04.11 - Numero pelo almoxarife" time="0.030197" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra" classname="[integration_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra" time="0.0498451" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id" classname="[integration_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id" time="0.0590745" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id" classname="[integration_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id" time="0.0484204" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço" classname="[integration_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço" time="0.0891716" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI" classname="[integration_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI" time="0.0524554" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Almoxarife lista as OS pendentes de orçamento" classname="[integration_tests]Scenario: Almoxarife lista as OS pendentes de orçamento" time="0.0374549" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Almoxarife envia o orçamento de uma OS" classname="[integration_tests]Scenario: Almoxarife envia o orçamento de uma OS" time="0.0708201" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Almoxarife recusa uma OS por falta de estoque" classname="[integration_tests]Scenario: Almoxarife recusa uma OS por falta de estoque" time="0.025277" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas" classname="[integration_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas" time="0.0295222" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Mecânico consulta apenas as OS que ele abriu" classname="[integration_tests]Scenario: Mecânico consulta apenas as OS que ele abriu" time="0.0334751" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma" classname="[integration_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma" time="0.0426263" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" classname="[integration_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" time="0.0466575" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" classname="[integration_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" time="0.0376606" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" classname="[integration_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" time="0.0569545" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Perfis não alcançam telas de outros perfis" classname="[integration_tests]Scenario: Perfis não alcançam telas de outros perfis" time="0.0507182" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" classname="[integration_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" time="0.0400895" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" classname="[integration_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" time="0.0323291" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" classname="[integration_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" time="0.0480624" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife" classname="[integration_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife" time="0.0761713" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" classname="[integration_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" time="0.0679532" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista" classname="[integration_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista" time="0.0621695" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada" classname="[integration_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada" time="0.0663205" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" classname="[integration_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" time="0.0532793" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Transicoes concorrentes confirmam apenas um resultado" classname="[integration_tests]Transicoes concorrentes confirmam apenas um resultado" time="0.0245595" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: lista, detalhe e volta para a lista" classname="[integration_tests]Janela: lista, detalhe e volta para a lista" time="0.0407536" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas" classname="[integration_tests]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas" time="0.0278042" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: perfil sem permissao nao alcanca as recusadas" classname="[integration_tests]Janela: perfil sem permissao nao alcanca as recusadas" time="0.0376462" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: com gateway o Mecanico recebe o formulario real" classname="[integration_tests]Janela: com gateway o Mecanico recebe o formulario real" time="0.0255263" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar" classname="[integration_tests]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar" time="0.0251842" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: voltar do orcamento retorna a lista de pendentes" classname="[integration_tests]Janela: voltar do orcamento retorna a lista de pendentes" time="0.0301579" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Trocar de usuario limpa o formulario de abertura de OS" classname="[integration_tests]Trocar de usuario limpa o formulario de abertura de OS" time="0.0274063" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Trocar de usuario limpa o campo de busca por numero da OS" classname="[integration_tests]Trocar de usuario limpa o campo de busca por numero da OS" time="0.0355919" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]As politicas padrao e alternativa satisfazem o contrato estatico" classname="[integration_tests]As politicas padrao e alternativa satisfazem o contrato estatico" time="0.01205" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: openSO somente Mecanico" classname="[integration_tests]Permissoes: openSO somente Mecanico" time="0.0120535" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife" classname="[integration_tests]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife" time="0.00988071" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: permissao e verificada antes de dados invalidos e de existencia" classname="[integration_tests]Permissoes: permissao e verificada antes de dados invalidos e de existencia" time="0.0111366" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: dados invalidos sao verificados antes da existencia da OS" classname="[integration_tests]Permissoes: dados invalidos sao verificados antes da existencia da OS" time="0.0224966" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao" classname="[integration_tests]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao" time="0.0238496" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: lista de recusadas somente Gerente" classname="[integration_tests]Permissoes: lista de recusadas somente Gerente" time="0.0150393" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia" classname="[integration_tests]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia" time="0.013881" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)" classname="[integration_tests]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)" time="0.0150313" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: usa o repositorio injetado (le dados ja existentes)" classname="[integration_tests]Service: usa o repositorio injetado (le dados ja existentes)" time="0.0207455" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: contrato atende chamadas por referencia e ponteiro da interface" classname="[integration_tests]Service: contrato atende chamadas por referencia e ponteiro da interface" time="0.0163172" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: grava no repositorio injetado" classname="[integration_tests]Service: grava no repositorio injetado" time="0.019374" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: dois servicos sobre o mesmo repositorio compartilham os dados" classname="[integration_tests]Service: dois servicos sobre o mesmo repositorio compartilham os dados" time="0.0201475" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: servicos com repositorios distintos sao isolados" classname="[integration_tests]Service: servicos com repositorios distintos sao isolados" time="0.0186035" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]O cliente escolhe a política do serviço em compilação" classname="[integration_tests]O cliente escolhe a política do serviço em compilação" time="0.016173" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Clientes selecionam políticas de abertura e orçamento pelo tipo" classname="[integration_tests]Scenario: Clientes selecionam políticas de abertura e orçamento pelo tipo" time="0.0184828" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Cliente seleciona autorização e visibilidade pelo tipo" classname="[integration_tests]Scenario: Cliente seleciona autorização e visibilidade pelo tipo" time="0.0184929" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository" classname="[integration_tests]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository" time="0.02037" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: erros de negocio nao chamam insert nem update" classname="[integration_tests]Integracao: erros de negocio nao chamam insert nem update" time="0.0234812" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: consultas nao escrevem no repositorio" classname="[integration_tests]Integracao: consultas nao escrevem no repositorio" time="0.0132773" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar" classname="[integration_tests]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar" time="0.0127233" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente" classname="[integration_tests]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente" time="0.0235988" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: identificadores gerados sao unicos em varias aberturas" classname="[integration_tests]Integracao: identificadores gerados sao unicos em varias aberturas" time="0.0183414" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: OS aberta guarda o mecanico do usuario autenticado" classname="[integration_tests]Integracao: OS aberta guarda o mecanico do usuario autenticado" time="0.0198388" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente" classname="[integration_tests]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente" time="0.0262348" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite preserva a ordem completa em dois ciclos de reabertura" classname="[integration_tests]SQLite preserva a ordem completa em dois ciclos de reabertura" time="0.0363299" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente" classname="[integration_tests]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente" time="0.0241738" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite reverte ordem e dependentes quando uma gravacao falha" classname="[integration_tests]SQLite reverte ordem e dependentes quando uma gravacao falha" time="0.0259735" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite aplica chaves estrangeiras na propria conexao de escrita" classname="[integration_tests]SQLite aplica chaves estrangeiras na propria conexao de escrita" time="0.0296385" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite rejeita esquema mais novo e conserva os registros" classname="[integration_tests]SQLite rejeita esquema mais novo e conserva os registros" time="0.0304463" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite reverte gravação ignorada por trigger" classname="[integration_tests]SQLite reverte gravação ignorada por trigger" time="0.029598" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite recusa banco sem versão com tabela homônima e o preserva" classname="[integration_tests]SQLite recusa banco sem versão com tabela homônima e o preserva" time="0.0256657" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite reverte atualização quando trigger mantém dependente removido" classname="[integration_tests]SQLite reverte atualização quando trigger mantém dependente removido" time="0.0289255" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite desfaz inserção que excederia o intervalo de IDs" classname="[integration_tests]SQLite desfaz inserção que excederia o intervalo de IDs" time="0.0251127" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: SQLite recupera orçamento consolidado de pacote após reabrir" classname="[integration_tests]Scenario: SQLite recupera orçamento consolidado de pacote após reabrir" time="0.02718" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabricas da API criam repositorios em memoria e SQLite" classname="[integration_tests]Fabricas da API criam repositorios em memoria e SQLite" time="0.0149731" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica padrão persiste em SQLite sem selecionar um backend" classname="[integration_tests]Fabrica padrão persiste em SQLite sem selecionar um backend" time="0.016743" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica padrão rejeita o valor legado do backend de arquivo" classname="[integration_tests]Fabrica padrão rejeita o valor legado do backend de arquivo" time="0.00557934" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica padrao rejeita repositorio desconhecido" classname="[integration_tests]Fabrica padrao rejeita repositorio desconhecido" time="0.00529473" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC executa os quatro casos de uso e aceita substituicao" classname="[integration_tests]IoC executa os quatro casos de uso e aceita substituicao" time="0.0283431" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC rejeita dependencias ausentes" classname="[integration_tests]IoC rejeita dependencias ausentes" time="0.00533806" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC gerencia a vida de componentes fornecidos pelo cliente" classname="[integration_tests]IoC gerencia a vida de componentes fornecidos pelo cliente" time="0.0052948" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC valida a configuracao e exige uma apresentacao" classname="[integration_tests]IoC valida a configuracao e exige uma apresentacao" time="0.00421038" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC delega a validação da persistência à fábrica fornecida" classname="[integration_tests]IoC delega a validação da persistência à fábrica fornecida" time="0.00568749" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Cliente injeta validadores e política no serviço padrão" classname="[integration_tests]Cliente injeta validadores e política no serviço padrão" time="0.0188438" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC abre a GUI oficial e persiste a ordem criada pelo formulario" classname="[integration_tests]IoC abre a GUI oficial e persiste a ordem criada pelo formulario" time="0.0546882" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica Qt rejeita execucao fora de uma QApplication" classname="[integration_tests]Fabrica Qt rejeita execucao fora de uma QApplication" time="0.0177795" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" classname="[integration_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" time="0.0627306" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]A mesma GUI funciona com os repositórios Sqlite e Memory" classname="[integration_tests]A mesma GUI funciona com os repositórios Sqlite e Memory" time="0.0514806" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis" classname="[integration_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis" time="0.116913" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: GUI SQLite recusa OS somente após confirmação" classname="[integration_tests]Scenario: GUI SQLite recusa OS somente após confirmação" time="0.0685535" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[gui] SQLite após reinício da GUI" classname="[gui] SQLite após reinício da GUI" time="0.0906058" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out>-- write: Filters: [restart-write]
+Randomness seeded to: 2921140786
+===============================================================================
+All tests passed (31 assertions in 1 test case)
+
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+
+-- read: Filters: [restart-read]
+Randomness seeded to: 1396778469
+===============================================================================
+All tests passed (17 assertions in 1 test case)
+
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for mor...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="[gui] app grafico" classname="[gui] app grafico" time="0.146862" status="run">
+		<properties>
+			<property name="cmake_labels" value="gui"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] símbolos públicos" classname="[integration] símbolos públicos" time="0.0253187" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] app convencional" classname="[integration] app convencional" time="0.199449" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] CLI compatível da develop" classname="[integration] CLI compatível da develop" time="0.185127" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+</testsuite>

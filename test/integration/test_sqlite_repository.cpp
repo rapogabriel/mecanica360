@@ -16,6 +16,7 @@
 #include <type_traits>
 
 #include "SqliteRepository.h"
+#include "ServiceOrderApi.h"
 #include "../Fixtures.h"
 #include "../TemporaryDirectory.h"
 
@@ -336,4 +337,37 @@ TEST_CASE("SQLite desfaz inserção que excederia o intervalo de IDs",
     REQUIRE(stored.size() == 1);
     CHECK(stored.front().id() == 1);
     CHECK(stored.front().clientId() == 10);
+}
+/** @brief Reabre SQLite após enviar o orçamento consolidado de três níveis. */
+SCENARIO("SQLite recupera orçamento consolidado de pacote após reabrir", "[integration][sqlite][composite]") {
+    TemporaryDirectory directory;
+    const auto db = (directory.path / "orders.db").string();
+    GIVEN("uma OS aberta em SQLite e um pacote com subpacote") {
+        ServicePackage package;
+        auto nested = std::make_unique<ServicePackage>();
+        nested->add(std::make_unique<ServiceItem>(125, 2));
+        package.add(std::move(nested));
+        package.add(std::make_unique<ServiceItem>(75, 3));
+        int id = 0;
+        {
+            SqliteRepository writer(db);
+            auto service = defaultServiceFactory().create(writer);
+            id = service->openSO(mechanic(), validOpening()).value();
+            REQUIRE(service->sendBudget(stockroom(), id, makeServiceBudget(50, package)));
+        }
+        WHEN("uma nova conexão consulta o banco") {
+            SqliteRepository reader(db);
+            auto service = defaultServiceFactory().create(reader);
+            const auto order = service->checkSOById(manager(), id);
+            THEN("a ordem preserva valores agregados, estado e histórico") {
+                REQUIRE(order);
+                CHECK(order->state() == OrderStatus::PendingAcceptance);
+                const auto budget = order->budget();
+                REQUIRE(budget);
+                CHECK(budget->total() == 250);
+                CHECK(budget->deadline() == 5);
+                REQUIRE(order->history().size() == 1);
+            }
+        }
+    }
 }

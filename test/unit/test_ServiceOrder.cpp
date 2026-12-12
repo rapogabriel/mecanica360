@@ -1,3 +1,7 @@
+/**
+ * @file test_ServiceOrder.cpp
+ * @brief Verifica identidade, orçamento, histórico, serialização e estado da ordem sob cópia, movimento e transições.
+ */
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
@@ -8,7 +12,7 @@
 
 #include "ServiceOrder.h"
 #include "../Fixtures.h"
-#include "TemporaryTestDirectory.h"
+#include "../TemporaryTestDirectory.h"
 
 using namespace fx;
 
@@ -209,4 +213,52 @@ TEST_CASE("ServiceOrder mantém cópias independentes", "[unit][ServiceOrder]") 
         CHECK(moveAssigned.id() == original.id());
         CHECK(moveAssigned.budget()->total() == Catch::Approx(5.75));
     }
+}
+
+/** @brief Uma ordem movida pode ser consultada, copiada e reutilizada. */
+TEST_CASE("ServiceOrder movida reinicia como ordem vazia", "[unit][handle-body]") {
+    ServiceOrder source(validOpening(), 7);
+    source.assignId(15);
+    source.attachBudget(Budget(1, 2, 3));
+    source.transition(OrderStatus::PendingAcceptance, 3);
+    ServiceOrder destination(std::move(source));
+    CHECK(destination.id() == 15);
+    REQUIRE(destination.history().size() == 1);
+    CHECK(source.id() == 0);
+    CHECK(source.state() == OrderStatus::PendingBudget);
+    CHECK(source.history().empty());
+    CHECK_FALSE(source.budget());
+    ServiceOrder copy(source);
+    CHECK(copy.id() == 0);
+    source = destination;
+    CHECK(source.state() == OrderStatus::PendingAcceptance);
+    CHECK(source.history().size() == 1);
+}
+
+/** @brief Reconstrói uma OS persistida sem gerar outro evento nem mudar o timestamp. */
+TEST_CASE("ServiceOrder::fromSnapshot preserva dados históricos e orçamento", "[unit][snapshot]") {
+    const auto data = validOpening(42);
+    const auto instant = std::time_t{12345};
+    const auto order = ServiceOrder::fromSnapshot(
+        21, data, 7, OrderStatus::PendingAcceptance, Budget(100, 200, 3),
+        {StatusHistory(OrderStatus::PendingBudget, OrderStatus::PendingAcceptance, 5, instant)});
+
+    CHECK(order.id() == 21);
+    CHECK(order.clientId() == 42);
+    CHECK(order.mechanicId() == 7);
+    CHECK(order.vehicle().plate() == data.vehicle.plate());
+    REQUIRE(order.parts().size() == data.parts.size());
+    CHECK(order.state() == OrderStatus::PendingAcceptance);
+    REQUIRE(order.budget());
+    CHECK(order.budget()->total() == 300);
+    REQUIRE(order.history().size() == 1);
+    CHECK(order.history().front().instant() == instant);
+    CHECK(order.history().front().responsibleId() == 5);
+}
+
+TEST_CASE("ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido", "[unit][snapshot]") {
+    CHECK_THROWS_AS(ServiceOrder::fromSnapshot(0, validOpening(), 7, OrderStatus::PendingBudget,
+                                              std::nullopt, {}), std::invalid_argument);
+    CHECK_THROWS_AS(ServiceOrder::fromSnapshot(1, validOpening(), 7, static_cast<OrderStatus>(99),
+                                              std::nullopt, {}), std::invalid_argument);
 }

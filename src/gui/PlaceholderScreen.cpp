@@ -1,6 +1,6 @@
 /**
  * @file PlaceholderScreen.cpp
- * @brief Implementação da tela provisória.
+ * @brief Monta uma página provisória para destinos sem formulário disponível.
  */
 
 #include "PlaceholderScreen.h"
@@ -11,6 +11,7 @@
 
 namespace mecanica360::gui {
 
+/// @brief Cria uma página de reserva para destinos sem tela de negócio.
 QWidget* makePlaceholderScreen(const QString& title, QWidget* parent) {
     auto* page = new QWidget(parent);
     auto* layout = new QVBoxLayout(page);

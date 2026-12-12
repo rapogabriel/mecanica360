@@ -1,3 +1,7 @@
+/**
+ * @file test_cu04_check.cpp
+ * @brief Cenários CU-04 nos backends memória e SQLite, pelo contrato do serviço.
+ */
 // CU-04 (checkSO, checkSOById e listRejectedDueLackOfStock): Cenarios CT-04.1 a CT-04.11.
 #include <algorithm>
 #include <catch2/catch_approx.hpp>
@@ -8,6 +12,7 @@
 
 using namespace fx;
 
+/** @test Identifica o Gerente e compara os IDs da lista com as ordens nos estados preparados. */
 SCENARIO("CT-04.1 - Lista do gerente", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -30,6 +35,7 @@ SCENARIO("CT-04.1 - Lista do gerente", "[func][cu04]") {
     }
 }
 
+/** @test Consulta como Cliente proprietário. Verifica que ordens alheias e recusadas ficam fora da lista. */
 SCENARIO("CT-04.2 - Lista do cliente", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -57,6 +63,7 @@ SCENARIO("CT-04.2 - Lista do cliente", "[func][cu04]") {
     }
 }
 
+/** @test Consulta como Mecânico responsável. Compara a lista com as ordens atribuídas ao perfil. */
 SCENARIO("CT-04.3 - Lista do mecanico", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -80,6 +87,7 @@ SCENARIO("CT-04.3 - Lista do mecanico", "[func][cu04]") {
     }
 }
 
+/** @test Usa o Almoxarife na consulta geral, reservada aos perfis autorizados pelo contrato. */
 SCENARIO("CT-04.4 - Almoxarife na lista geral", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -99,6 +107,7 @@ SCENARIO("CT-04.4 - Almoxarife na lista geral", "[func][cu04]") {
     }
 }
 
+/** @test Consulta um ID pertencente ao Cliente e confere identidade e dados da ordem. */
 SCENARIO("CT-04.5 - Numero visivel", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -122,6 +131,7 @@ SCENARIO("CT-04.5 - Numero visivel", "[func][cu04]") {
     }
 }
 
+/** @test Consulta como Cliente um ID de outro proprietário. Confere o contrato de visibilidade. */
 SCENARIO("CT-04.6 - Numero nao visivel", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -146,6 +156,7 @@ SCENARIO("CT-04.6 - Numero nao visivel", "[func][cu04]") {
     }
 }
 
+/** @test Consulta ID ausente como perfil autorizado. Verifica o erro específico. */
 SCENARIO("CT-04.7 - Numero inexistente", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -165,6 +176,7 @@ SCENARIO("CT-04.7 - Numero inexistente", "[func][cu04]") {
     }
 }
 
+/** @test Prepara ordens em estados distintos. Como Gerente, filtra pelas recusadas por falta de estoque. */
 SCENARIO("CT-04.8 - Relacao de recusas", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -188,6 +200,7 @@ SCENARIO("CT-04.8 - Relacao de recusas", "[func][cu04]") {
     }
 }
 
+/** @test Usa um papel sem acesso ao relatório de recusas e verifica o erro de permissão. */
 SCENARIO("CT-04.9 - Recusas sem permissao", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -207,6 +220,7 @@ SCENARIO("CT-04.9 - Recusas sem permissao", "[func][cu04]") {
     }
 }
 
+/** @test Tira snapshots antes e depois das consultas e confirma que orçamento, estado e histórico são preservados. */
 SCENARIO("CT-04.10 - Somente leitura", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -234,6 +248,7 @@ SCENARIO("CT-04.10 - Somente leitura", "[func][cu04]") {
     }
 }
 
+/** @test Consulta uma OS pendente e outra fora da fila com o Almoxarife. Confere a visibilidade por estado. */
 SCENARIO("CT-04.11 - Numero pelo almoxarife", "[func][cu04]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);

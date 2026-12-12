@@ -1,6 +1,6 @@
 /**
  * @file IdentificationScreen.cpp
- * @brief Implementação de gui::IdentificationScreen.
+ * @brief Valida o nome e entrega o usuário identificado com seu perfil à navegação.
  */
 
 #include "gui/IdentificationScreen.h"
@@ -18,13 +18,14 @@
 
 namespace mecanica360::gui {
 
+/// @brief Configura os controles e conecta as ações da tela de identificação.
 IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
     auto* outer = new QVBoxLayout(this);
     outer->addStretch(1);
 
     auto* box = new QWidget(this);
     box->setObjectName(QStringLiteral("loginCard"));
-    box->setFixedWidth(440);
+    box->setMaximumWidth(440);
     auto* form = new QVBoxLayout(box);
     form->setContentsMargins(30, 26, 30, 30);
     form->setSpacing(10);
@@ -57,9 +58,11 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
     confirmButton_->setProperty("primary", true);
     confirmButton_->setDefault(true);
 
-    auto addHint = [&](const QString& text) {
+    auto addHint = [&](const QString& text, QWidget* field) {
+        field->setAccessibleName(text);
         auto* hint = new QLabel(text, box);
         hint->setObjectName(QStringLiteral("hint"));
+        hint->setBuddy(field);
         form->addWidget(hint);
     };
 
@@ -67,7 +70,7 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
     logo->setObjectName(QStringLiteral("logo"));
     logo->setAlignment(Qt::AlignCenter);
     logo->setPixmap(QPixmap(QStringLiteral(":/mecanica360/logo.png"))
-        .scaled(300, 108, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        .scaled(248, 90, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     title->setAlignment(Qt::AlignCenter);
     title->setWordWrap(true);
@@ -79,11 +82,11 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
     form->addWidget(title);
     form->addWidget(subtitle);
     form->addSpacing(8);
-    addHint(QStringLiteral("Identificador"));
+    addHint(QStringLiteral("Identificador"), idEdit_);
     form->addWidget(idEdit_);
-    addHint(QStringLiteral("Nome"));
+    addHint(QStringLiteral("Nome"), nameEdit_);
     form->addWidget(nameEdit_);
-    addHint(QStringLiteral("Perfil"));
+    addHint(QStringLiteral("Perfil"), roleCombo_);
     form->addWidget(roleCombo_);
     form->addWidget(error_);
     form->addSpacing(8);
@@ -96,6 +99,7 @@ IdentificationScreen::IdentificationScreen(QWidget* parent) : QWidget(parent) {
     setTabOrder(nameEdit_, roleCombo_);
     setTabOrder(roleCombo_, confirmButton_);
 
+    /// @brief Valida a identificação antes de comunicar à janela qual usuário assumiu a sessão.
     connect(confirmButton_, &QPushButton::clicked, this, &IdentificationScreen::confirm);
     connect(nameEdit_, &QLineEdit::returnPressed, this, &IdentificationScreen::confirm);
 }

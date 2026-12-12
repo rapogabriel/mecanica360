@@ -1,3 +1,7 @@
+/**
+ * @file test_cu03_reject.cpp
+ * @brief Cenários CU-03 nos backends memória e SQLite, pelo contrato do serviço.
+ */
 // CU-03 (rejectDueLackOfStock): Cenarios CT-03.1 a CT-03.4.
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
@@ -7,6 +11,7 @@
 
 using namespace fx;
 
+/** @test Recusa uma ordem pendente com o Almoxarife. Confere estado, autor, ausência de orçamento e visibilidade. */
 SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -40,6 +45,7 @@ SCENARIO("CT-03.1 - Recusa valida", "[func][cu03]") {
     }
 }
 
+/** @test Tenta recusar com papel indevido e compara estado, orçamento e histórico antes e depois. */
 SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -61,6 +67,7 @@ SCENARIO("CT-03.2 - Recusa sem permissao", "[func][cu03]") {
     }
 }
 
+/** @test Tenta recusar ordens que já saíram da fila. Confere erro de estado e preservação dos dados. */
 SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -87,6 +94,7 @@ SCENARIO("CT-03.3 - Transicao proibida", "[func][cu03]") {
     }
 }
 
+/** @test Recusa um número que não existe. Confere o erro de inexistência sem introduzir registros. */
 SCENARIO("CT-03.4 - OS inexistente", "[func][cu03]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);

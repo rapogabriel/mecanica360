@@ -1,0 +1,157 @@
+File: /workspace/build/bin/libdataAccess.so
+ 0x0000000000000001 (NEEDED)             Shared library: [liblogicaNegocio.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+File: /workspace/build/bin/libgui.so
+ 0x0000000000000001 (NEEDED)             Shared library: [liblogicaNegocio.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libQt6Widgets.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libQt6Gui.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libGLX.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libOpenGL.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libQt6Core.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+File: /workspace/build/bin/liblogicaNegocio.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+/workspace/build/bin/libdataAccess.so:
+000000000000c559 T mecanica360::defaultRepositoryFactory()
+/workspace/build/bin/libgui.so:
+0000000000035787 T mecanica360::qtViewFactory()
+/workspace/build/bin/liblogicaNegocio.so:
+000000000000930e T mecanica360::ServiceItem::ServiceItem(double, int)
+000000000000930e T mecanica360::ServiceItem::ServiceItem(double, int)
+000000000000ca8e T mecanica360::ServiceOrder::transition(mecanica360::OrderStatus, int)
+000000000000cefc T mecanica360::ServiceOrder::deserialize(std::basic_ifstream<char, std::char_traits<char> >&)
+000000000000cb76 T mecanica360::ServiceOrder::attachBudget(mecanica360::Budget const&)
+000000000000c6da T mecanica360::ServiceOrder::fromSnapshot(int, mecanica360::OpeningData, int, mecanica360::OrderStatus, std::optional<mecanica360::Budget>, std::vector<mecanica360::StatusHistory, std::allocator<mecanica360::StatusHistory> >)
+000000000000ca26 T mecanica360::ServiceOrder::assignId(int)
+000000000000c4e2 T mecanica360::ServiceOrder::ServiceOrder(mecanica360::ServiceOrder&&)
+000000000000c84a T mecanica360::ServiceOrder::ServiceOrder(mecanica360::OpeningData const&, int)
+000000000000c42a T mecanica360::ServiceOrder::ServiceOrder(mecanica360::ServiceOrder const&)
+000000000000c3ec T mecanica360::ServiceOrder::ServiceOrder()
+000000000000c4e2 T mecanica360::ServiceOrder::ServiceOrder(mecanica360::ServiceOrder&&)
+000000000000c84a T mecanica360::ServiceOrder::ServiceOrder(mecanica360::OpeningData const&, int)
+000000000000c42a T mecanica360::ServiceOrder::ServiceOrder(mecanica360::ServiceOrder const&)
+000000000000c3ec T mecanica360::ServiceOrder::ServiceOrder()
+000000000000c5b8 T mecanica360::ServiceOrder::~ServiceOrder()
+000000000000c57a T mecanica360::ServiceOrder::~ServiceOrder()
+000000000000c57a T mecanica360::ServiceOrder::~ServiceOrder()
+000000000000c536 T mecanica360::ServiceOrder::operator=(mecanica360::ServiceOrder&&)
+000000000000c49e T mecanica360::ServiceOrder::operator=(mecanica360::ServiceOrder const&)
+000000000001578e T mecanica360::NecessaryPart::deserialize(std::basic_ifstream<char, std::char_traits<char> >&)
+00000000000156ca T mecanica360::NecessaryPart::NecessaryPart(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int)
+00000000000156ca T mecanica360::NecessaryPart::NecessaryPart(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int)
+0000000000015a56 T mecanica360::StatusHistory::deserialize(std::basic_ifstream<char, std::char_traits<char> >&)
+000000000001593a T mecanica360::StatusHistory::StatusHistory(mecanica360::OrderStatus, mecanica360::OrderStatus, int, long)
+000000000001593a T mecanica360::StatusHistory::StatusHistory(mecanica360::OrderStatus, mecanica360::OrderStatus, int, long)
+0000000000009738 T mecanica360::ServicePackage::add(decltype(nullptr))
+00000000000097e2 T mecanica360::ServicePackage::remove(unsigned long)
+0000000000009468 T mecanica360::ServicePackage::ServicePackage(mecanica360::ServicePackage const&)
+0000000000009468 T mecanica360::ServicePackage::ServicePackage(mecanica360::ServicePackage const&)
+000000000000961a T mecanica360::ServicePackage::operator=(mecanica360::ServicePackage&&)
+00000000000095c0 T mecanica360::ServicePackage::operator=(mecanica360::ServicePackage const&)
+000000000000666e T mecanica360::runApplication(mecanica360::IViewFactory const&, mecanica360::ApplicationSettings const&, mecanica360::IRepositoryFactory const&, mecanica360::IServiceFactory const&)
+0000000000005650 T mecanica360::validateSettings(mecanica360::ApplicationSettings const&)
+0000000000009b87 T mecanica360::makeServiceBudget(double, mecanica360::ServiceComponent const&)
+000000000000737a T mecanica360::makeServiceFactory(mecanica360::ServiceRules)
+00000000000072a5 T mecanica360::defaultServiceFactory()
+00000000000154e4 T mecanica360::User::User(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mecanica360::Role)
+00000000000154e4 T mecanica360::User::User(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mecanica360::Role)
+00000000000158e2 T mecanica360::Budget::deserialize(std::basic_ifstream<char, std::char_traits<char> >&)
+00000000000157d0 T mecanica360::Budget::Budget(double, double, int)
+00000000000157d0 T mecanica360::Budget::Budget(double, double, int)
+0000000000015672 T mecanica360::Vehicle::deserialize(std::basic_ifstream<char, std::char_traits<char> >&)
+0000000000015564 T mecanica360::Vehicle::Vehicle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int)
+0000000000015564 T mecanica360::Vehicle::Vehicle(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int)
+0000000000005758 T mecanica360::AppConfig::instance()
+000000000000582a T mecanica360::AppConfig::configure(mecanica360::ApplicationSettings)
+000000000000941e T mecanica360::ServiceItem::clone() const
+0000000000009400 T mecanica360::ServiceItem::estimate() const
+000000000000c8f4 T mecanica360::ServiceOrder::mechanicId() const
+000000000000ca4e T mecanica360::ServiceOrder::canTransition(mecanica360::OrderStatus) const
+000000000000c8ba T mecanica360::ServiceOrder::id() const
+000000000000c96c T mecanica360::ServiceOrder::labor() const
+000000000000c94e T mecanica360::ServiceOrder::parts() const
+000000000000c9ae T mecanica360::ServiceOrder::state() const
+000000000000c9ce T mecanica360::ServiceOrder::budget() const
+000000000000ca06 T mecanica360::ServiceOrder::history() const
+000000000000c912 T mecanica360::ServiceOrder::vehicle() const
+000000000000c8d6 T mecanica360::ServiceOrder::clientId() const
+000000000000c98e T mecanica360::ServiceOrder::deadline() const
+000000000000c930 T mecanica360::ServiceOrder::diagnosis[abi:cxx11]() const
+000000000000cc22 T mecanica360::ServiceOrder::serialize(std::basic_ofstream<char, std::char_traits<char> >&) const
+0000000000015728 T mecanica360::NecessaryPart::description[abi:cxx11]() const
+000000000001573a T mecanica360::NecessaryPart::quantity() const
+000000000001574c T mecanica360::NecessaryPart::serialize(std::basic_ofstream<char, std::char_traits<char> >&) const
+000000000001599e T mecanica360::StatusHistory::previousState() const
+00000000000159c2 T mecanica360::StatusHistory::responsibleId() const
+00000000000159d4 T mecanica360::StatusHistory::instant() const
+00000000000159b0 T mecanica360::StatusHistory::newState() const
+00000000000159e6 T mecanica360::StatusHistory::serialize(std::basic_ofstream<char, std::char_traits<char> >&) const
+0000000000009690 T mecanica360::ServicePackage::validateAddition(mecanica360::ServiceComponent const*) const
+00000000000098d4 T mecanica360::ServicePackage::size() const
+0000000000009b3e T mecanica360::ServicePackage::clone() const
+0000000000009924 T mecanica360::ServicePackage::estimate() const
+00000000000098f2 T mecanica360::ServicePackage::component(unsigned long) const
+00000000000092f4 T mecanica360::ServiceComponent::contains(mecanica360::ServiceComponent const*) const
+000000000001261e T mecanica360::DefaultServicePolicy::validateBudget(mecanica360::Budget const&) const
+00000000000125b6 T mecanica360::DefaultServicePolicy::validateOpening(mecanica360::OpeningData const&) const
+00000000000124da T mecanica360::DefaultServicePolicy::allows(mecanica360::User const&, mecanica360::Operation) const
+000000000001258c T mecanica360::DefaultServicePolicy::canView(mecanica360::User const&, mecanica360::ServiceOrder const&) const
+00000000000126a8 T mecanica360::ExampleOpenAccessPolicy::validateBudget(mecanica360::Budget const&) const
+0000000000012686 T mecanica360::ExampleOpenAccessPolicy::validateOpening(mecanica360::OpeningData const&) const
+0000000000015530 T mecanica360::User::id() const
+0000000000015540 T mecanica360::User::name[abi:cxx11]() const
+0000000000015552 T mecanica360::User::role() const
+0000000000015844 T mecanica360::Budget::laborValue() const
+0000000000015830 T mecanica360::Budget::partsValue() const
+000000000001586a T mecanica360::Budget::total() const
+0000000000015858 T mecanica360::Budget::deadline() const
+000000000001588a T mecanica360::Budget::serialize(std::basic_ofstream<char, std::char_traits<char> >&) const
+0000000000015608 T mecanica360::Vehicle::year() const
+00000000000155f6 T mecanica360::Vehicle::model[abi:cxx11]() const
+00000000000155e4 T mecanica360::Vehicle::plate[abi:cxx11]() const
+000000000001561a T mecanica360::Vehicle::serialize(std::basic_ofstream<char, std::char_traits<char> >&) const
+00000000000057bc T mecanica360::AppConfig::snapshot() const
+0000000000007ad7 W std::_Sp_make_shared_tag::_S_ti()
+000000000001674f u std::ranges::any_of
+0000000000022ac8 V typeinfo for mecanica360::ServiceItem
+0000000000022b50 V typeinfo for mecanica360::ServiceOrder
+0000000000022cf0 V typeinfo for mecanica360::NecessaryPart
+0000000000022cc0 V typeinfo for mecanica360::StatusHistory
+0000000000022ab0 V typeinfo for mecanica360::ServicePackage
+0000000000022ae0 V typeinfo for mecanica360::ServiceComponent
+0000000000022cd8 V typeinfo for mecanica360::Budget
+0000000000022d08 V typeinfo for mecanica360::Vehicle
+00000000000229f8 V typeinfo for std::_Mutex_base<(__gnu_cxx::_Lock_policy)2>
+00000000000229d0 V typeinfo for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+00000000000229e8 V typeinfo for std::_Sp_make_shared_tag
+0000000000016ee0 V typeinfo name for mecanica360::ServiceItem
+0000000000017640 V typeinfo name for mecanica360::ServiceOrder
+0000000000017c60 V typeinfo name for mecanica360::NecessaryPart
+0000000000017c20 V typeinfo name for mecanica360::StatusHistory
+0000000000016ec0 V typeinfo name for mecanica360::ServicePackage
+0000000000016f00 V typeinfo name for mecanica360::ServiceComponent
+0000000000017c40 V typeinfo name for mecanica360::Budget
+0000000000017c80 V typeinfo name for mecanica360::Vehicle
+0000000000016720 V typeinfo name for std::_Mutex_base<(__gnu_cxx::_Lock_policy)2>
+00000000000166c0 V typeinfo name for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+0000000000016700 V typeinfo name for std::_Sp_make_shared_tag
+0000000000022a40 V vtable for mecanica360::ServiceItem
+0000000000022af0 V vtable for mecanica360::ServiceOrder
+0000000000022c60 V vtable for mecanica360::NecessaryPart
+0000000000022c00 V vtable for mecanica360::StatusHistory
+0000000000022a08 V vtable for mecanica360::ServicePackage
+0000000000022a78 V vtable for mecanica360::ServiceComponent
+0000000000022c30 V vtable for mecanica360::Budget
+0000000000022c90 V vtable for mecanica360::Vehicle
+00000000000228e0 V vtable for std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>
+0000000000016468 u std::_Sp_make_shared_tag::_S_ti()::__tag

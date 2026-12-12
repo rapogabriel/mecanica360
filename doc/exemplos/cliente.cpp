@@ -1,5 +1,7 @@
-/// @file cliente.cpp
-/// @brief Cliente externo com backends selecionáveis e um validador de orçamento próprio.
+/**
+ * @file cliente.cpp
+ * @brief Cliente externo com backends selecionáveis e um validador de orçamento próprio.
+ */
 #include "ServiceOrderApi.h"
 
 #include <cmath>

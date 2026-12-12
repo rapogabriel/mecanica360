@@ -9,6 +9,13 @@
 #pragma once
 
 #include <QApplication>
+#include <memory>
+
+/// Guarda a aplicação de teste até o listener terminar o caso atual.
+inline std::unique_ptr<QApplication>& ownedGuiTestApp() {
+    static std::unique_ptr<QApplication> instance;
+    return instance;
+}
 
 /// @brief Garante a QApplication; usa a plataforma offscreen se `QT_QPA_PLATFORM` não estiver definida.
 inline QApplication& ensureApp() {
@@ -20,8 +27,7 @@ inline QApplication& ensureApp() {
         return *existing;
     }
 
-    // Alocado intencionalmente sem destrutor estático para evitar
-    // SEGFAULT no teardown do Qt6 após o retorno de main() no Catch2.
-    static QApplication* app = new QApplication(argc, argv);
-    return *app;
+    auto& instance = ownedGuiTestApp();
+    instance = std::make_unique<QApplication>(argc, argv);
+    return *instance;
 }
