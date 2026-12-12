@@ -2,7 +2,7 @@
  * @file test_acceptance_search_by_id.cpp
  * @brief Testes de aceitação da busca direta por número da OS na tela T4 (issues #71 e #64).
  *
- * Cada cenário usa a GUI real sobre o `ServiceOrderService` real e o `FakeRepository`, ligados
+ * Cada cenário usa a GUI real sobre o `ServiceOrderService` real e o SQLite temporário, ligados
  * por `ServiceOrderGatewayAdapter`. A digitação e o clique usam `QTest::keyClicks`,
  * `QTest::keyClick` e `QTest::mouseClick` (decisão híbrida da issue #76: Catch2 estrutura os
  * testes e o QTest simula a interação), na plataforma Qt offscreen. Não há `main` próprio.

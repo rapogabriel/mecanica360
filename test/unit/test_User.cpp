@@ -1,3 +1,7 @@
+/**
+ * @file test_User.cpp
+ * @brief Verifica identidade e papel copiados e serializados para os perfis dos casos de uso.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <type_traits>
@@ -45,7 +49,8 @@ TEST_CASE("User preserva valores ao copiar, atribuir e mover", "[unit][User]") {
         CHECK(assigned.role() == original.role());
     }
     SECTION("movimentação") {
-        User moved(std::move(User(original)));
+        User source(original);
+        User moved(std::move(source));
         CHECK(moved.id() == original.id());
         CHECK(moved.name() == original.name());
         CHECK(moved.role() == original.role());

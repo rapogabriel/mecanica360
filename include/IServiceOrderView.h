@@ -1,3 +1,8 @@
+/**
+ * @file IServiceOrderView.h
+ * @brief Define a entrada da apresentação que recebe o serviço e a configuração.
+ */
+
 #pragma once
 
 namespace mecanica360 {

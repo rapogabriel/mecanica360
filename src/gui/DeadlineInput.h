@@ -1,3 +1,8 @@
+/**
+ * @file DeadlineInput.h
+ * @brief Converte unidades de prazo da interface em dias para o registro da ordem.
+ */
+
 #pragma once
 
 #include <QComboBox>
@@ -8,14 +13,21 @@
 
 namespace mecanica360::gui {
 
+/// @brief Liga quantidade e unidade à prévia em dias e ajusta os limites quando a unidade muda.
+/// @param amount Campo numérico do prazo.
+/// @param layout Linha que recebe os controles.
+/// @param parent Proprietário Qt dos controles auxiliares.
+/// @return Seletor inicializado em dias.
 inline QComboBox* configureDeadline(
     QSpinBox* amount, QHBoxLayout* layout, QWidget* parent) {
 
+    amount->setAccessibleName(QStringLiteral("Prazo"));
     amount->setSuffix(QString());
     amount->setKeyboardTracking(true);
 
     auto* unit = new QComboBox(parent);
     unit->setObjectName(QStringLiteral("deadlineUnit"));
+    unit->setAccessibleName(QStringLiteral("Unidade do prazo"));
     unit->addItem(QStringLiteral("Horas"), 0);
     unit->addItem(QStringLiteral("Dias"), 1);
     unit->addItem(QStringLiteral("Semanas"), 7);
@@ -48,6 +60,7 @@ inline QComboBox* configureDeadline(
     QObject::connect(amount, &QSpinBox::valueChanged,
                      parent, [update](int) { update(); });
 
+    layout->setSpacing(8);
     layout->addWidget(amount, 1);
     layout->addWidget(unit, 1);
     layout->addWidget(preview, 1);
@@ -56,6 +69,7 @@ inline QComboBox* configureDeadline(
     return unit;
 }
 
+/// @brief Converte o prazo, arredondando horas para cima e assumindo dias sem seletor.
 inline int deadlineInDays(QSpinBox* amount, const QWidget* parent) {
     const auto* unit =
         parent->findChild<QComboBox*>(QStringLiteral("deadlineUnit"));
@@ -67,6 +81,7 @@ inline int deadlineInDays(QSpinBox* amount, const QWidget* parent) {
         : amount->value() * factor;
 }
 
+/// @brief Restaura a unidade dos prazos armazenados ao reutilizar o formulário.
 inline void resetDeadlineUnit(QWidget* parent) {
     auto* unit =
         parent->findChild<QComboBox*>(QStringLiteral("deadlineUnit"));

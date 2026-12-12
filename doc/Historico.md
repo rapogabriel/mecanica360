@@ -88,8 +88,9 @@ negócio e de Qt. As fontes de tela seguem idênticas à revisão oficial
 | Auditoria ELF | Visibilidade dos símbolos de negócio e dados verificada. | As três `.so` foram inspecionadas. `gui` e `dataAccess` dependem de `logicaNegocio`, com SQLite ligado apenas a `dataAccess`. |
 | Just por destino de CI | Receitas validadas localmente. | `develop` 128, `staging` 71 e `main` 32 casos aprovados localmente. |
 
-As evidências de persistência estão em `test/unit/test_sqlite_repository.cpp`,
-`test/unit/test_file_repository.cpp` e `test/unit/test_fake_repository.cpp`.
+Na árvore atual, as evidências de SQLite estão em `test/integration/test_sqlite_repository.cpp`
+e `test/integration/test_SqliteRepository.cpp`. A memória é exercitada por
+`test/unit/test_FakeRepository.cpp`. O backend binário foi aposentado.
 A corrida é controlada pela barreira em `test_concurrent_transitions.cpp`.
 O comportamento e as extensões da API aparecem em `test_public_api.cpp`.
 O teste de IoC está em `test/integration/gui_ioc/`. O teste `check_exports.cmake`
@@ -114,3 +115,61 @@ limite de 100 nós.
 | Encapsulamento | A inspeção reproduziu a presença de `FakeRepository::updateIfState` na tabela dinâmica. | Teste de símbolos passou com fábricas públicas e tipos concretos ocultos. |
 | Regras customizáveis | O consumidor externo falhou na compilação antes das interfaces de validação e acesso. | O consumidor instalou suas regras, persistiu a ordem e conferiu estado e histórico. |
 | Just e Qt | Just 1.40.0 rejeitava `[default]`. Após corrigir a sintaxe, `just teste all` revelou dois testes Qt ausentes da seleção. | A receita padrão funciona sem o atributo. O critério `gui` foi incluído, e Just passou com os 160 casos da integração. |
+
+## Origem da entrega consolidada
+
+Base do GitLab `6d637670358150b94095bde3b3719b84fefee1a3`, recuperada com
+`git fetch origin --prune`. A base contém o checkpoint de infraestrutura
+!53, a reorganização de testes de André Luiz (`fd63fc7`, `e5f8aab`,
+`a155f41`), a documentação dos testes de GUI de Gabriel/Raposo
+(`940332b`, `80ddf78`), a GUI de Ana Gabriela (!36, !39, !43, !44, !45
+e `1031283`) e a integração SQLite de Rayssa (!38, `1bc7e89`).
+As políticas alternativas de André Luiz entraram por !42 (`6a98037`),
+e os testes funcionais foram adequados aos contratos em `c150d0c` (!50).
+
+Da árvore local `feat/pendencias-mecanica360` (`c44d5db`), foram reaplicados
+a separação do console (`527b02b`, `2ecfc71`), a prova gráfica entre
+processos (`ab111ba`), o uso de política de compilação em cliente
+(`bfbed51`) e o inventário acadêmico (`6d72710`, `c44d5db`), todos de
+Rayssa Rodrigues. A GUI, suas evidências e os testes oficiais seguiram a
+versão da base, preservando as contribuições de Ana Gabriela, Gabriel e
+André Luiz. As branches `backup/rayssa-feature-antes-da-revisao` (`35ae4d6`)
+e `backup/rayssa-integracao-antes-da-revisao` (`fe38dc6`) foram conferidas
+com a versão integrada pela !38. As stashes foram inspecionadas por
+inventário e contêm revisões anteriores de Justfile e README.
+
+O worktree antigo em `/tmp/mecanica360-pendencias` consta como ausente e
+podável no registro do Git. Seu último commit continuava acessível.
+Alterações que só existiam nos arquivos daquele diretório não puderam ser
+recuperadas. O worktree principal preserva o documento local da Sprint 6
+e seus artefatos de compilação.
+
+## Revisão de integração
+
+A auditoria confirmou novamente a base `6d63767`. Foram recuperadas
+as políticas estáticas por operação e os dois cenários de Rayssa Rodrigues
+em `56d589a`, o exemplo de cliente de auditoria em `bfbed51` e as
+asserções de somente leitura em `fc7f056`. O histórico da branch local
+atribui as três contribuições à mesma autora. A interface de política
+completa de André Luiz na !42 e o nome do cliente gráfico de Ana Gabriela
+na !43 foram preservados. O mapper agora reconstrói a ordem pelo contrato
+público `ServiceOrder::fromSnapshot`.
+
+## 11 de dezembro de 2026 — Separação da aceitação
+
+A revisão da Sprint 6 orientou a separação entre cenários funcionais por
+interface e jornadas gráficas com armazenamento em disco. Os cenários das
+issues #66, #71, #75, #76 e #77 mantêm sua origem e asserções. O rótulo
+CTest `gui` foi distribuído entre integração e aceitação pela finalidade.
+O suporte de sessão é compartilhado entre as duas suítes. A troca de backend
+continua em integração. Os quatro grupos são descritos em [Testes](Testes.md).
+
+Os registros anteriores de Docker, GitLab e LSan descrevem as execuções
+daquelas revisões. A nova tentativa de fetch não alcançou o GitLab. A base
+disponível localmente continua sendo `6d637670`.
+
+## 12/12/2026 — Revisão da área visível
+
+Reprodução em Qt offscreen, correção do rodapé da abertura, rolagem das páginas,
+foco, tabelas e três cenários de aceitação. A referência remota permaneceu em
+`6d63767`. Os resultados anteriores de 248 casos são históricos.

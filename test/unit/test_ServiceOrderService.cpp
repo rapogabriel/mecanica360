@@ -1,3 +1,7 @@
+/**
+ * @file test_ServiceOrderService.cpp
+ * @brief Verifica regras de autorização e transição por operação com o repositório em memória injetado.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include "FakeRepository.h"

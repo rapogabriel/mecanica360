@@ -1,3 +1,8 @@
+/**
+ * @file FunctionalContext.h
+ * @brief Prepara o serviço e o armazenamento dos cenários funcionais dos quatro casos de uso.
+ */
+
 #pragma once
 
 #include "ServiceOrderApi.h"

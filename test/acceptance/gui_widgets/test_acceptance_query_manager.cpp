@@ -4,7 +4,7 @@
  *        acesso não autorizado.
  *
  * Cada cenário (Catch2 `SCENARIO`/`GIVEN`/`WHEN`/`THEN`) usa a GUI real sobre o
- * `ServiceOrderService` real e o `FakeRepository`, ligados por `ServiceOrderGatewayAdapter`.
+ * `ServiceOrderService` real e o SQLite temporário, ligados por `ServiceOrderGatewayAdapter`.
  * A interação é simulada com QTest pelos helpers de GuiInteraction.h, na
  * plataforma Qt offscreen. Não há `main` próprio.
  *
@@ -157,6 +157,7 @@ SCENARIO("Gerente consulta todas as OS com o estado de cada uma", "[acceptance][
                 REQUIRE((window.currentScreen() == Screen::OrderList));
                 auto* table = require<QTableWidget>(&window, "ordersTable");
                 REQUIRE((table->rowCount() == 3));
+                CHECK(table->editTriggers() == QAbstractItemView::NoEditTriggers);
                 REQUIRE((cellText(table, 0, 3) == QStringLiteral("Aguardando orçamento")));
                 REQUIRE((cellText(table, 1, 3) == QStringLiteral("Aguardando aceite do cliente")));
                 REQUIRE((cellText(table, 2, 3) == QStringLiteral("Recusada por falta de estoque")));
@@ -218,6 +219,7 @@ SCENARIO("Detalhe de uma OS orçada mostra veículo, peças, orçamento e histó
                 AND_THEN("o histórico mostra a transição feita pelo Almoxarife") {
                     auto* history = require<QTableWidget>(detail, "historyTable");
                     REQUIRE((history->rowCount() == 1));
+                    CHECK(history->editTriggers() == QAbstractItemView::NoEditTriggers);
                     REQUIRE_FALSE(cellText(history, 0, 0).isEmpty());
                     REQUIRE((cellText(history, 0, 1) == QStringLiteral("Aguardando orçamento")));
                     REQUIRE((cellText(history, 0, 2) ==
@@ -260,6 +262,8 @@ SCENARIO("Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado
                             ->text()
                             .contains(QStringLiteral("Orçamento: ainda não enviado")));
                 REQUIRE((require<QTableWidget>(detail, "historyTable")->rowCount() == 0));
+                REQUIRE(require<QLabel>(detail, "detailText")->text().contains(
+                    QStringLiteral("Nenhuma mudança de estado registrada.")));
             }
         }
     }

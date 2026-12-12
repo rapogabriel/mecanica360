@@ -1,3 +1,7 @@
+/**
+ * @file test_OpeningData.cpp
+ * @brief Verifica o DTO de entrada de CU-01, inclusive a independência dos vetores copiados.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <type_traits>

@@ -2,7 +2,7 @@
  * @file AcceptanceSupport.h
  * @brief Cenário e utilitários compartilhados pelos testes de aceitação da GUI.
  *
- * O cenário monta um repositório em memória e um serviço padrão pelas fábricas públicas.
+ * O cenário monta um banco SQLite temporário e um serviço padrão pelas fábricas públicas.
  * `ServiceOrderGatewayAdapter` encaminha as operações da GUI ao serviço real.
  */
 
@@ -17,6 +17,8 @@
 #include <QTableWidget>
 
 #include "ServiceOrderApi.h"
+#include "TemporaryDirectory.h"
+#include "GuiLookup.h"
 #include "ServiceOrderGatewayAdapter.h"
 
 /// @brief Dados de abertura válidos (cliente, placa e peça) para preparar OS nos cenários.
@@ -34,14 +36,18 @@ inline mecanica360::OpeningData makeOpeningData(int clientId, const std::string&
 }
 
 /**
- * @brief Repositório falso, serviço real e adaptador, prontos para alimentar a GUI.
+ * @brief Banco SQLite exclusivo, serviço real e adaptador, prontos para alimentar a GUI.
  *
  * Os métodos `seed*` preparam o estado inicial pelo próprio serviço (nunca pelo repositório),
  * de modo que as OS criadas respeitam as regras de negócio.
  */
 struct AcceptanceWorld {
+    // Destruído por último, após a conexão ser fechada.
+    fx::TemporaryDirectory directory;
     std::unique_ptr<mecanica360::ServiceOrderRepository> repository =
-        mecanica360::defaultRepositoryFactory().create({.repository = mecanica360::RepositoryKind::Memory});
+        mecanica360::defaultRepositoryFactory().create({
+            .repository = mecanica360::RepositoryKind::Sqlite,
+            .sqlitePath = (directory.path / "orders.db").string()});
     std::unique_ptr<mecanica360::IServiceOrderService> service =
         mecanica360::defaultServiceFactory().create(*repository);
     ServiceOrderGatewayAdapter gateway{*service};
@@ -69,25 +75,3 @@ struct AcceptanceWorld {
         REQUIRE(rejected.has_value());
     }
 };
-
-/**
- * @brief Localiza um filho pelo nome do objeto e falha o teste (sem travar) se não existir.
- *
- * É chamada em quase todos os cenários; o grafo de chamadores (acima de `DOT_GRAPH_MAX_NODES`)
- * não agrega informação e por isso é omitido.
- *
- * @hidecallergraph
- */
-template <typename T>
-T* require(QObject* root, const char* objectName) {
-    T* child = root->findChild<T*>(QString::fromLatin1(objectName));
-    REQUIRE(child != nullptr);
-    return child;
-}
-
-/// @brief Texto da célula (linha, coluna) da tabela; falha o teste se a célula não existir.
-inline QString cellText(const QTableWidget* table, int row, int column) {
-    const QTableWidgetItem* item = table->item(row, column);
-    REQUIRE(item != nullptr);
-    return item->text();
-}

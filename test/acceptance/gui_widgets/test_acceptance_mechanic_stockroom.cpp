@@ -3,7 +3,7 @@
  * @brief Testes de aceitação da GUI (issue #76): fluxos do Mecânico e do Almoxarife.
  *
  * Cada cenário (Catch2 `SCENARIO`/`GIVEN`/`WHEN`/`THEN`) usa a GUI real sobre o
- * `ServiceOrderService` real e o `FakeRepository`, ligados por `ServiceOrderGatewayAdapter`.
+ * `ServiceOrderService` real e o SQLite temporário, ligados por `ServiceOrderGatewayAdapter`.
  * A interação é simulada com o QTest (`QTest::mouseClick` e `QTest::keyClicks`, pelos helpers
  * de `GuiInteraction.h`) sobre janelas exibidas na plataforma Qt offscreen: decisão híbrida da
  * issue #76, em que o Catch2 estrutura os testes e o QTest simula o usuário. Não há `main`
@@ -23,6 +23,11 @@
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
+#include <QMessageBox>
+#include <QTimer>
+#include <QStackedWidget>
 #include <QSpinBox>
 #include <QStatusBar>
 #include <QString>
@@ -358,6 +363,156 @@ SCENARIO("Almoxarife recusa uma OS por falta de estoque", "[acceptance][gui][sto
                 REQUIRE_FALSE(asked);
                 REQUIRE(rejectedId == 0);
                 REQUIRE(world.repository->listByState(OrderStatus::RejectedLackOfStock).empty());
+            }
+        }
+    }
+}
+
+
+namespace {
+/// @brief Verifica o recorte efetivo pelos ancestrais e a área clicável central.
+bool reachable(QWidget* field) {
+    QApplication::processEvents();
+    return field->visibleRegion().contains(field->rect().center()) &&
+           field->visibleRegion().boundingRect().contains(field->rect().adjusted(2, 2, -2, -2));
+}
+}  // namespace
+
+SCENARIO("Mecânico usa o formulário em janela reduzida", "[acceptance][gui][compact]") {
+    ensureApp();
+    GIVEN("uma janela com espaço limitado e uma ordem em edição") {
+        AcceptanceWorld world;
+        MainWindow window(QStringLiteral("Mecânica360"));
+        window.setOrderGateway(&world.gateway);
+        window.setCurrentUser(User(7, "Carlos", Role::Mechanic));
+        window.resize(1024, 600);
+        showExposed(window);
+        auto* form = window.findChild<OpenOrderScreen*>();
+        REQUIRE(form);
+        fillOpenOrderForm(*form, 42, "ABC1D23", true);
+        WHEN("a janela é reduzida e o mecânico percorre os campos") {
+            window.resize(680, 380);
+            QTest::qWait(30);
+            THEN("o rodapé cabe, os campos recebem foco e a peça pode ser substituída") {
+                REQUIRE(window.width() <= 680);
+                REQUIRE(window.height() <= 380);
+                clickButton(form, "removePartButton");
+                REQUIRE(window.statusBar()->currentMessage().contains("Selecione uma peça"));
+                auto* emptyClient = require<QSpinBox>(form, "clientIdEdit");
+                emptyClient->setValue(0);
+                clickButton(form, "submitButton");
+                REQUIRE(emptyClient->hasFocus());
+                REQUIRE(world.repository->listAll().empty());
+                emptyClient->setValue(42);
+                auto* area = form->findChild<QScrollArea*>();
+                REQUIRE(area);
+                REQUIRE(area->verticalScrollBar()->maximum() > 0);
+                REQUIRE(area->horizontalScrollBar()->maximum() == 0);
+                auto* submit = require<QPushButton>(form, "submitButton");
+                auto* clear = require<QPushButton>(form, "clearButton");
+                REQUIRE(reachable(submit));
+                REQUIRE(reachable(clear));
+                auto* diagnosis = require<QPlainTextEdit>(form, "diagnosisEdit");
+                auto* labor = require<QDoubleSpinBox>(form, "laborEdit");
+                REQUIRE(diagnosis->geometry().bottom() < labor->geometry().top());
+                auto* field = require<QSpinBox>(form, "clientIdEdit");
+                field->setFocus();
+                for (const char* name : {"clientIdEdit", "plateEdit", "modelEdit", "yearEdit",
+                                         "diagnosisEdit", "laborEdit", "deadlineEdit",
+                                         "deadlineUnit", "addPartButton"}) {
+                    auto* current = require<QWidget>(form, name);
+                    CAPTURE(name);
+                    REQUIRE(current->hasFocus());
+                    REQUIRE(reachable(current));
+                    QTest::keyClick(current, Qt::Key_Tab);
+                }
+                auto* table = require<QTableWidget>(form, "partsTable");
+                REQUIRE(reachable(table));
+                REQUIRE(table->rowCount() == 1);
+                clickRow(table, 0);
+                auto* remove = require<QPushButton>(form, "removePartButton");
+                REQUIRE(reachable(remove));
+                clickButton(form, "removePartButton");
+                REQUIRE(table->rowCount() == 0);
+                QTest::keyClick(remove, Qt::Key_Tab);
+                REQUIRE(clear->hasFocus());
+                QTest::keyClick(clear, Qt::Key_Tab);
+                REQUIRE(submit->hasFocus());
+                QTest::keyClick(submit, Qt::Key_Space);
+                REQUIRE(world.repository->listAll().empty());
+                REQUIRE(require<QLineEdit>(form, "plateEdit")->text() == "ABC1D23");
+                QTest::keyClick(submit, Qt::Key_Backtab);
+                REQUIRE(clear->hasFocus());
+                clickButton(form, "addPartButton");
+                QTest::keyClicks(QApplication::focusWidget(), "Filtro");
+                QTest::keyClick(QApplication::focusWidget(), Qt::Key_Return);
+                REQUIRE(table->rowCount() == 1);
+                window.resize(1024, 600);
+                REQUIRE(reachable(submit));
+                clickButton(form, "submitButton");
+                REQUIRE(world.repository->listAll().size() == 1);
+            }
+        }
+    }
+}
+
+SCENARIO("Identificação cabe em janela baixa", "[acceptance][gui][compact]") {
+    ensureApp();
+    GIVEN("uma janela de identificação") {
+        AcceptanceWorld world;
+        MainWindow window("Mecânica360");
+        window.setOrderGateway(&world.gateway);
+        WHEN("o usuário reduz a área disponível") {
+            window.resize(400, 360);
+            showExposed(window);
+            THEN("Entrar continua acessível por Tab") {
+                REQUIRE(window.size() == QSize(400, 360));
+                typeInto(&window, "nameEdit", "Carlos");
+                auto* role = require<QWidget>(&window, "roleCombo");
+                role->setFocus();
+                QTest::keyClick(role, Qt::Key_Tab);
+                auto* enter = require<QPushButton>(&window, "confirmButton");
+                REQUIRE(enter->hasFocus());
+                REQUIRE(reachable(enter));
+                QTest::keyClick(enter, Qt::Key_Space);
+                REQUIRE(window.currentScreen() == Screen::OpenOrder);
+            }
+        }
+    }
+}
+
+SCENARIO("Almoxarife consulta e cancela a recusa em janela estreita", "[acceptance][gui][compact]") {
+    ensureApp();
+    GIVEN("uma ordem pendente") {
+        AcceptanceWorld world;
+        world.seedOrder(10, "AAA1A11");
+        MainWindow window("Mecânica360");
+        window.setOrderGateway(&world.gateway);
+        window.setCurrentUser(User(3, "Ana", Role::Stockroom));
+        window.resize(680, 380);
+        showExposed(window);
+        WHEN("a lista ocupa uma largura reduzida") {
+            auto* table = require<QTableWidget>(&window, "ordersTable");
+            THEN("o diagnóstico tem espaço e Esc cancela sem mudar a ordem") {
+                REQUIRE(table->columnWidth(3) >= 140);
+                auto* page = window.findChild<QStackedWidget*>()->currentWidget();
+                auto* area = qobject_cast<QScrollArea*>(page);
+                REQUIRE(area);
+                REQUIRE(area->horizontalScrollBar()->maximum() == 0);
+                clickRow(table, 0);
+                auto* reject = require<QPushButton>(&window, "rejectButton");
+                reject->setFocus();
+                REQUIRE(reachable(reject));
+                bool opened = false;
+                QTimer::singleShot(30, &window, [&opened]() {
+                    if (auto* dialog = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+                        opened = dialog->defaultButton() == dialog->button(QMessageBox::No);
+                        QTest::keyClick(dialog, Qt::Key_Escape);
+                    }
+                });
+                QTest::keyClick(reject, Qt::Key_Space);
+                REQUIRE(opened);
+                REQUIRE(world.repository->listAll().front().state() == OrderStatus::PendingBudget);
             }
         }
     }

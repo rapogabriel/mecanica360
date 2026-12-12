@@ -142,3 +142,33 @@ com adaptador `OrderGateway`. `User`, `Vehicle`, `NecessaryPart`, `Budget`,
 
 Os [exemplos compiláveis](exemplos/) e o [guia de integração](Integracao.md)
 mostram como usar os contratos sem incluir cabeçalhos internos.
+
+## Composite e ABI da entrega
+
+`ServiceOrderApi.h` inclui `ServiceItems.h`. Para elaborar o orçamento, crie
+uma folha com `ServiceItem(custo, dias)` ou monte um `ServicePackage` com
+`add(std::unique_ptr<...>)`. Chame `makeServiceBudget(valorPecas, pacote)` e
+passe o `Budget` retornado a `sendBudget`. Índices de filhos começam em zero.
+Custo ou prazo fora da faixa são rejeitados. O SQLite grava os componentes
+financeiros e prazo do orçamento consolidado.
+
+O layout de `ServiceOrder` passa a conter o handle opaco. Recompile as três
+bibliotecas e todos os clientes e extensões que usam a API, inclusive código
+que recebe `std::vector<ServiceOrder>` ou `std::expected<ServiceOrder, ...>`.
+Os métodos de CU-01 a CU-04 mantêm suas assinaturas. `ServiceOrderService`
+tem mudança interna de layout e `SqliteRepository` mantém posse exclusiva.
+A sobrecarga `makeServiceFactory<Policy>()` seleciona uma política completa.
+A sobrecarga `makeServiceFactory<Opening, BudgetPolicy, Access>()` seleciona
+regras individualmente. Use `void` em uma posição para usar a regra padrão
+do serviço. Ambas estão no cabeçalho e são instanciadas no consumidor.
+A injeção por `makeServiceFactory(ServiceRules)` continua disponível em
+tempo de execução.
+
+Repositórios próprios podem chamar `ServiceOrder::fromSnapshot` pela API
+pública. Ela recebe a identificação positiva, os dados de abertura, o
+mecânico, o estado, o orçamento opcional e o histórico. Os instantes e a
+ordem dos eventos são preservados. A função rejeita identificações inválidas
+e estados desconhecidos. O mapper SQLite usa a mesma API, dispensando
+amizade e o antigo método privado `restore`. A mudança mantém o layout
+Handle-Body da entrega anterior e preserva as assinaturas dos casos de uso.
+Recompile a partir da develop para adotar a ABI do Handle-Body.

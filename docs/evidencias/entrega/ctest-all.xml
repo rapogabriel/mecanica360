@@ -1,0 +1,1661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="248"
+	failures="0"
+	disabled="0"
+	skipped="0"
+
+	time="5"
+	timestamp="2026-12-11T22:34:55"
+	>
+	<testcase name="[unit_tests]Budget::Budget cria orçamento vazio ou preenchido" classname="[unit_tests]Budget::Budget cria orçamento vazio ou preenchido" time="0.00791805" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::partsValue retorna o valor das peças" classname="[unit_tests]Budget::partsValue retorna o valor das peças" time="0.00835417" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::laborValue retorna o valor da mão de obra" classname="[unit_tests]Budget::laborValue retorna o valor da mão de obra" time="0.0090351" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::deadline retorna o prazo" classname="[unit_tests]Budget::deadline retorna o prazo" time="0.00801618" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::total soma peças e mão de obra" classname="[unit_tests]Budget::total soma peças e mão de obra" time="0.0102595" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget::serialize e deserialize preservam os valores" classname="[unit_tests]Budget::serialize e deserialize preservam os valores" time="0.0107027" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Budget preserva valores ao copiar e mover" classname="[unit_tests]Budget preserva valores ao copiar e mover" time="0.0125724" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OrderStatus enum mantém estados distintos" classname="[unit_tests]OrderStatus enum mantém estados distintos" time="0.0120791" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OrderError enum mantém erros distintos" classname="[unit_tests]OrderError enum mantém erros distintos" time="0.00991494" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::insert atribui IDs sequenciais" classname="[unit_tests]FakeRepository::insert atribui IDs sequenciais" time="0.0124755" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository funciona pela interface ServiceOrderRepository" classname="[unit_tests]FakeRepository funciona pela interface ServiceOrderRepository" time="0.0130552" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::findById trata IDs existentes, ausentes e cópias" classname="[unit_tests]FakeRepository::findById trata IDs existentes, ausentes e cópias" time="0.0116722" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::update substitui somente a ordem identificada" classname="[unit_tests]FakeRepository::update substitui somente a ordem identificada" time="0.0116712" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::update rejeita ordem sem ID armazenado" classname="[unit_tests]FakeRepository::update rejeita ordem sem ID armazenado" time="0.00966943" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::updateIfState grava apenas no estado esperado" classname="[unit_tests]FakeRepository::updateIfState grava apenas no estado esperado" time="0.00881318" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listByState filtra cada estado" classname="[unit_tests]FakeRepository::listByState filtra cada estado" time="0.00820886" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listByCustomer filtra pelo cliente" classname="[unit_tests]FakeRepository::listByCustomer filtra pelo cliente" time="0.0107749" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listByMechanic filtra pelo mecânico" classname="[unit_tests]FakeRepository::listByMechanic filtra pelo mecânico" time="0.00797368" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]FakeRepository::listAll preserva ordem de inserção" classname="[unit_tests]FakeRepository::listAll preserva ordem de inserção" time="0.00798335" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]HandleBody copia com posse independente e protege a autoatribuição" classname="[unit_tests]HandleBody copia com posse independente e protege a autoatribuição" time="0.00741891" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]HandleBody preserva destino quando a cópia do corpo falha" classname="[unit_tests]HandleBody preserva destino quando a cópia do corpo falha" time="0.00787574" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::NecessaryPart cria peças vazias ou preenchidas" classname="[unit_tests]NecessaryPart::NecessaryPart cria peças vazias ou preenchidas" time="0.00819654" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::description retorna a descrição" classname="[unit_tests]NecessaryPart::description retorna a descrição" time="0.00842579" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::quantity retorna a quantidade" classname="[unit_tests]NecessaryPart::quantity retorna a quantidade" time="0.00860965" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart::serialize e deserialize preservam os dados" classname="[unit_tests]NecessaryPart::serialize e deserialize preservam os dados" time="0.00816217" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]NecessaryPart preserva os dados ao copiar e mover" classname="[unit_tests]NecessaryPart preserva os dados ao copiar e mover" time="0.0077831" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OpeningData suporta inicialização padrão e completa" classname="[unit_tests]OpeningData suporta inicialização padrão e completa" time="0.00812487" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OpeningData::OpeningData recebe dados de abertura" classname="[unit_tests]OpeningData::OpeningData recebe dados de abertura" time="0.0076099" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OpeningData permite atribuição e movimentação independentes" classname="[unit_tests]OpeningData permite atribuição e movimentação independentes" time="0.00819003" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Pacote agrega itens em três níveis e remove filhos em ordem" classname="[unit_tests]Pacote agrega itens em três níveis e remove filhos em ordem" time="0.00794985" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Itens inválidos e somas fora da faixa são rejeitados" classname="[unit_tests]Itens inválidos e somas fora da faixa são rejeitados" time="0.00771376" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cópia de pacote é profunda e movimento conserva os filhos" classname="[unit_tests]Cópia de pacote é profunda e movimento conserva os filhos" time="0.00854931" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Pacote rejeita inclusão de um ancestral e mantém a propriedade" classname="[unit_tests]Pacote rejeita inclusão de um ancestral e mantém a propriedade" time="0.00856947" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::ServiceOrder inicia uma ordem válida" classname="[unit_tests]ServiceOrder::ServiceOrder inicia uma ordem válida" time="0.00806743" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::id retorna o identificador" classname="[unit_tests]ServiceOrder::id retorna o identificador" time="0.00828913" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::clientId retorna o cliente" classname="[unit_tests]ServiceOrder::clientId retorna o cliente" time="0.00980045" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::mechanicId retorna o mecânico" classname="[unit_tests]ServiceOrder::mechanicId retorna o mecânico" time="0.00975834" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::vehicle retorna o veículo" classname="[unit_tests]ServiceOrder::vehicle retorna o veículo" time="0.00746382" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::diagnosis retorna o diagnóstico" classname="[unit_tests]ServiceOrder::diagnosis retorna o diagnóstico" time="0.0100024" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::parts retorna as peças" classname="[unit_tests]ServiceOrder::parts retorna as peças" time="0.0092334" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::labor retorna a mão de obra" classname="[unit_tests]ServiceOrder::labor retorna a mão de obra" time="0.00767463" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::deadline retorna o prazo" classname="[unit_tests]ServiceOrder::deadline retorna o prazo" time="0.0104347" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::state retorna o estado atual" classname="[unit_tests]ServiceOrder::state retorna o estado atual" time="0.0109625" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::budget retorna orçamento vazio ou anexado" classname="[unit_tests]ServiceOrder::budget retorna orçamento vazio ou anexado" time="0.0107464" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::history retorna transições cronológicas" classname="[unit_tests]ServiceOrder::history retorna transições cronológicas" time="0.00878633" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::assignId define o identificador" classname="[unit_tests]ServiceOrder::assignId define o identificador" time="0.0077063" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::canTransition aceita apenas saídas de PendingBudget" classname="[unit_tests]ServiceOrder::canTransition aceita apenas saídas de PendingBudget" time="0.00932652" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::transition registra estado, responsável e instante" classname="[unit_tests]ServiceOrder::transition registra estado, responsável e instante" time="0.0119844" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::attachBudget respeita o estado da ordem" classname="[unit_tests]ServiceOrder::attachBudget respeita o estado da ordem" time="0.0143739" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::serialize e deserialize preservam o estado completo" classname="[unit_tests]ServiceOrder::serialize e deserialize preservam o estado completo" time="0.00810009" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder mantém cópias independentes" classname="[unit_tests]ServiceOrder mantém cópias independentes" time="0.0122519" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder movida reinicia como ordem vazia" classname="[unit_tests]ServiceOrder movida reinicia como ordem vazia" time="0.00777425" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::fromSnapshot preserva dados históricos e orçamento" classname="[unit_tests]ServiceOrder::fromSnapshot preserva dados históricos e orçamento" time="0.0104355" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido" classname="[unit_tests]ServiceOrder::fromSnapshot rejeita identificação ou estado desconhecido" time="0.00783215" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::openSO valida permissao e cria ordem" classname="[unit_tests]ServiceOrderService::openSO valida permissao e cria ordem" time="0.00805645" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::searchNewSO lista OS pendentes" classname="[unit_tests]ServiceOrderService::searchNewSO lista OS pendentes" time="0.00794224" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::sendBudget atualiza somente uma OS elegivel" classname="[unit_tests]ServiceOrderService::sendBudget atualiza somente uma OS elegivel" time="0.00878821" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::rejectDueLackOfStock registra recusa" classname="[unit_tests]ServiceOrderService::rejectDueLackOfStock registra recusa" time="0.00825758" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::checkSO aplica visibilidade por perfil" classname="[unit_tests]ServiceOrderService::checkSO aplica visibilidade por perfil" time="0.00844271" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::checkSOById e alias checkSO distinguem acesso" classname="[unit_tests]ServiceOrderService::checkSOById e alias checkSO distinguem acesso" time="0.010184" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]ServiceOrderService::listRejectedDueLackOfStock restringe perfil" classname="[unit_tests]ServiceOrderService::listRejectedDueLackOfStock restringe perfil" time="0.0133155" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::StatusHistory cria histórico padrão ou preenchido" classname="[unit_tests]StatusHistory::StatusHistory cria histórico padrão ou preenchido" time="0.00948589" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::previousState retorna o estado anterior" classname="[unit_tests]StatusHistory::previousState retorna o estado anterior" time="0.00752333" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::newState retorna o novo estado" classname="[unit_tests]StatusHistory::newState retorna o novo estado" time="0.00758126" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::responsibleId retorna o responsável" classname="[unit_tests]StatusHistory::responsibleId retorna o responsável" time="0.00839052" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::instant retorna o instante" classname="[unit_tests]StatusHistory::instant retorna o instante" time="0.00803804" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory::serialize e deserialize preservam os dados" classname="[unit_tests]StatusHistory::serialize e deserialize preservam os dados" time="0.00742645" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]StatusHistory preserva valores ao copiar e mover" classname="[unit_tests]StatusHistory preserva valores ao copiar e mover" time="0.00782321" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::User constrói usuários com perfis distintos" classname="[unit_tests]User::User constrói usuários com perfis distintos" time="0.011823" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::id retorna o identificador" classname="[unit_tests]User::id retorna o identificador" time="0.0131529" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::name retorna o nome" classname="[unit_tests]User::name retorna o nome" time="0.0106108" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User::role retorna o perfil" classname="[unit_tests]User::role retorna o perfil" time="0.013787" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User preserva valores ao copiar, atribuir e mover" classname="[unit_tests]User preserva valores ao copiar, atribuir e mover" time="0.00915547" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]User não pode ser construído sem argumentos" classname="[unit_tests]User não pode ser construído sem argumentos" time="0.00984967" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::Vehicle cria veículo vazio ou preenchido" classname="[unit_tests]Vehicle::Vehicle cria veículo vazio ou preenchido" time="0.0107789" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::plate retorna a placa" classname="[unit_tests]Vehicle::plate retorna a placa" time="0.0105394" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::model retorna o modelo" classname="[unit_tests]Vehicle::model retorna o modelo" time="0.00734022" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::year retorna o ano" classname="[unit_tests]Vehicle::year retorna o ano" time="0.00727356" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle::serialize e Vehicle::deserialize preservam os dados" classname="[unit_tests]Vehicle::serialize e Vehicle::deserialize preservam os dados" time="0.00819971" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Vehicle preserva os dados ao copiar e mover" classname="[unit_tests]Vehicle preserva os dados ao copiar e mover" time="0.0078875" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]AppConfig tem instancia unica e padroes explicitos" classname="[unit_tests]AppConfig tem instancia unica e padroes explicitos" time="0.007835" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]AppConfig valida e conserva snapshots independentes" classname="[unit_tests]AppConfig valida e conserva snapshots independentes" time="0.00768651" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]validateSettings aceita configuração válida e rejeita valores inválidos" classname="[unit_tests]validateSettings aceita configuração válida e rejeita valores inválidos" time="0.00978687" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]DefaultServicePolicy valida acesso e dados" classname="[unit_tests]DefaultServicePolicy valida acesso e dados" time="0.0106422" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cada OrderError tem mensagem definida" classname="[unit_tests]Cada OrderError tem mensagem definida" time="0.010446" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]As mensagens de erro sao distintas entre si" classname="[unit_tests]As mensagens de erro sao distintas entre si" time="0.00933434" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]As mensagens estao em portugues conforme o contrato da GUI" classname="[unit_tests]As mensagens estao em portugues conforme o contrato da GUI" time="0.0106804" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]kAll lista todos os valores de OrderError e nenhum cai na mensagem generica" classname="[unit_tests]kAll lista todos os valores de OrderError e nenhum cai na mensagem generica" time="0.0109101" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Valor fora do enum resulta em mensagem generica" classname="[unit_tests]Valor fora do enum resulta em mensagem generica" time="0.0116456" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]A janela principal abre com o nome da empresa e sem navegacao" classname="[unit_tests]A janela principal abre com o nome da empresa e sem navegacao" time="0.0378973" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cada perfil ve so as telas do seu mapa" classname="[unit_tests]Cada perfil ve so as telas do seu mapa" time="0.0392639" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Telas nao permitidas ao perfil sao ignoradas" classname="[unit_tests]Telas nao permitidas ao perfil sao ignoradas" time="0.0419234" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]A tela de identificacao entrega o User escolhido" classname="[unit_tests]A tela de identificacao entrega o User escolhido" time="0.0366668" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Trocar usuario remove a navegacao" classname="[unit_tests]Trocar usuario remove a navegacao" time="0.0296904" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Erros sao exibidos na barra de status com a mensagem em portugues" classname="[unit_tests]Erros sao exibidos na barra de status com a mensagem em portugues" time="0.0356588" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Cada perfil ve so o menu do seu mapa" classname="[unit_tests]Cada perfil ve so o menu do seu mapa" time="0.00832652" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Telas restritas nao sao acessiveis a outros perfis" classname="[unit_tests]Telas restritas nao sao acessiveis a outros perfis" time="0.00823006" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Almoxarife nao acessa a consulta de OS" classname="[unit_tests]Almoxarife nao acessa a consulta de OS" time="0.00747063" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Todo perfil acessa a identificacao e todo item de menu e permitido" classname="[unit_tests]Todo perfil acessa a identificacao e todo item de menu e permitido" time="0.0107279" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Titulos e nomes de perfil estao definidos" classname="[unit_tests]Titulos e nomes de perfil estao definidos" time="0.0104137" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: sem usuario o servico nao e chamado" classname="[unit_tests]Abrir OS: sem usuario o servico nao e chamado" time="0.0334782" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: os dados do formulario chegam ao servico" classname="[unit_tests]Abrir OS: os dados do formulario chegam ao servico" time="0.0344217" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: sucesso emite o identificador e limpa o formulario" classname="[unit_tests]Abrir OS: sucesso emite o identificador e limpa o formulario" time="0.0453707" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: erro do servico e mostrado e o formulario e mantido" classname="[unit_tests]Abrir OS: erro do servico e mostrado e o formulario e mantido" time="0.0268139" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas" classname="[unit_tests]Abrir OS: linhas de peca sem descricao sao ignoradas e pecas podem ser removidas" time="0.0280499" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico" classname="[unit_tests]Abrir OS: campo obrigatorio vazio mostra InvalidData sem chamar o servico" time="0.0267292" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Abrir OS: sem pecas o formulario segue para o servico, que decide" classname="[unit_tests]Abrir OS: sem pecas o formulario segue para o servico, que decide" time="0.0288417" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: OS sem orcamento mostra dados e historico vazio" classname="[unit_tests]Detalhe: OS sem orcamento mostra dados e historico vazio" time="0.0231617" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: OS com orcamento mostra total e historico de transicoes" classname="[unit_tests]Detalhe: OS com orcamento mostra total e historico de transicoes" time="0.0301889" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: erro do servico e mostrado e nada fica exibido" classname="[unit_tests]Detalhe: erro do servico e mostrado e nada fica exibido" time="0.0263002" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Detalhe: voltar emite backRequested" classname="[unit_tests]Detalhe: voltar emite backRequested" time="0.0232034" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues" classname="[unit_tests]Listagem: mostra as ordens devolvidas pelo servico com o estado em portugues" time="0.022755" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Listagem: erro do servico e mostrado e a lista fica vazia" classname="[unit_tests]Listagem: erro do servico e mostrado e a lista fica vazia" time="0.0260211" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Listagem: pedir detalhe emite o identificador da OS selecionada" classname="[unit_tests]Listagem: pedir detalhe emite o identificador da OS selecionada" time="0.0272636" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: a lista mostra as ordens devolvidas pelo servico" classname="[unit_tests]OS pendentes: a lista mostra as ordens devolvidas pelo servico" time="0.026028" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: erro do servico e mostrado e a lista fica vazia" classname="[unit_tests]OS pendentes: erro do servico e mostrado e a lista fica vazia" time="0.0276181" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: enviar orcamento entrega a OS selecionada" classname="[unit_tests]OS pendentes: enviar orcamento entrega a OS selecionada" time="0.0332142" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]OS pendentes: recusa por falta de estoque" classname="[unit_tests]OS pendentes: recusa por falta de estoque" time="0.0285511" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Recusadas: o Gerente ve as ordens devolvidas pelo servico" classname="[unit_tests]Recusadas: o Gerente ve as ordens devolvidas pelo servico" time="0.0365411" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Recusadas: outro perfil recebe o erro do servico" classname="[unit_tests]Recusadas: outro perfil recebe o erro do servico" time="0.0272999" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Recusadas: pedir detalhe emite a OS selecionada" classname="[unit_tests]Recusadas: pedir detalhe emite a OS selecionada" time="0.0241586" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total" classname="[unit_tests]Orcamento: a OS escolhida pre-preenche mao de obra, prazo e total" time="0.0235053" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: envio chega ao servico e emite budgetSent" classname="[unit_tests]Orcamento: envio chega ao servico e emite budgetSent" time="0.0340393" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: erro do servico e mostrado e nada e emitido" classname="[unit_tests]Orcamento: erro do servico e mostrado e nada e emitido" time="0.0220487" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: sem OS escolhida o servico nao e chamado" classname="[unit_tests]Orcamento: sem OS escolhida o servico nao e chamado" time="0.0272969" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: voltar emite cancelled" classname="[unit_tests]Orcamento: voltar emite cancelled" time="0.0251539" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: OS nao encontrada no envio mostra a mensagem correta" classname="[unit_tests]Orcamento: OS nao encontrada no envio mostra a mensagem correta" time="0.0250553" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico" classname="[unit_tests]Orcamento: enviar sem OS escolhida mostra OS nao encontrada sem chamar o servico" time="0.0228149" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Prazo: converte unidades para dias" classname="[unit_tests]Prazo: converte unidades para dias" time="0.025264" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[unit_tests]Prazo: respeita limites e restaura unidade" classname="[unit_tests]Prazo: respeita limites e restaura unidade" time="0.0230892" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-01.1 - Abertura valida" classname="[funcional_tests]Scenario: CT-01.1 - Abertura valida" time="0.00433999" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-01.2 - Unicidade" classname="[funcional_tests]Scenario: CT-01.2 - Unicidade" time="0.00442015" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-01.3 - Dados invalidos" classname="[funcional_tests]Scenario: CT-01.3 - Dados invalidos" time="0.00987022" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.1 - Pesquisa de OS pendentes" classname="[funcional_tests]Scenario: CT-02.1 - Pesquisa de OS pendentes" time="0.00639366" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.2 - Orcamento valido" classname="[funcional_tests]Scenario: CT-02.2 - Orcamento valido" time="0.0066553" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.3 - Perfil indevido" classname="[funcional_tests]Scenario: CT-02.3 - Perfil indevido" time="0.00615461" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.4 - Dados do orcamento invalidos" classname="[funcional_tests]Scenario: CT-02.4 - Dados do orcamento invalidos" time="0.00787206" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.5 - Numero inexistente" classname="[funcional_tests]Scenario: CT-02.5 - Numero inexistente" time="0.00475703" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.6 - Estado incompativel" classname="[funcional_tests]Scenario: CT-02.6 - Estado incompativel" time="0.00887234" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-02.2 - Orçamento elaborado com pacote de três níveis" classname="[funcional_tests]Scenario: CT-02.2 - Orçamento elaborado com pacote de três níveis" time="0.00474083" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.1 - Recusa valida" classname="[funcional_tests]Scenario: CT-03.1 - Recusa valida" time="0.00808633" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.2 - Recusa sem permissao" classname="[funcional_tests]Scenario: CT-03.2 - Recusa sem permissao" time="0.00561559" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.3 - Transicao proibida" classname="[funcional_tests]Scenario: CT-03.3 - Transicao proibida" time="0.00685069" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-03.4 - OS inexistente" classname="[funcional_tests]Scenario: CT-03.4 - OS inexistente" time="0.00600228" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.1 - Lista do gerente" classname="[funcional_tests]Scenario: CT-04.1 - Lista do gerente" time="0.0062376" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.2 - Lista do cliente" classname="[funcional_tests]Scenario: CT-04.2 - Lista do cliente" time="0.00681778" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.3 - Lista do mecanico" classname="[funcional_tests]Scenario: CT-04.3 - Lista do mecanico" time="0.00719719" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.4 - Almoxarife na lista geral" classname="[funcional_tests]Scenario: CT-04.4 - Almoxarife na lista geral" time="0.00580593" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.5 - Numero visivel" classname="[funcional_tests]Scenario: CT-04.5 - Numero visivel" time="0.00599329" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.6 - Numero nao visivel" classname="[funcional_tests]Scenario: CT-04.6 - Numero nao visivel" time="0.00655403" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.7 - Numero inexistente" classname="[funcional_tests]Scenario: CT-04.7 - Numero inexistente" time="0.00416185" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.8 - Relacao de recusas" classname="[funcional_tests]Scenario: CT-04.8 - Relacao de recusas" time="0.00492941" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.9 - Recusas sem permissao" classname="[funcional_tests]Scenario: CT-04.9 - Recusas sem permissao" time="0.00461942" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.10 - Somente leitura" classname="[funcional_tests]Scenario: CT-04.10 - Somente leitura" time="0.00513637" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[funcional_tests]Scenario: CT-04.11 - Numero pelo almoxarife" classname="[funcional_tests]Scenario: CT-04.11 - Numero pelo almoxarife" time="0.00662351" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SqliteRepository insert e findById persistem ordens" classname="[integration_tests]SqliteRepository insert e findById persistem ordens" time="0.0122074" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SqliteRepository update altera a ordem gravada" classname="[integration_tests]SqliteRepository update altera a ordem gravada" time="0.0144497" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SqliteRepository listBy filtra registros" classname="[integration_tests]SqliteRepository listBy filtra registros" time="0.0102592" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SqliteRepository rejeita update de identificador inexistente" classname="[integration_tests]SqliteRepository rejeita update de identificador inexistente" time="0.00986571" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SqliteRepository remove banco temporario ao sair do escopo" classname="[integration_tests]SqliteRepository remove banco temporario ao sair do escopo" time="0.00906304" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Transicoes concorrentes confirmam apenas um resultado" classname="[integration_tests]Transicoes concorrentes confirmam apenas um resultado" time="0.0138167" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: lista, detalhe e volta para a lista" classname="[integration_tests]Janela: lista, detalhe e volta para a lista" time="0.0598644" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas" classname="[integration_tests]Janela: Gerente abre o detalhe a partir das recusadas e volta a elas" time="0.0359043" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: perfil sem permissao nao alcanca as recusadas" classname="[integration_tests]Janela: perfil sem permissao nao alcanca as recusadas" time="0.0365744" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: com gateway o Mecanico recebe o formulario real" classname="[integration_tests]Janela: com gateway o Mecanico recebe o formulario real" time="0.0360732" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar" classname="[integration_tests]Janela: Almoxarife lista, abre o orcamento e volta a lista apos enviar" time="0.0573446" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Janela: voltar do orcamento retorna a lista de pendentes" classname="[integration_tests]Janela: voltar do orcamento retorna a lista de pendentes" time="0.0494753" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Trocar de usuario limpa o formulario de abertura de OS" classname="[integration_tests]Trocar de usuario limpa o formulario de abertura de OS" time="0.0450638" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Trocar de usuario limpa o campo de busca por numero da OS" classname="[integration_tests]Trocar de usuario limpa o campo de busca por numero da OS" time="0.0322946" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: usa o repositorio injetado (le dados ja existentes)" classname="[integration_tests]Service: usa o repositorio injetado (le dados ja existentes)" time="0.00770657" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: contrato atende chamadas por referencia e ponteiro da interface" classname="[integration_tests]Service: contrato atende chamadas por referencia e ponteiro da interface" time="0.007855" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: grava no repositorio injetado" classname="[integration_tests]Service: grava no repositorio injetado" time="0.0091004" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: dois servicos sobre o mesmo repositorio compartilham os dados" classname="[integration_tests]Service: dois servicos sobre o mesmo repositorio compartilham os dados" time="0.010574" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Service: servicos com repositorios distintos sao isolados" classname="[integration_tests]Service: servicos com repositorios distintos sao isolados" time="0.0107642" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]O cliente escolhe a política do serviço em compilação" classname="[integration_tests]O cliente escolhe a política do serviço em compilação" time="0.0120856" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Clientes selecionam políticas de abertura e orçamento pelo tipo" classname="[integration_tests]Scenario: Clientes selecionam políticas de abertura e orçamento pelo tipo" time="0.0125434" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: Cliente seleciona autorização e visibilidade pelo tipo" classname="[integration_tests]Scenario: Cliente seleciona autorização e visibilidade pelo tipo" time="0.0117288" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository" classname="[integration_tests]Integracao: servico funciona com qualquer implementacao de ServiceOrderRepository" time="0.0140338" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: erros de negocio nao chamam insert nem update" classname="[integration_tests]Integracao: erros de negocio nao chamam insert nem update" time="0.00944542" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: consultas nao escrevem no repositorio" classname="[integration_tests]Integracao: consultas nao escrevem no repositorio" time="0.00762676" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: identificadores gerados sao unicos em varias aberturas" classname="[integration_tests]Integracao: identificadores gerados sao unicos em varias aberturas" time="0.00785291" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Integracao: OS aberta guarda o mecanico do usuario autenticado" classname="[integration_tests]Integracao: OS aberta guarda o mecanico do usuario autenticado" time="0.00749517" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente" classname="[integration_tests]SQLite cria arquivo, rejeita caminhos invalidos e abre esquema existente" time="0.00962796" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite preserva a ordem completa em dois ciclos de reabertura" classname="[integration_tests]SQLite preserva a ordem completa em dois ciclos de reabertura" time="0.0110573" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente" classname="[integration_tests]SQLite filtra e ordena por ID, e rejeita atualizacao inexistente" time="0.0118275" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite reverte ordem e dependentes quando uma gravacao falha" classname="[integration_tests]SQLite reverte ordem e dependentes quando uma gravacao falha" time="0.0117546" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite aplica chaves estrangeiras na propria conexao de escrita" classname="[integration_tests]SQLite aplica chaves estrangeiras na propria conexao de escrita" time="0.00989486" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite rejeita esquema mais novo e conserva os registros" classname="[integration_tests]SQLite rejeita esquema mais novo e conserva os registros" time="0.00886501" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite reverte gravação ignorada por trigger" classname="[integration_tests]SQLite reverte gravação ignorada por trigger" time="0.00930537" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite recusa banco sem versão com tabela homônima e o preserva" classname="[integration_tests]SQLite recusa banco sem versão com tabela homônima e o preserva" time="0.0090468" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite reverte atualização quando trigger mantém dependente removido" classname="[integration_tests]SQLite reverte atualização quando trigger mantém dependente removido" time="0.0100972" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]SQLite desfaz inserção que excederia o intervalo de IDs" classname="[integration_tests]SQLite desfaz inserção que excederia o intervalo de IDs" time="0.0107311" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Scenario: SQLite recupera orçamento consolidado de pacote após reabrir" classname="[integration_tests]Scenario: SQLite recupera orçamento consolidado de pacote após reabrir" time="0.00947531" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[policy_tests]As politicas padrao e alternativa satisfazem o contrato estatico" classname="[policy_tests]As politicas padrao e alternativa satisfazem o contrato estatico" time="0.003543" status="run">
+		<properties>
+			<property name="cmake_labels" value="unit"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: openSO somente Mecanico" classname="[workflow_tests]Permissoes: openSO somente Mecanico" time="0.00448005" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife" classname="[workflow_tests]Permissoes: searchNewSO, sendBudget e rejectDueLackOfStock somente Almoxarife" time="0.00497049" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: permissao e verificada antes de dados invalidos e de existencia" classname="[workflow_tests]Permissoes: permissao e verificada antes de dados invalidos e de existencia" time="0.00460682" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: dados invalidos sao verificados antes da existencia da OS" classname="[workflow_tests]Permissoes: dados invalidos sao verificados antes da existencia da OS" time="0.00484994" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao" classname="[workflow_tests]Permissoes: lista geral - Gerente, Cliente e Mecanico sim; Almoxarife nao" time="0.005603" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: lista de recusadas somente Gerente" classname="[workflow_tests]Permissoes: lista de recusadas somente Gerente" time="0.00336458" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia" classname="[workflow_tests]Permissoes: cliente e mecanico sem OS proprias recebem lista vazia" time="0.00338355" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)" classname="[workflow_tests]Permissoes: valores limite do orcamento e da abertura (zero aceito, NaN/negativo recusado)" time="0.00383042" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar" classname="[workflow_tests]Integracao: fluxo completo - abrir, listar, enviar orcamento e acompanhar" time="0.00606646" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[workflow_tests]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente" classname="[workflow_tests]Integracao: fluxo de recusa aparece para gerente e mecanico, nao para o cliente" time="0.00476116" status="run">
+		<properties>
+			<property name="cmake_labels" value="funcional"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabricas da API criam repositorios em memoria e SQLite" classname="[integration_tests]Fabricas da API criam repositorios em memoria e SQLite" time="0.0049543" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica padrão persiste em SQLite sem selecionar um backend" classname="[integration_tests]Fabrica padrão persiste em SQLite sem selecionar um backend" time="0.00574997" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica padrão rejeita o valor legado do backend de arquivo" classname="[integration_tests]Fabrica padrão rejeita o valor legado do backend de arquivo" time="0.00426886" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica padrao rejeita repositorio desconhecido" classname="[integration_tests]Fabrica padrao rejeita repositorio desconhecido" time="0.00383823" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC executa os quatro casos de uso e aceita substituicao" classname="[integration_tests]IoC executa os quatro casos de uso e aceita substituicao" time="0.00626424" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC rejeita dependencias ausentes" classname="[integration_tests]IoC rejeita dependencias ausentes" time="0.00508919" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC gerencia a vida de componentes fornecidos pelo cliente" classname="[integration_tests]IoC gerencia a vida de componentes fornecidos pelo cliente" time="0.00472249" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC valida a configuracao e exige uma apresentacao" classname="[integration_tests]IoC valida a configuracao e exige uma apresentacao" time="0.0038255" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC delega a validação da persistência à fábrica fornecida" classname="[integration_tests]IoC delega a validação da persistência à fábrica fornecida" time="0.00294727" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]Cliente injeta validadores e política no serviço padrão" classname="[integration_tests]Cliente injeta validadores e política no serviço padrão" time="0.00621631" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra" classname="[acceptance_tests]Scenario: Sem identificação não há navegação e o nome em branco não entra" time="0.0749575" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id" classname="[acceptance_tests]Scenario: Mecânico identificado pela tela abre a OS com o próprio id" time="0.0678624" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id" classname="[acceptance_tests]Scenario: Almoxarife identificado pela tela envia o orçamento com o próprio id" time="0.0809093" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço" classname="[acceptance_tests]Scenario: Trocar de usuário passa a usar o novo usuário nas chamadas do serviço" time="0.134704" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI" classname="[acceptance_tests]Scenario: Mecânico abre uma ordem de serviço pela GUI" time="0.0636423" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife lista as OS pendentes de orçamento" classname="[acceptance_tests]Scenario: Almoxarife lista as OS pendentes de orçamento" time="0.0673053" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife envia o orçamento de uma OS" classname="[acceptance_tests]Scenario: Almoxarife envia o orçamento de uma OS" time="0.0916785" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Almoxarife recusa uma OS por falta de estoque" classname="[acceptance_tests]Scenario: Almoxarife recusa uma OS por falta de estoque" time="0.0484473" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas" classname="[acceptance_tests]Scenario: Cliente consulta apenas as próprias OS não recusadas" time="0.0750959" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Mecânico consulta apenas as OS que ele abriu" classname="[acceptance_tests]Scenario: Mecânico consulta apenas as OS que ele abriu" time="0.0855618" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma" classname="[acceptance_tests]Scenario: Gerente consulta todas as OS com o estado de cada uma" time="0.0919032" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" classname="[acceptance_tests]Scenario: Detalhe de uma OS orçada mostra veículo, peças, orçamento e histórico" time="0.121559" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" classname="[acceptance_tests]Scenario: Detalhe de uma OS sem orçamento indica que ele ainda não foi enviado" time="0.0973961" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" classname="[acceptance_tests]Scenario: Gerente lista as OS recusadas por falta de estoque e abre o detalhe" time="0.0797964" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Perfis não alcançam telas de outros perfis" classname="[acceptance_tests]Scenario: Perfis não alcançam telas de outros perfis" time="0.0690998" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" classname="[acceptance_tests]Scenario: Operações negadas pelo serviço aparecem como mensagem em português" time="0.0459639" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" classname="[acceptance_tests]Scenario: Recusar uma OS que deixou de aguardar orçamento mostra erro de transição" time="0.0369334" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" classname="[acceptance_tests]Scenario: Enviar orçamento de uma OS recusada nesse meio tempo mostra erro de transição" time="0.0847021" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife" classname="[acceptance_tests]Scenario: Cada perfil vê o resultado da ação do Almoxarife" time="0.0965263" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" classname="[acceptance_tests]Scenario: Busca direta por número da OS abre o detalhe com estado e histórico" time="0.10085" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista" classname="[acceptance_tests]Scenario: Busca por número inexistente informa o erro e mantém a lista" time="0.142186" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada" classname="[acceptance_tests]Scenario: Busca por número de OS que o perfil não pode ver é negada" time="0.0775935" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" classname="[acceptance_tests]Scenario: Busca com campo vazio ou entrada inválida não chega ao serviço" time="0.0755393" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_api_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" classname="[acceptance_api_tests]OS criada pela GUI persiste e aparece para o Gerente na execução seguinte (SQLite)" time="0.0787338" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_api_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis" classname="[acceptance_api_tests]Scenario: GUI SQLite registra orçamento e exibe apenas ordens visíveis" time="0.105755" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[acceptance_api_tests]Scenario: GUI SQLite recusa OS somente após confirmação" classname="[acceptance_api_tests]Scenario: GUI SQLite recusa OS somente após confirmação" time="0.0758056" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]IoC abre a GUI oficial e persiste a ordem criada pelo formulario" classname="[integration_tests]IoC abre a GUI oficial e persiste a ordem criada pelo formulario" time="0.0632566" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[integration_tests]Fabrica Qt rejeita execucao fora de uma QApplication" classname="[integration_tests]Fabrica Qt rejeita execucao fora de uma QApplication" time="0.0106023" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration_tests]A mesma GUI funciona com os repositórios Sqlite e Memory" classname="[integration_tests]A mesma GUI funciona com os repositórios Sqlite e Memory" time="0.0517081" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out>This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+</system-out>
+	</testcase>
+	<testcase name="[gui] SQLite após reinício da GUI" classname="[gui] SQLite após reinício da GUI" time="0.142528" status="run">
+		<properties>
+			<property name="cmake_labels" value="acceptance"/>
+		</properties>
+		<system-out>-- write: Filters: [restart-write]
+Randomness seeded to: 2214956185
+===============================================================================
+All tests passed (31 assertions in 1 test case)
+
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+
+-- read: Filters: [restart-read]
+Randomness seeded to: 3262807005
+===============================================================================
+All tests passed (17 assertions in 1 test case)
+
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+
+</system-out>
+	</testcase>
+	<testcase name="[gui] app grafico" classname="[gui] app grafico" time="0.225415" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] símbolos públicos" classname="[integration] símbolos públicos" time="0.0241878" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] app convencional" classname="[integration] app convencional" time="0.13359" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="[integration] CLI compatível da develop" classname="[integration] CLI compatível da develop" time="0.139621" status="run">
+		<properties>
+			<property name="cmake_labels" value="integration"/>
+		</properties>
+		<system-out></system-out>
+	</testcase>
+</testsuite>

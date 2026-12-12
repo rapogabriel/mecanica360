@@ -62,7 +62,7 @@ Resultado: marcar **OK** ou **FALHA** (e anotar o que aconteceu). "Captura" é a
 | M-8 | Buscar 999. | Mensagem: "Nenhuma ordem de serviço encontrada com esse número." Permanece na lista. | S08 | |
 | M-9 | Buscar "abc", depois campo vazio, depois 0. | Mensagem de dados inválidos nos três casos. | | |
 | M-10 | Digitar um número no campo de busca e clicar em "Trocar usuário"; escolher o Mecânico 8 e abrir "Ordens de serviço". | O campo de busca está vazio. A lista do usuário 8 não mostra as OS do 7. | S09 | |
-| M-11 | Em "Abrir ordem de serviço", preencher alguns campos e adicionar duas peças; selecionar uma peça e clicar em "Remover peça selecionada"; depois clicar em "Limpar". | A peça selecionada some e a outra permanece; "Limpar" zera todos os campos e a tabela de peças. | | |
+| M-11 | Em "Abrir ordem de serviço", preencher alguns campos e adicionar duas peças; selecionar uma peça e clicar em "Remover peça"; depois clicar em "Limpar". | A peça selecionada some e a outra permanece; "Limpar" zera todos os campos e a tabela de peças. | | |
 
 ### 2.3 Almoxarife (código 3)
 
@@ -129,3 +129,19 @@ Resultado: ________________
 - Critérios da #74: todas as operações do mapa executadas pela GUI (seções 2.2 a 2.5);
   perfis sem acesso não veem a tela e os erros aparecem (A-7, C-4, M-3, M-8); busca por
   includes concretos sem resultado (seção 3).
+
+## Verificação humana complementar em tela física
+
+Registrar sistema, resolução, escala, área útil e tecnologia assistiva. Repetir
+em 1024 × 600, 1280 × 720, 1366 × 768, 1600 × 900 e 1920 × 1080, nas escalas
+100%, 125% e 150% disponíveis. A [matriz automatizada](../doc/Usabilidade.md)
+não preenche os resultados manuais.
+
+| Ação | Resultado esperado | Resultado humano |
+|---|---|---|
+| Identificar-se com Tab, Shift+Tab e Espaço | Rótulos anunciados e Entrar alcançável | Pendente |
+| Preencher a abertura, adicionar 13 peças e maximizar/restaurar | Dados preservados e rodapé visível | Pendente |
+| Rolar no formulário e na tabela com mouse e touchpad | É possível alcançar a última peça e removê-la | Pendente |
+| Recusar e pressionar Esc, depois enviar orçamento válido | Cancelamento mantém a pendência até o envio | Pendente |
+| Consultar pelo número, ler texto longo e histórico, voltar | Estados legíveis e colunas acessíveis | Pendente |
+| Trocar usuário e fechar a janela | Perfil correto e encerramento sem travar | Pendente |

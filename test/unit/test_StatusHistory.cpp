@@ -1,10 +1,14 @@
+/**
+ * @file test_StatusHistory.cpp
+ * @brief Verifica instante, autor e estados de cada evento do histórico usado em CU-02, CU-03 e CU-04.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <fstream>
 #include <utility>
 
 #include "ValueClasses.h"
-#include "TemporaryTestDirectory.h"
+#include "../TemporaryTestDirectory.h"
 
 using namespace mecanica360;
 
@@ -80,7 +84,8 @@ TEST_CASE("StatusHistory preserva valores ao copiar e mover", "[unit][StatusHist
         CHECK(assigned.responsibleId() == original.responsibleId());
     }
     SECTION("movimentação") {
-        StatusHistory moved(std::move(StatusHistory(original)));
+        StatusHistory source(original);
+        StatusHistory moved(std::move(source));
         CHECK(moved.previousState() == original.previousState());
         CHECK(moved.instant() == original.instant());
         StatusHistory moveAssigned;

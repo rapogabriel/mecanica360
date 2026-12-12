@@ -1,6 +1,6 @@
 /**
  * @file RejectedOrdersScreen.cpp
- * @brief Implementação de gui::RejectedOrdersScreen.
+ * @brief Exibe as recusas por falta de estoque e encaminha a seleção ao detalhe.
  */
 
 #include "gui/RejectedOrdersScreen.h"
@@ -22,15 +22,17 @@
 
 namespace mecanica360::gui {
 
+/// @brief Configura os controles e conecta as ações da tela de recusas.
 RejectedOrdersScreen::RejectedOrdersScreen(OrderGateway& gateway, ErrorPresenter& errors,
                                            QWidget* parent)
     : QWidget(parent), gateway_(gateway), errors_(errors) {
     auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(32, 28, 32, 24);
+    root->setContentsMargins(18, 16, 18, 14);
     root->setSpacing(14);
 
     auto* title = new QLabel(screenTitle(Screen::RejectedOrders), this);
     title->setObjectName(QStringLiteral("title"));
+    title->setWordWrap(true);
     root->addWidget(title);
 
     table_ = new QTableWidget(0, 5, this);
@@ -42,9 +44,13 @@ RejectedOrdersScreen::RejectedOrdersScreen(OrderGateway& gateway, ErrorPresenter
     header->setSectionResizeMode(QHeaderView::ResizeToContents);
     header->setSectionResizeMode(2, QHeaderView::Interactive);
     header->resizeSection(2, 145);
-    header->setSectionResizeMode(3, QHeaderView::Stretch);
+    header->setSectionResizeMode(3, QHeaderView::Interactive);
+    header->resizeSection(3, 260);
     header->setMinimumSectionSize(55);
     table_->verticalHeader()->setDefaultSectionSize(44);
+    table_->setAccessibleName(title->text());
+    table_->setMinimumHeight(144);
+    table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     table_->setAlternatingRowColors(true);
     table_->setWordWrap(true);
     table_->verticalHeader()->setVisible(false);
@@ -55,6 +61,7 @@ RejectedOrdersScreen::RejectedOrdersScreen(OrderGateway& gateway, ErrorPresenter
 
     emptyLabel_ = new QLabel(QStringLiteral("Nenhuma ordem recusada por falta de estoque."), this);
     emptyLabel_->setObjectName(QStringLiteral("emptyLabel"));
+    emptyLabel_->setWordWrap(true);
     root->addWidget(emptyLabel_);
 
     auto* actions = new QHBoxLayout();
@@ -74,6 +81,7 @@ RejectedOrdersScreen::RejectedOrdersScreen(OrderGateway& gateway, ErrorPresenter
             [this](int, int) { this->openSelected(); });
 }
 
+/// @brief Associa as próximas operações da tela à identidade da sessão atual.
 void RejectedOrdersScreen::setUser(const User& user) {
     user_ = user;
 }
@@ -82,6 +90,7 @@ int RejectedOrdersScreen::orderCount() const {
     return static_cast<int>(orders_.size());
 }
 
+/// @brief Solicita ao serviço a relação de recusas acessível na sessão.
 void RejectedOrdersScreen::refresh() {
     orders_.clear();
     table_->setRowCount(0);
@@ -120,6 +129,7 @@ void RejectedOrdersScreen::refresh() {
     emptyLabel_->setVisible(orders_.empty());
 }
 
+/// @brief Encaminha a chave selecionada ao detalhe mantendo a origem nas recusas.
 void RejectedOrdersScreen::openSelected() {
     const int row = table_->currentRow();
     if (row < 0 || row >= static_cast<int>(orders_.size())) {

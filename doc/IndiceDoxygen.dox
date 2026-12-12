@@ -8,6 +8,8 @@
  * - @subpage m360_dependencias
  * - @subpage m360_integracao
  * - @subpage m360_historico
+ * - @subpage m360_requisitos
+ * - @subpage m360_testes
  *
  * Consulte também os arquivos @ref ServiceOrderApi.h "ServiceOrderApi.h",
  * @ref cliente.cpp "cliente de console" e @ref cliente_qt.cpp "cliente Qt".

@@ -21,7 +21,9 @@
 #include <QTest>
 #include <QWidget>
 
-#include "AcceptanceSupport.h"
+#include <catch2/catch_test_macros.hpp>
+
+#include "GuiLookup.h"
 
 /// @brief Exibe o widget (offscreen) e espera a exposição, para o layout ser ativado.
 inline void showExposed(QWidget& widget) {

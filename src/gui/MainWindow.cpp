@@ -1,6 +1,6 @@
 /**
  * @file MainWindow.cpp
- * @brief Implementação de gui::MainWindow.
+ * @brief Controla a sessão, o acesso às páginas e o retorno entre listas e detalhes.
  */
 
 #include "gui/MainWindow.h"
@@ -14,9 +14,11 @@
 #include <QSignalBlocker>
 #include <QStackedWidget>
 #include <QStatusBar>
+#include <QScreen>
 #include <QVBoxLayout>
 
 #include "PlaceholderScreen.h"
+#include "ScrollablePage.h"
 #include "gui/ErrorPresenter.h"
 #include "gui/IdentificationScreen.h"
 #include "gui/OpenOrderScreen.h"
@@ -30,10 +32,18 @@
 
 namespace mecanica360::gui {
 
+/// @brief Isola o tamanho mínimo do conteúdo para que páginas ocultas não ampliem a janela.
+static QWidget* addScrollablePage(QStackedWidget* stack, QWidget* page, Screen screen) {
+    auto* scroll = scrollablePage(page, screenTitle(screen));
+    stack->addWidget(scroll);
+    return scroll;
+}
+
+/// @brief Monta a navegação e a pilha de páginas a partir da identificação inicial.
 MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindow(parent) {
     setWindowTitle(companyName);
     setStyleSheet(theme::styleSheet());
-    resize(1180, 800);
+    resize(QSize(1180, 800).boundedTo(screen()->availableSize() - QSize(16, 48)));
 
     auto* central = new QWidget(this);
     auto* layout = new QHBoxLayout(central);
@@ -42,7 +52,8 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
 
     sidebar_ = new QWidget(central);
     sidebar_->setObjectName(QStringLiteral("sidebar"));
-    sidebar_->setFixedWidth(280);
+    sidebar_->setMaximumWidth(280);
+    sidebar_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
     auto* sideLayout = new QVBoxLayout(sidebar_);
     sideLayout->setContentsMargins(0, 16, 0, 16);
     sideLayout->setSpacing(0);
@@ -52,12 +63,15 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
     brand->setWordWrap(true);
     userLabel_ = new QLabel(sidebar_);
     userLabel_->setObjectName(QStringLiteral("userInfo"));
+    userLabel_->setTextFormat(Qt::PlainText);
     userLabel_->setWordWrap(true);
 
     nav_ = new QListWidget(sidebar_);
     nav_->setObjectName(QStringLiteral("navigation"));
     nav_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     nav_->setWordWrap(true);
+    nav_->setAccessibleName(QStringLiteral("Menu do perfil"));
+    nav_->setResizeMode(QListView::Adjust);
 
     auto* buttonBox = new QWidget(sidebar_);
     auto* buttonLayout = new QHBoxLayout(buttonBox);
@@ -70,7 +84,7 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
     logo->setObjectName(QStringLiteral("logo"));
     logo->setAlignment(Qt::AlignCenter);
     logo->setPixmap(QPixmap(QStringLiteral(":/mecanica360/logo.png"))
-        .scaled(200, 72, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        .scaled(154, 56, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     sideLayout->addWidget(logo, 0, Qt::AlignHCenter);
     sideLayout->addSpacing(16);
@@ -86,15 +100,14 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
     sidebar_->hide();
 
     stack_ = new QStackedWidget(central);
-    layout->addWidget(sidebar_);
-    layout->addWidget(stack_, 1);
+    layout->addWidget(sidebar_, 1);
+    layout->addWidget(stack_, 3);
     setCentralWidget(central);
 
     errors_ = new ErrorPresenter(statusBar(), this);
 
     auto* identification = new IdentificationScreen(stack_);
-    stack_->addWidget(identification);
-    pages_[Screen::Identification] = identification;
+    pages_[Screen::Identification] = addScrollablePage(stack_, identification, Screen::Identification);
 
     connect(identification, &IdentificationScreen::userChosen, this,
             [this](const User& user) { setCurrentUser(user); });
@@ -109,6 +122,7 @@ MainWindow::MainWindow(const QString& companyName, QWidget* parent) : QMainWindo
     showScreen(Screen::Identification);
 }
 
+/// @brief Reconstrói o menu do perfil sem disparar navegação durante o preenchimento.
 void MainWindow::setCurrentUser(const User& user) {
     user_ = user;
     userLabel_->setText(QString::fromStdString(user.name()) + QStringLiteral(" · ") +
@@ -119,7 +133,7 @@ void MainWindow::setCurrentUser(const User& user) {
         for (Screen screen : menuFor(user.role())) {
             auto* item = new QListWidgetItem(screenTitle(screen));
             item->setToolTip(screenTitle(screen));
-            item->setSizeHint(QSize(250, 56));
+            item->setSizeHint(QSize(150, 64));
             item->setData(Qt::UserRole, static_cast<int>(screen));
             nav_->addItem(item);
         }
@@ -128,6 +142,7 @@ void MainWindow::setCurrentUser(const User& user) {
     nav_->setCurrentRow(0);
 }
 
+/// @brief Apaga formulário, busca e mensagens antes de retornar à identificação.
 void MainWindow::logout() {
     user_.reset();
     if (openOrder_ != nullptr) {
@@ -145,6 +160,7 @@ void MainWindow::logout() {
     showScreen(Screen::Identification);
 }
 
+/// @brief Verifica o perfil antes de criar ou reutilizar a página e atualiza as listas ao entrar.
 void MainWindow::showScreen(Screen screen) {
     if (screen != Screen::Identification && (!user_ || !isAllowed(user_->role(), screen))) {
         return;
@@ -155,7 +171,11 @@ void MainWindow::showScreen(Screen screen) {
         if (page == nullptr) {
             page = makePlaceholderScreen(screenTitle(screen), stack_);
         }
-        stack_->addWidget(page);
+        if (page == openOrder_) {
+            stack_->addWidget(page);
+        } else {
+            page = addScrollablePage(stack_, page, screen);
+        }
         it = pages_.emplace(screen, page).first;
     }
     if (user_) {
@@ -180,10 +200,13 @@ void MainWindow::showScreen(Screen screen) {
     current_ = screen;
 }
 
+/// @brief Empresta o acesso ao serviço para as próximas páginas de negócio.
 void MainWindow::setOrderGateway(OrderGateway* gateway) {
     gateway_ = gateway;
 }
 
+/// @brief Conecta os sinais de cada tela à navegação e entrega sua propriedade à pilha.
+/// @return Página criada ou ponteiro nulo quando não houver uma tela disponível.
 QWidget* MainWindow::createBusinessScreen(Screen screen) {
     if (gateway_ == nullptr) {
         return nullptr;
@@ -253,6 +276,7 @@ QWidget* MainWindow::createBusinessScreen(Screen screen) {
     }
 }
 
+/// @brief Registra a lista de origem para que a volta preserve o contexto da consulta.
 void MainWindow::openDetail(int orderId, Screen origin) {
     detailOrigin_ = origin;
     showScreen(Screen::OrderDetail);

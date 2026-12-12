@@ -1,9 +1,13 @@
+/**
+ * @file test_NecessaryPart.cpp
+ * @brief Verifica descrição, quantidade e semântica de valor das peças recebidas em CU-01.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <fstream>
 
 #include "ValueClasses.h"
-#include "TemporaryTestDirectory.h"
+#include "../TemporaryTestDirectory.h"
 
 using namespace mecanica360;
 

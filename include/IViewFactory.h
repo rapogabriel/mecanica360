@@ -1,3 +1,8 @@
+/**
+ * @file IViewFactory.h
+ * @brief Abstrai a criação da apresentação a partir da configuração da aplicação.
+ */
+
 #pragma once
 
 #include <memory>

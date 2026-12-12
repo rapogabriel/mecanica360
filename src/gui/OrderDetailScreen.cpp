@@ -1,6 +1,6 @@
 /**
  * @file OrderDetailScreen.cpp
- * @brief Implementação de gui::OrderDetailScreen.
+ * @brief Consulta e exibe a ordem, o orçamento disponível e o histórico de transições.
  */
 
 #include "gui/OrderDetailScreen.h"
@@ -21,21 +21,23 @@
 
 namespace mecanica360::gui {
 
+/// @brief Configura os controles e conecta as ações da tela de detalhe.
 OrderDetailScreen::OrderDetailScreen(OrderGateway& gateway, ErrorPresenter& errors, QWidget* parent)
     : QWidget(parent), gateway_(gateway), errors_(errors) {
     auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(32, 28, 32, 24);
+    root->setContentsMargins(18, 16, 18, 14);
     root->setSpacing(14);
 
     auto* title = new QLabel(screenTitle(Screen::OrderDetail), this);
     title->setObjectName(QStringLiteral("title"));
+    title->setWordWrap(true);
     root->addWidget(title);
 
     text_ = new QLabel(this);
     text_->setObjectName(QStringLiteral("detailText"));
     text_->setTextFormat(Qt::PlainText);
     text_->setWordWrap(true);
-    text_->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    text_->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     root->addWidget(text_);
 
     auto* historyTitle = new QLabel(QStringLiteral("Histórico de estados"), this);
@@ -48,8 +50,9 @@ OrderDetailScreen::OrderDetailScreen(OrderGateway& gateway, ErrorPresenter& erro
                                          QStringLiteral("Para"),
                                          QStringLiteral("Responsável (código)")});
     history_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
-    history_->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
-    history_->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
+    history_->setAccessibleName(historyTitle->text());
+    history_->setMinimumHeight(156);
+    history_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     history_->verticalHeader()->setDefaultSectionSize(48);
     history_->setAlternatingRowColors(true);
     history_->setWordWrap(true);
@@ -68,6 +71,7 @@ OrderDetailScreen::OrderDetailScreen(OrderGateway& gateway, ErrorPresenter& erro
     connect(backButton, &QPushButton::clicked, this, [this]() { emit backRequested(); });
 }
 
+/// @brief Associa as próximas operações da tela à identidade da sessão atual.
 void OrderDetailScreen::setUser(const User& user) {
     user_ = user;
 }
@@ -76,6 +80,7 @@ std::optional<int> OrderDetailScreen::orderId() const {
     return orderId_;
 }
 
+/// @brief Consulta a ordem pelo identificador com as permissões da sessão.
 void OrderDetailScreen::showOrder(int orderId) {
     orderId_.reset();
     if (!user_) {
@@ -93,6 +98,7 @@ void OrderDetailScreen::showOrder(int orderId) {
     orderId_ = result->id();
 }
 
+/// @brief Apresenta dados da abertura, orçamento quando presente e sequência de eventos.
 void OrderDetailScreen::display(const ServiceOrder& order) {
     QStringList partLines;
     for (const NecessaryPart& part : order.parts()) {
@@ -126,6 +132,9 @@ void OrderDetailScreen::display(const ServiceOrder& order) {
                      .arg(budget->deadline());
     } else {
         lines << QStringLiteral("Orçamento: ainda não enviado");
+    }
+    if (order.history().empty()) {
+        lines << QStringLiteral("Nenhuma mudança de estado registrada.");
     }
     text_->setText(lines.join(QStringLiteral("\n\n")));
 

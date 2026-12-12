@@ -1,3 +1,8 @@
+/**
+ * @file Fixtures.h
+ * @brief Prepara usuários, ordens e instantâneos para comparar alterações do repositório.
+ */
+
 #pragma once
 
 #include <cstddef>

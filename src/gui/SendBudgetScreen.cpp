@@ -1,6 +1,6 @@
 /**
  * @file SendBudgetScreen.cpp
- * @brief Implementação de gui::SendBudgetScreen.
+ * @brief Calcula a prévia do total e envia custos e prazo da ordem selecionada.
  */
 
 #include "gui/SendBudgetScreen.h"
@@ -23,22 +23,26 @@
 
 namespace mecanica360::gui {
 
+/// @brief Configura os controles e conecta as ações da tela de orçamento.
 SendBudgetScreen::SendBudgetScreen(OrderGateway& gateway, ErrorPresenter& errors, QWidget* parent)
     : QWidget(parent), gateway_(gateway), errors_(errors) {
     auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(32, 28, 32, 24);
+    root->setContentsMargins(18, 16, 18, 14);
     root->setSpacing(14);
 
     auto* title = new QLabel(screenTitle(Screen::SendBudget), this);
     title->setObjectName(QStringLiteral("title"));
+    title->setWordWrap(true);
     root->addWidget(title);
 
     summary_ = new QLabel(this);
     summary_->setObjectName(QStringLiteral("orderSummary"));
+    summary_->setTextFormat(Qt::PlainText);
     summary_->setWordWrap(true);
     root->addWidget(summary_);
 
     auto* form = new QFormLayout();
+    form->setRowWrapPolicy(QFormLayout::WrapLongRows);
     form->setLabelAlignment(Qt::AlignRight);
     form->setHorizontalSpacing(16);
     form->setVerticalSpacing(10);
@@ -105,10 +109,12 @@ SendBudgetScreen::SendBudgetScreen(OrderGateway& gateway, ErrorPresenter& errors
     updateTotal();
 }
 
+/// @brief Associa as próximas operações da tela à identidade da sessão atual.
 void SendBudgetScreen::setUser(const User& user) {
     user_ = user;
 }
 
+/// @brief Preenche o resumo e recupera mão de obra e prazo da ordem selecionada.
 void SendBudgetScreen::setOrder(const ServiceOrder& order) {
     orderId_ = order.id();
 
@@ -138,11 +144,13 @@ std::optional<int> SendBudgetScreen::orderId() const {
     return orderId_;
 }
 
+/// @brief Atualiza a prévia monetária sem enviar o orçamento.
 void SendBudgetScreen::updateTotal() {
     total_->setText(
         formatMoney(partsValue_->value() + laborValue_->value()));
 }
 
+/// @brief Exige sessão e ordem antes de enviar e só libera a seleção após sucesso.
 void SendBudgetScreen::submit() {
     if (!user_) {
         errors_.show(OrderError::AcessDenied);

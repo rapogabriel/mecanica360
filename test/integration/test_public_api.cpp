@@ -1,3 +1,8 @@
+/**
+ * @file test_public_api.cpp
+ * @brief Exercita fábricas, políticas e duração das dependências como consumidor da API pública.
+ */
+
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers.hpp>
 

@@ -1,3 +1,7 @@
+/**
+ * @file test_cu02_budget.cpp
+ * @brief Cenários CU-02 nos backends memória e SQLite, pelo contrato do serviço.
+ */
 // CU-02 (searchNewSO e sendBudget): Cenarios CT-02.1 a CT-02.6.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -7,6 +11,7 @@
 
 using namespace fx;
 
+/** @test Monta ordens em três estados e consulta a fila pelo Almoxarife. Apenas a pendente aparece. */
 SCENARIO("CT-02.1 - Pesquisa de OS pendentes", "[func][cu02]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -31,6 +36,7 @@ SCENARIO("CT-02.1 - Pesquisa de OS pendentes", "[func][cu02]") {
     }
 }
 
+/** @test Envia peças de R$ 800 e mão de obra de R$ 300. Verifica valor, novo estado e evento do Almoxarife. */
 SCENARIO("CT-02.2 - Orcamento valido", "[func][cu02]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -62,6 +68,7 @@ SCENARIO("CT-02.2 - Orcamento valido", "[func][cu02]") {
     }
 }
 
+/** @test Usa o perfil de Gerente para consultar pendentes e enviar orçamento. Confere o erro e o snapshot original. */
 SCENARIO("CT-02.3 - Perfil indevido", "[func][cu02]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -86,6 +93,7 @@ SCENARIO("CT-02.3 - Perfil indevido", "[func][cu02]") {
     }
 }
 
+/** @test Varia valores negativos e prazo inválido em uma OS pendente. Confere a recusa e a integridade do registro. */
 SCENARIO("CT-02.4 - Dados do orcamento invalidos", "[func][cu02]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -114,6 +122,7 @@ SCENARIO("CT-02.4 - Dados do orcamento invalidos", "[func][cu02]") {
     }
 }
 
+/** @test Tenta orçar um número ausente com perfil autorizado. Verifica o erro de inexistência e os registros da consulta. */
 SCENARIO("CT-02.5 - Numero inexistente", "[func][cu02]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -136,6 +145,7 @@ SCENARIO("CT-02.5 - Numero inexistente", "[func][cu02]") {
     }
 }
 
+/** @test Envia orçamento para estados já decididos. Verifica erro de transição e invariância do histórico. */
 SCENARIO("CT-02.6 - Estado incompativel", "[func][cu02]") {
     const auto backend = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
     CAPTURE(backend);
@@ -156,6 +166,42 @@ SCENARIO("CT-02.6 - Estado incompativel", "[func][cu02]") {
                     CHECK(r.error() == OrderError::InvalidTransition);
                     CHECK(snapOf(service, id) == before);
                 }
+            }
+        }
+    }
+}
+
+/**
+ * @brief CT-02.2 com pacote hierárquico, pelos dois backends de uso.
+ * @details Abre uma ordem pendente, envia o orçamento calculado e consulta
+ * total, prazo e transição do ponto de vista do gerente.
+ */
+SCENARIO("CT-02.2 - Orçamento elaborado com pacote de três níveis", "[func][cu02][composite]") {
+    const auto kind = GENERATE(RepositoryKind::Memory, RepositoryKind::Sqlite);
+    FunctionalContext context(kind);
+    GIVEN("uma ordem pendente e um pacote contendo tarefas e um subpacote") {
+        auto& service = context.service();
+        const auto opened = service.openSO(mechanic(), validOpening());
+        REQUIRE(opened);
+        ServicePackage root;
+        auto nested = std::make_unique<ServicePackage>();
+        nested->add(std::make_unique<ServiceItem>(100, 2));
+        root.add(std::move(nested));
+        root.add(std::make_unique<ServiceItem>(50, 1));
+        WHEN("o almoxarife envia o orçamento de mão de obra e peças") {
+            const auto budget = makeServiceBudget(30, root);
+            REQUIRE(service.sendBudget(stockroom(), *opened, budget));
+            THEN("a ordem aguarda aceite e conserva os valores e prazo agregados") {
+                const auto order = service.checkSOById(manager(), *opened);
+                REQUIRE(order);
+                CHECK(order->state() == OrderStatus::PendingAcceptance);
+                const auto stored = order->budget();
+                REQUIRE(stored);
+                CHECK(stored->partsValue() == 30);
+                CHECK(stored->laborValue() == 150);
+                CHECK(stored->total() == 180);
+                CHECK(stored->deadline() == 3);
+                REQUIRE(order->history().size() == 1);
             }
         }
     }

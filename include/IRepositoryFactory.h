@@ -1,3 +1,8 @@
+/**
+ * @file IRepositoryFactory.h
+ * @brief Especifica a criação de repositórios conforme a configuração de persistência.
+ */
+
 #pragma once
 
 #include <memory>

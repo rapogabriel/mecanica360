@@ -1,3 +1,8 @@
+/**
+ * @file test_concurrent_transitions.cpp
+ * @brief Disputa transições sobre uma mesma ordem e verifica que só uma é efetivada.
+ */
+
 #include <catch2/catch_test_macros.hpp>
 #include <barrier>
 #include <future>

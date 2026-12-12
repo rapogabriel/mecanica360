@@ -1,3 +1,7 @@
+/**
+ * @file test_FakeRepository.cpp
+ * @brief Exercita geração de IDs, filtros, cópia e transições condicionais em armazenamento volátil.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <stdexcept>

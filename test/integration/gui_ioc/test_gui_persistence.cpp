@@ -9,9 +9,8 @@
  * (volátil). O repositório binário em arquivo citado no texto original da issue foi aposentado
  * (S10-E3-01, !38) e não é coberto aqui.
  *
- * O processo de teste cria uma única `QApplication`. Cada "execução da aplicação" é uma chamada
- * a `runApplication`, que cria e destrói vista, serviço e repositório; o reinício é, portanto,
- * simulado dentro do mesmo processo.
+ * Os estágios restart-write e restart-read executam jornadas separadas pelo CTest,
+ * em processos diferentes e sobre o mesmo banco temporário.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -21,9 +20,11 @@
 #include <QCoreApplication>
 #include <QEvent>
 #include <QLineEdit>
+#include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QStatusBar>
 #include <QString>
 #include <QTableWidget>
 #include <QTimer>
@@ -36,32 +37,24 @@
 #include "GuiViewFactory.h"
 #include "ServiceOrderApi.h"
 #include "../../TemporaryDirectory.h"
+#include "../../GuiTestApp.h"
+#include "../../GuiInteraction.h"
 
 using namespace mecanica360;
 
 namespace {
 
-QApplication& application() {
-    static int argc = 1;
-    static char appName[] = "m360-gui-persistence";
-    static char* argv[] = {appName, nullptr};
-    if (auto* existing = qobject_cast<QApplication*>(QCoreApplication::instance())) {
-        return *existing;
-    }
-    static auto* instance = new QApplication(argc, argv);
-    return *instance;
-}
-
 /// Roda a GUI oficial pela IoC. Quando o loop de eventos inicia, localiza a janela com a tela de
 /// identificação, executa `drive` sobre ela e encerra o loop com o código 17.
 void runGui(const ApplicationSettings& settings, const std::function<void(QWidget&)>& drive) {
-    QApplication& app = application();
+    QApplication& app = ensureApp();
     bool driven = false;
     std::exception_ptr failure;
     QTimer::singleShot(0, &app, [&] {
         try {
             for (auto* widget : app.topLevelWidgets()) {
                 if (widget->findChild<QPushButton*>("confirmButton") == nullptr) continue;
+                showExposed(*widget);
                 drive(*widget);
                 driven = true;
                 break;
@@ -87,12 +80,12 @@ void identify(QWidget& window, int id, const QString& name, Role role) {
     REQUIRE(userName != nullptr);
     REQUIRE(roleCombo != nullptr);
     REQUIRE(confirm != nullptr);
-    userId->setValue(id);
-    userName->setText(name);
+    typeInteger(&window, "idEdit", id);
+    typeInto(&window, "nameEdit", name);
     const int index = roleCombo->findData(static_cast<int>(role));
     REQUIRE(index >= 0);
     roleCombo->setCurrentIndex(index);
-    confirm->click();
+    QTest::mouseClick(confirm, Qt::LeftButton);
 }
 
 /// Como Mecânico, preenche e envia o formulário de abertura de OS.
@@ -114,12 +107,12 @@ void openOrderAsMechanic(QWidget& window) {
     REQUIRE(addPart != nullptr);
     REQUIRE(parts != nullptr);
     REQUIRE(submit != nullptr);
-    client->setValue(42);
-    plate->setText(QStringLiteral("ABC1D23"));
-    model->setText(QStringLiteral("Gol"));
-    diagnosis->setPlainText(QStringLiteral("Freios"));
-    deadline->setValue(3);
-    addPart->click();
+    typeInteger(&window, "clientIdEdit", 42);
+    typeInto(&window, "plateEdit", QStringLiteral("ABC1D23"));
+    typeInto(&window, "modelEdit", QStringLiteral("Gol"));
+    typeIntoPlain(&window, "diagnosisEdit", QStringLiteral("Freios"));
+    typeInteger(&window, "deadlineEdit", 3);
+    QTest::mouseClick(addPart, Qt::LeftButton);
     REQUIRE(parts->rowCount() == 1);
     auto* description = parts->item(0, 0);
     auto* quantity = qobject_cast<QSpinBox*>(parts->cellWidget(0, 1));
@@ -127,7 +120,15 @@ void openOrderAsMechanic(QWidget& window) {
     REQUIRE(quantity != nullptr);
     description->setText(QStringLiteral("Pastilha"));
     quantity->setValue(2);
-    submit->click();
+    QTest::mouseClick(submit, Qt::LeftButton);
+}
+
+/// Identifica o Gerente e verifica a linha da OS criada pelo Mecânico.
+void checkOrderAsManager(QWidget& window) {
+    identify(window, 1, QStringLiteral("Gerente"), Role::Manager);
+    const auto* table = require<QTableWidget>(&window, "ordersTable");
+    REQUIRE(table->rowCount() == 1);
+    CHECK(cellText(table, 0, 1) == QStringLiteral("ABC1D23"));
 }
 
 ApplicationSettings sqliteSettings(const fx::TemporaryDirectory& dir) {
@@ -147,21 +148,11 @@ TEST_CASE("OS criada pela GUI persiste e aparece para o Gerente na execução se
     const ApplicationSettings settings = sqliteSettings(dir);
 
     // Primeira execução: o Mecânico abre a OS pelo formulário e a aplicação termina.
-    runGui(settings, [](QWidget& window) { openOrderAsMechanic(window); });
+    runGui(settings, [&](QWidget& window) { openOrderAsMechanic(window); });
     REQUIRE(std::filesystem::is_regular_file(settings.sqlitePath));
 
     // Segunda execução (reinício): outro perfil enxerga a OS gravada pela execução anterior.
-    int rows = -1;
-    QString plate;
-    runGui(settings, [&](QWidget& window) {
-        identify(window, 1, QStringLiteral("Gerente"), Role::Manager);
-        auto* table = window.findChild<QTableWidget*>("ordersTable");
-        REQUIRE(table != nullptr);
-        rows = table->rowCount();
-        if (rows == 1 && table->item(0, 1) != nullptr) plate = table->item(0, 1)->text();
-    });
-    CHECK(rows == 1);
-    CHECK(plate == QStringLiteral("ABC1D23"));
+    runGui(settings, checkOrderAsManager);
 
     // O repositório também confirma o estado gravado, sem passar pela GUI.
     auto repository = defaultRepositoryFactory().create(settings);
@@ -195,6 +186,160 @@ TEST_CASE("A mesma GUI funciona com os repositórios Sqlite e Memory", "[gui][pe
             CHECK_FALSE(std::filesystem::exists(settings.sqlitePath));
         } else {
             CHECK(std::filesystem::is_regular_file(settings.sqlitePath));
+        }
+    }
+}
+SCENARIO("Mecânico grava uma ordem antes de encerrar a aplicação", "[.][restart-write]") {
+    GIVEN("o caminho do banco fornecido pelo teste de reinício") {
+        const auto path = qgetenv("M360_GUI_RESTART_DB").toStdString();
+        REQUIRE_FALSE(path.empty());
+        REQUIRE_FALSE(std::filesystem::exists(path));
+        ApplicationSettings settings;
+        settings.sqlitePath = path;
+        settings.companyName = "Oficina Mecânica";
+        settings.brand = "Marca de Abertura";
+
+        WHEN("o mecânico abre uma OS pelo formulário e a vista é encerrada") {
+            runGui(settings, [&](QWidget& window) {
+                CHECK(window.windowTitle().contains(QStringLiteral("Oficina Mecânica")));
+                CHECK(window.windowTitle().contains(QStringLiteral("Marca de Abertura")));
+                openOrderAsMechanic(window);
+            });
+
+            THEN("o arquivo do banco existe no disco") {
+                CHECK(std::filesystem::is_regular_file(path));
+            }
+        }
+    }
+}
+
+SCENARIO("Gerente lê a ordem após iniciar outro processo", "[.][restart-read]") {
+    GIVEN("o banco criado pelo processo anterior") {
+        const auto path = qgetenv("M360_GUI_RESTART_DB").toStdString();
+        REQUIRE(std::filesystem::is_regular_file(path));
+        ApplicationSettings settings;
+        settings.sqlitePath = path;
+        settings.companyName = "Oficina de Consultas";
+        settings.brand = "Marca de Consulta";
+
+        WHEN("a GUI é aberta com a mesma persistência e outra identidade visual") {
+            THEN("o gerente vê a ordem gravada e a marca do novo cliente") {
+                runGui(settings, [&](QWidget& window) {
+                    CHECK(window.windowTitle().contains(QStringLiteral("Oficina de Consultas")));
+                    CHECK(window.windowTitle().contains(QStringLiteral("Marca de Consulta")));
+                    checkOrderAsManager(window);
+                });
+            }
+        }
+    }
+}
+
+/** @brief A GUI pública valida o orçamento e apresenta o estado atualizado por perfil. */
+SCENARIO("GUI SQLite registra orçamento e exibe apenas ordens visíveis", "[gui][persistence][cu02][cu04]") {
+    GIVEN("uma ordem gravada pelo Mecânico para o Cliente 42") {
+        fx::TemporaryDirectory dir;
+        const auto settings = sqliteSettings(dir);
+        runGui(settings, openOrderAsMechanic);
+        WHEN("o Almoxarife tenta enviar prazo zero e em seguida envia dados válidos") {
+            runGui(settings, [&](QWidget& window) {
+                identify(window, 5, QStringLiteral("Almoxarife"), Role::Stockroom);
+                auto* orders = require<QTableWidget>(&window, "ordersTable");
+                REQUIRE(orders->rowCount() == 1);
+                clickRow(orders, 0);
+                clickButton(&window, "budgetButton");
+                typeDecimal(&window, "partsValueEdit", 30);
+                typeInteger(&window, "deadlineEdit", 0);
+                clickButton(&window, "sendButton");
+                auto* message = window.findChild<QStatusBar*>();
+                REQUIRE(message);
+                CHECK_FALSE(message->currentMessage().isEmpty());
+                auto repository = defaultRepositoryFactory().create(settings);
+                const auto pending = repository->listAll();
+                REQUIRE(pending.size() == 1);
+                CHECK(pending.front().state() == OrderStatus::PendingBudget);
+                CHECK_FALSE(pending.front().budget());
+                typeInteger(&window, "deadlineEdit", 3);
+                clickButton(&window, "sendButton");
+                CHECK(orders->rowCount() == 0);
+            });
+            THEN("somente o cliente vinculado vê a ordem, e o gerente vê o histórico") {
+                runGui(settings, [&](QWidget& window) {
+                    identify(window, 99, QStringLiteral("Outro cliente"), Role::Customer);
+                    CHECK(require<QTableWidget>(&window, "ordersTable")->rowCount() == 0);
+                });
+                runGui(settings, [&](QWidget& window) {
+                    identify(window, 42, QStringLiteral("Cliente"), Role::Customer);
+                    auto* orders = require<QTableWidget>(&window, "ordersTable");
+                    REQUIRE(orders->rowCount() == 1);
+                    CHECK(cellText(orders, 0, 1) == QStringLiteral("ABC1D23"));
+                });
+                runGui(settings, [&](QWidget& window) {
+                    checkOrderAsManager(window);
+                    clickRow(require<QTableWidget>(&window, "ordersTable"), 0);
+                    clickButton(&window, "detailButton");
+                    CHECK(require<QTableWidget>(&window, "historyTable")->rowCount() == 1);
+                });
+                auto repository = defaultRepositoryFactory().create(settings);
+                const auto saved = repository->listAll();
+                REQUIRE(saved.size() == 1);
+                CHECK(saved.front().state() == OrderStatus::PendingAcceptance);
+                REQUIRE(saved.front().budget());
+                CHECK(saved.front().budget()->partsValue() == 30);
+            }
+        }
+    }
+}
+
+/** @brief CU-03, cancelamento sem escrita e recusa pela GUI pública. */
+SCENARIO("GUI SQLite recusa OS somente após confirmação", "[gui][persistence][cu03]") {
+    GIVEN("uma OS pendente visível na fila do Almoxarife") {
+        fx::TemporaryDirectory directory;
+        const auto settings = sqliteSettings(directory);
+        runGui(settings, openOrderAsMechanic);
+
+        WHEN("o Almoxarife cancela a recusa e depois confirma uma nova tentativa") {
+            runGui(settings, [&](QWidget& window) {
+                identify(window, 5, QStringLiteral("Almoxarife"), Role::Stockroom);
+                auto* orders = require<QTableWidget>(&window, "ordersTable");
+                REQUIRE(orders->rowCount() == 1);
+                const auto choose = [&](QMessageBox::StandardButton answer) {
+                    bool clicked = false;
+                    clickRow(orders, 0);
+                    QTimer answerTimer;
+                    answerTimer.setSingleShot(true);
+                    QObject::connect(&answerTimer, &QTimer::timeout, &window, [&] {
+                        auto* dialog = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+                        if (dialog && dialog->button(answer)) {
+                            clicked = true;
+                            QTest::mouseClick(dialog->button(answer), Qt::LeftButton);
+                        }
+                    });
+                    answerTimer.start(0);
+                    clickButton(&window, "rejectButton");
+                    REQUIRE(clicked);
+                };
+
+                choose(QMessageBox::No);
+                CHECK(orders->rowCount() == 1);
+                auto repository = defaultRepositoryFactory().create(settings);
+                const auto pending = repository->listAll();
+                REQUIRE(pending.size() == 1);
+                CHECK(pending.front().state() == OrderStatus::PendingBudget);
+                CHECK(pending.front().history().empty());
+
+                choose(QMessageBox::Yes);
+                CHECK(orders->rowCount() == 0);
+            });
+
+            THEN("uma nova abertura encontra a recusa e um único evento do Almoxarife") {
+                auto repository = defaultRepositoryFactory().create(settings);
+                const auto rejected = repository->listByState(OrderStatus::RejectedLackOfStock);
+                REQUIRE(rejected.size() == 1);
+                CHECK_FALSE(rejected.front().budget());
+                const auto& history = rejected.front().history();
+                REQUIRE(history.size() == 1);
+                CHECK(history.front().responsibleId() == 5);
+            }
         }
     }
 }

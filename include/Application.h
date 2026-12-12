@@ -1,3 +1,8 @@
+/**
+ * @file Application.h
+ * @brief Declara o ponto de composição das fábricas de persistência, serviço e apresentação.
+ */
+
 #pragma once
 
 #include "AppConfig.h"

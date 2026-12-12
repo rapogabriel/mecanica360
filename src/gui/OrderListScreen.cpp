@@ -1,6 +1,6 @@
 /**
  * @file OrderListScreen.cpp
- * @brief Implementação de gui::OrderListScreen.
+ * @brief Lista as ordens visíveis ao usuário e trata a busca por número.
  */
 
 #include "gui/OrderListScreen.h"
@@ -24,14 +24,16 @@
 
 namespace mecanica360::gui {
 
+/// @brief Configura os controles e conecta as ações da tela de consulta.
 OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, QWidget* parent)
     : QWidget(parent), gateway_(gateway), errors_(errors) {
     auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(32, 28, 32, 24);
+    root->setContentsMargins(18, 16, 18, 14);
     root->setSpacing(14);
 
     auto* title = new QLabel(screenTitle(Screen::OrderList), this);
     title->setObjectName(QStringLiteral("title"));
+    title->setWordWrap(true);
     root->addWidget(title);
 
     auto* searchRow = new QHBoxLayout();
@@ -40,6 +42,8 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     searchEdit_ = new QLineEdit(this);
     searchEdit_->setObjectName(QStringLiteral("searchEdit"));
     searchEdit_->setPlaceholderText(QStringLiteral("Ex.: 12"));
+    searchLabel->setBuddy(searchEdit_);
+    searchEdit_->setAccessibleName(searchLabel->text());
     searchEdit_->setClearButtonEnabled(true);
     searchEdit_->setMaximumWidth(220);
     auto* searchButton = new QPushButton(QStringLiteral("Buscar OS"), this);
@@ -59,9 +63,12 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
     header->setSectionResizeMode(QHeaderView::ResizeToContents);
     header->setSectionResizeMode(2, QHeaderView::Interactive);
     header->resizeSection(2, 145);
-    header->setSectionResizeMode(3, QHeaderView::Stretch);
+    header->setSectionResizeMode(3, QHeaderView::ResizeToContents);
     header->setMinimumSectionSize(55);
     table_->verticalHeader()->setDefaultSectionSize(44);
+    table_->setAccessibleName(title->text());
+    table_->setMinimumHeight(144);
+    table_->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     table_->setAlternatingRowColors(true);
     table_->setWordWrap(true);
     table_->verticalHeader()->setVisible(false);
@@ -72,6 +79,7 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
 
     emptyLabel_ = new QLabel(QStringLiteral("Nenhuma ordem de serviço encontrada."), this);
     emptyLabel_->setObjectName(QStringLiteral("emptyLabel"));
+    emptyLabel_->setWordWrap(true);
     root->addWidget(emptyLabel_);
 
     auto* actions = new QHBoxLayout();
@@ -93,10 +101,12 @@ OrderListScreen::OrderListScreen(OrderGateway& gateway, ErrorPresenter& errors, 
             [this](int, int) { this->openSelected(); });
 }
 
+/// @brief Associa as próximas operações da tela à identidade da sessão atual.
 void OrderListScreen::setUser(const User& user) {
     user_ = user;
 }
 
+/// @brief Remove o número digitado ao trocar de sessão.
 void OrderListScreen::clearSearch() {
     searchEdit_->clear();
 }
@@ -105,6 +115,7 @@ int OrderListScreen::orderCount() const {
     return static_cast<int>(orders_.size());
 }
 
+/// @brief Recarrega a lista com a visibilidade determinada pelo serviço para o perfil atual.
 void OrderListScreen::refresh() {
     orders_.clear();
     table_->setRowCount(0);
@@ -157,6 +168,7 @@ void OrderListScreen::refresh() {
     emptyLabel_->setVisible(orders_.empty());
 }
 
+/// @brief Solicita o detalhe pela chave da linha selecionada.
 void OrderListScreen::openSelected() {
     const int row = table_->currentRow();
     if (row < 0 || row >= static_cast<int>(orders_.size())) {
@@ -166,6 +178,8 @@ void OrderListScreen::openSelected() {
     emit detailRequested(orders_[static_cast<std::size_t>(row)].id());
 }
 
+/// @brief Descarta entradas que não sejam inteiros decimais positivos antes de consultar.
+/// @note Se o serviço negar a busca, limpa a seleção e mantém a lista.
 void OrderListScreen::searchById() {
     const QString text = searchEdit_->text().trimmed();
     bool digitsOnly = !text.isEmpty();

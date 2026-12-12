@@ -1,3 +1,7 @@
+/**
+ * @file test_globals.cpp
+ * @brief Cobre funções de validação da configuração e política padrão com entradas válidas e inválidas.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <stdexcept>

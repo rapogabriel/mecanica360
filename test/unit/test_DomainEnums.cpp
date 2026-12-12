@@ -1,3 +1,7 @@
+/**
+ * @file test_DomainEnums.cpp
+ * @brief Verifica a distinção entre estados, papéis e códigos de erro usados nos quatro casos de uso.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include "Types.h"

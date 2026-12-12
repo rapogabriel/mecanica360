@@ -1,0 +1,77 @@
+Mecânica360 | auditoria final | 2026-12-11 | base 6d637670358150b94095bde3b3719b84fefee1a3
+
+Build limpo e suíte Docker
+
+100% tests passed, 0 tests failed out of 248
+
+Label Time Summary:
+funcional      =   0.65 sec*proc (25 tests)
+gui            =   1.27 sec*proc (8 tests)
+integration    =   3.66 sec*proc (80 tests)
+unit           =   1.99 sec*proc (135 tests)
+
+Total Test time (real) =   7.68 sec
+
+Just develop e Just all
+just 1.40.0
+100% tests passed, 0 tests failed out of 248
+100% tests passed, 0 tests failed out of 248
+
+Prova pública Qt (dois processos e casos de orçamento/recusa)
+244: -- write: Filters: [restart-write]
+244: All tests passed (31 assertions in 1 test case)
+244: -- read: Filters: [restart-read]
+244: All tests passed (17 assertions in 1 test case)
+100% tests passed, 0 tests failed out of 3
+
+Consumidores externos e compatibilidade das aplicações (status 0)
+[1/4] Building CXX object CMakeFiles/m360_cliente.dir/cliente.cpp.o
+[2/4] Linking CXX executable m360_cliente
+[3/4] Building CXX object CMakeFiles/m360_cliente_qt.dir/cliente_qt.cpp.o
+[4/4] Linking CXX executable m360_cliente_qt
+Uso: app_gui [opções]
+
+Negócio isolado
+100% tests passed, 0 tests failed out of 92
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x000078a533400000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000078a533832000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000078a533000000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000078a53370c000)
+
+ASan, LSan e UBSan
+
+100% tests passed, 0 tests failed out of 248
+
+Label Time Summary:
+funcional      =   1.11 sec*proc (25 tests)
+gui            =   1.18 sec*proc (8 tests)
+integration    =   5.39 sec*proc (80 tests)
+unit           =   5.39 sec*proc (135 tests)
+
+Total Test time (real) =  13.14 sec
+
+Doxygen
+Doxygen version used: 1.9.8
+finished...
+Avisos ou erros: 0
+
+TDD, RED de políticas recuperadas e API de snapshot
+test/integration/test_service_construction.cpp:122:45: error: no matching function for call to ‘makeServiceFactory<>()’
+test/integration/test_service_construction.cpp:123:81: error: no matching function for call to ‘makeServiceFactory<{anonymous}::ImportedVehiclesOnly, {anonymous}::RejectAllBudgets>()’
+test/integration/test_service_construction.cpp:123:81: error: wrong number of template arguments (2, should be 1)
+test/integration/test_service_construction.cpp:157:70: error: no matching function for call to ‘makeServiceFactory<void, void, {anonymous}::ReadOnlyAccess>()’
+test/integration/test_service_construction.cpp:157:70: error: wrong number of template arguments (3, should be 1)
+test/unit/test_ServiceOrder.cpp:241:38: error: ‘fromSnapshot’ is not a member of ‘mecanica360::ServiceOrder’
+test/unit/test_ServiceOrder.cpp:259:35: error: ‘fromSnapshot’ is not a member of ‘mecanica360::ServiceOrder’
+test/unit/test_ServiceOrder.cpp:261:35: error: ‘fromSnapshot’ is not a member of ‘mecanica360::ServiceOrder’
+
+TDD, RED anteriores de Handle-Body e Composite
+/tmp/m360-final/test/unit/test_HandleBody.cpp:6:10: fatal error: HandleBody.h: No such file or directory
+/tmp/m360-final/test/unit/test_ServiceItems.cpp:7:10: fatal error: ServiceItems.h: No such file or directory
+/tmp/m360-final/test/unit/test_ServiceOrder.cpp:223: FAILED:
+/tmp/m360-final/test/unit/test_ServiceOrder.cpp:224: FAILED:
+/tmp/m360-final/test/unit/test_ServiceOrder.cpp:226: FAILED:
+/tmp/m360-final/test/unit/test_ServiceOrder.cpp:228: FAILED:
+test cases: 1 | 1 failed
+assertions: 9 | 5 passed | 4 failed
+The following tests FAILED:

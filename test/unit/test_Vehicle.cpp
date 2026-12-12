@@ -1,9 +1,13 @@
+/**
+ * @file test_Vehicle.cpp
+ * @brief Verifica placa, modelo e ano sob construção, cópia e serialização dos dados de CU-01.
+ */
 #include <catch2/catch_test_macros.hpp>
 
 #include <fstream>
 
 #include "ValueClasses.h"
-#include "TemporaryTestDirectory.h"
+#include "../TemporaryTestDirectory.h"
 
 using namespace mecanica360;
 
@@ -66,7 +70,8 @@ TEST_CASE("Vehicle preserva os dados ao copiar e mover", "[unit][Vehicle]") {
         CHECK(assigned.year() == original.year());
     }
     SECTION("movimentação") {
-        Vehicle moved(std::move(Vehicle(original)));
+        Vehicle source(original);
+        Vehicle moved(std::move(source));
         CHECK(moved.plate() == original.plate());
         CHECK(moved.model() == original.model());
         CHECK(moved.year() == original.year());

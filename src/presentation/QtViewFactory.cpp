@@ -1,3 +1,8 @@
+/**
+ * @file QtViewFactory.cpp
+ * @brief Adapta o serviço à janela principal e administra a execução do ciclo de eventos Qt.
+ */
+
 #include "GuiViewFactory.h"
 
 #include <QApplication>
@@ -11,8 +16,10 @@
 namespace mecanica360 {
 namespace {
 
+/// @brief Encaminha chamadas da GUI ao serviço emprestado, preservando os resultados e erros de domínio.
 class OrderGatewayAdapter final : public gui::OrderGateway {
 public:
+    /// @brief Mantém o vínculo com o serviço durante a execução da janela.
     explicit OrderGatewayAdapter(IServiceOrderService& service) : service_(service) {}
 
     std::expected<int, OrderError> openSO(const User& user, const OpeningData& data) override {
@@ -48,8 +55,13 @@ private:
     IServiceOrderService& service_;
 };
 
+/// @brief Delimita a vida do adaptador e da janela ao ciclo de eventos da aplicação.
 class QtOrderView final : public IServiceOrderView {
 public:
+    /// @brief Exibe a identidade visual configurada e conecta a janela ao serviço.
+    /// @pre Há uma QApplication na thread atual sem ciclo de eventos ativo.
+    /// @throws std::logic_error Se a precondição de execução do Qt falhar.
+    /// @return Código de saída do ciclo de eventos.
     int run(IServiceOrderService& service, const ApplicationSettings& settings) override {
         auto* application = qobject_cast<QApplication*>(QCoreApplication::instance());
         auto* thread = QThread::currentThread();
@@ -71,7 +83,9 @@ public:
     }
 };
 
+/// @brief Oculta a criação da visão concreta atrás de IViewFactory.
 class QtViewFactory final : public IViewFactory {
+    /// @brief Entrega uma visão independente que só montará a janela durante run.
     std::unique_ptr<IServiceOrderView> create(const ApplicationSettings&) const override {
         return std::make_unique<QtOrderView>();
     }
@@ -79,6 +93,7 @@ class QtViewFactory final : public IViewFactory {
 
 }  // namespace
 
+/// @brief Compartilha a fábrica Qt sem manter janelas entre execuções.
 const IViewFactory& qtViewFactory() {
     static const QtViewFactory factory;
     return factory;

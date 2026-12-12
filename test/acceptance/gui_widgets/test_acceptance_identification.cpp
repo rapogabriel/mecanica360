@@ -4,7 +4,7 @@
  *        até a chamada do serviço.
  *
  * Cada cenário (Catch2 `SCENARIO`/`GIVEN`/`WHEN`/`THEN`) usa a GUI real sobre o
- * `ServiceOrderService` real e o repositório em memória, ligados por
+ * `ServiceOrderService` real e o repositório SQLite temporário, ligados por
  * `ServiceOrderGatewayAdapter`. Diferente dos demais fluxos de aceitação, o usuário nunca é
  * definido por `setCurrentUser`: ele é escolhido digitando nos campos da `IdentificationScreen`
  * e clicando em "Entrar", com `QTest::keyClicks`, `QTest::keyClick` e `QTest::mouseClick`

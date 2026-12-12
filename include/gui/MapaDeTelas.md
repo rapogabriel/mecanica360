@@ -190,3 +190,11 @@ exibidos.
 - [x] O mapa cobre todas as operações públicas do serviço e nenhuma tela sem respaldo.
 - [x] Cada tela indica o perfil que a acessa.
 - [x] O grupo aprovou o mapa.
+
+## Área visível e foco
+
+Cada perfil entra na primeira opção de seu menu. A abertura mantém Limpar e
+Abrir ordem de serviço fora da região rolável. A tabela e os controles de peças
+rolam com o formulário. Nas demais telas, a página pode rolar até as ações.
+Busca, histórico e confirmação de recusa continuam dentro dos fluxos já descritos.
+O botão Trocar usuário pertence à barra lateral.

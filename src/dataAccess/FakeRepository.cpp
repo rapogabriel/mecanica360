@@ -19,6 +19,7 @@ std::mutex ordersMutex;
 
 }  // namespace
 
+/// @brief Atribui chave sequencial sob o mutex compartilhado e só avança o contador após inserir.
 int FakeRepository::insert(ServiceOrder order) {
     const std::lock_guard lock(ordersMutex);
     if (nextId_ == std::numeric_limits<int>::max()) throw std::overflow_error("Limite de IDs");
@@ -29,6 +30,7 @@ int FakeRepository::insert(ServiceOrder order) {
     return id;
 }
 
+/// @brief Substitui a ordem pela chave e sinaliza ausência por std::out_of_range.
 void FakeRepository::update(const ServiceOrder& order) {
     const std::lock_guard lock(ordersMutex);
     auto it = std::find_if(orders_.begin(), orders_.end(),
@@ -39,6 +41,8 @@ void FakeRepository::update(const ServiceOrder& order) {
     *it = ServiceOrder(order);
 }
 
+/// @brief Compara e substitui na mesma seção crítica para impedir a perda de transições concorrentes.
+/// @return Falso se a ordem estiver ausente ou tiver mudado de estado.
 bool FakeRepository::updateIfState(const ServiceOrder& order, OrderStatus expected) {
     const std::lock_guard lock(ordersMutex);
     auto it = std::find_if(orders_.begin(), orders_.end(),
@@ -48,6 +52,7 @@ bool FakeRepository::updateIfState(const ServiceOrder& order, OrderStatus expect
     return true;
 }
 
+/// @brief Devolve uma cópia independente ou std::nullopt para chave ausente.
 std::optional<ServiceOrder> FakeRepository::findById(int id) const {
     const std::lock_guard lock(ordersMutex);
     auto it = std::find_if(orders_.begin(), orders_.end(),
@@ -56,6 +61,7 @@ std::optional<ServiceOrder> FakeRepository::findById(int id) const {
     return *it;
 }
 
+/// @brief Seleciona ordens pelo estado persistido sem aplicar regras de perfil.
 std::vector<ServiceOrder> FakeRepository::listByState(OrderStatus status) const {
     const std::lock_guard lock(ordersMutex);
     std::vector<ServiceOrder> out;
@@ -64,6 +70,7 @@ std::vector<ServiceOrder> FakeRepository::listByState(OrderStatus status) const 
     return out;
 }
 
+/// @brief Restringe pelo cliente e deixa a visibilidade das recusas para o serviço.
 std::vector<ServiceOrder> FakeRepository::listByCustomer(int clientId) const {
     const std::lock_guard lock(ordersMutex);
     std::vector<ServiceOrder> out;
@@ -72,6 +79,7 @@ std::vector<ServiceOrder> FakeRepository::listByCustomer(int clientId) const {
     return out;
 }
 
+/// @brief Seleciona pelo autor da abertura, independentemente do último responsável.
 std::vector<ServiceOrder> FakeRepository::listByMechanic(int mechanicId) const {
     const std::lock_guard lock(ordersMutex);
     std::vector<ServiceOrder> out;
@@ -80,6 +88,7 @@ std::vector<ServiceOrder> FakeRepository::listByMechanic(int mechanicId) const {
     return out;
 }
 
+/// @brief Obtém uma cópia dos agregados sem expor o armazenamento interno.
 std::vector<ServiceOrder> FakeRepository::listAll() const {
     const std::lock_guard lock(ordersMutex);
     return orders_;

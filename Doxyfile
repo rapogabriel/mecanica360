@@ -19,15 +19,16 @@ EXTRACT_STATIC         = YES
 MACRO_EXPANSION        = YES
 PREDEFINED              = "__attribute__(x)=" "__declspec(x)="
 EXTRACT_PRIVATE        = YES
+EXTRACT_ANON_NSPACES  = YES
 
 #---------------------------------------------------------------------------
 # Entrada
 #---------------------------------------------------------------------------
 # Inclua "src" para os .cpp (necessário para os grafos de chamada).
 # Se a pasta não existir, remova "src" daqui.
-INPUT                  = include src test doc/IndiceDoxygen.dox \
+INPUT                  = include src test tools/gui_preview doc/IndiceDoxygen.dox \
                          doc/API.md doc/Arquitetura.md doc/Dependencias.md \
-                         doc/Integracao.md doc/Historico.md doc/exemplos
+                         doc/Integracao.md doc/Historico.md doc/Requisitos.md doc/Testes.md doc/exemplos
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.h *.hpp *.cpp *.cc *.md
 RECURSIVE              = YES
@@ -86,6 +87,6 @@ GRAPHICAL_HIERARCHY    = YES
 DIRECTORY_GRAPH        = YES
 DOT_IMAGE_FORMAT       = svg
 INTERACTIVE_SVG        = YES
-DOT_GRAPH_MAX_NODES    = 100
+DOT_GRAPH_MAX_NODES    = 512
 DOT_COMMON_ATTR        = "fontname=Helvetica,fontsize=10"
 WARN_AS_ERROR          = YES

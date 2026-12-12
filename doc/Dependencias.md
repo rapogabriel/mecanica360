@@ -19,7 +19,7 @@ ou disponibilize versões compatíveis antes de configurar CMake.
 | Just | 1.27 conforme comentado no Justfile. | 1.45.0 (Ubuntu), 1.40.0 (imagem auxiliar Debian) | Já usado no projeto e no CI. | Opcional para CMake direto. Necessário para `just teste` e `just test-docker`. | `sudo apt install just` |
 | Docker Engine | Sem mínimo explícito. | 29.9.0 (host da validação) | Dockerfile e receita já existiam. A base GCC permanece. | Opcional para o build nativo. Necessário para a receita Docker, com daemon acessível para o usuário. | Em uma máquina sem Docker instalado, `sudo apt install docker.io`. |
 | Doxygen e Graphviz | Sem mínimo imposto por CMake. O Doxyfile usa opções modernas de HTML e diagramas. | Doxygen 1.9.8 e Graphviz 2.42.4 (imagem auxiliar Debian) | Já configurados no CI, com o tema em submódulo. | Opcionais para build e testes. Geram documentação e grafos. | `sudo apt install doxygen graphviz` |
-| Sanitizers | Toolchain com `-fsanitize=address,undefined` e suporte a LSan. | ASan, LSan e UBSan do GCC 16.2.0 (Docker) | Validação local adicionada durante o trabalho. Ausente como requisito do build, Dockerfile e pipeline. | Diagnóstico opcional de memória e comportamento indefinido. | `sudo apt install g++`; GCC traz os runtimes correspondentes como dependências. |
+| Sanitizers | Toolchain com `-fsanitize=address,undefined` e suporte a LSan. | ASan, LSan e UBSan do GCC 16.2.0 (Docker) | Perfil opcional do CMake, com receitas locais e Docker. A imagem GCC fornece os runtimes. | Diagnóstico opcional de memória e comportamento indefinido. | `sudo apt install g++`; GCC traz os runtimes correspondentes como dependências. |
 | Binutils | Sem versão fixada. | `nm`, `objdump` e `readelf` da toolchain Linux de validação | Novos usos na auditoria ELF, sem pacote de runtime acrescentado. | Auditoria Linux de exportação e dependências. CTest habilita a inspeção quando `CMAKE_NM` está disponível. | `sudo apt install binutils` |
 
 A aposentadoria do `FileRepository` removeu o código de armazenamento e de
@@ -40,8 +40,7 @@ vieram de uma imagem auxiliar, fora do Dockerfile do projeto.
 
 O [CI versionado](../.gitlab-ci.yml) usa `gcc:16.2-trixie` para testes. Instala
 CMake, Ninja, `pkg-config`, Qt6, OpenGL, Catch2, SQLite e `curl`. O script de
-instalação do Just roda nessa imagem. A seleção de suítes depende da branch
-destino do merge request. A geração de documentação usa `ubuntu:24.04`,
+instalação do Just roda nessa imagem. Merge requests executam todas as suítes. Pushes mantêm a seleção por branch. A geração de documentação usa `ubuntu:24.04`,
 instala Doxygen e Graphviz e inicializa submódulos recursivamente. Os fluxos
 de documentação de merge request e Pages saem do mesmo Doxyfile. As
 configurações foram auditadas no código. As execuções registradas são locais.

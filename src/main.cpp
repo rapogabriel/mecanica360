@@ -1,13 +1,13 @@
-#ifdef M360_GUI_CLIENT
-/// @file main.cpp
-/// @brief Entradas dos clientes console e Qt Mecânica360.
-///
-/// Este executável usa somente os cabeçalhos públicos (`GuiViewFactory.h` e
-/// `ServiceOrderApi.h`) e as bibliotecas dinâmicas `gui`, `dataAccess` e `logicaNegocio`.
-/// Ele não instancia repositório, serviço nem telas: fornece a fábrica de visões e a
-/// configuração, e o framework conduz o fluxo por `runApplication` (inversão de controle).
-///
-/// `M360_GUI_CLIENT` seleciona o cliente Qt; sem a macro, compila o cliente console.
+/**
+ * @file main.cpp
+ * @brief Entrada do cliente Qt Mecânica360.
+ *
+ * Este executável usa somente os cabeçalhos públicos (`GuiViewFactory.h` e
+ * `ServiceOrderApi.h`) e as bibliotecas dinâmicas `gui`, `dataAccess` e `logicaNegocio`.
+ * Ele não instancia repositório, serviço nem telas: fornece a fábrica de visões e a
+ * configuração, e o framework conduz o fluxo por `runApplication` (inversão de controle).
+ */
+
 
 #include <QApplication>
 #include <QLatin1String>
@@ -25,6 +25,7 @@
 
 namespace {
 
+/// @brief Explica as opções aceitas pelo cliente gráfico antes de iniciar uma sessão.
 void printUsage() {
     std::cout << "Uso: app_gui [opções]\n"
                  "  --sqlite CAMINHO   usa o banco SQLite em CAMINHO (padrão: mecanica360.db)\n"
@@ -37,6 +38,7 @@ void printUsage() {
 
 }  // namespace
 
+/// @brief Interpreta opções do cliente e entrega a composição da GUI ao framework.
 int main(int argc, char** argv) {
     QApplication application(argc, argv);
     mecanica360::ApplicationSettings settings;
@@ -83,47 +85,3 @@ int main(int argc, char** argv) {
         return 1;
     }
 }
-
-#else
-#include <iostream>
-#include <span>
-#include <stdexcept>
-#include <string_view>
-
-#include "ServiceOrderApi.h"
-#include "presentation/Console.h"
-
-int main(int argc, char** argv) {
-    using namespace mecanica360;
-
-    if (argc == 1 || (argc == 2 && std::string_view(argv[1]) == "--help")) {
-        printUsage();
-        return 0;
-    }
-
-    try {
-        ApplicationSettings settings;
-        std::span args(argv + 1, static_cast<std::size_t>(argc - 1));
-        const std::string_view option = args.front();
-        if (option == "--sqlite" && args.size() >= 3) {
-            settings.sqlitePath = args[1];
-            args = args.subspan(2);
-        } else if (option.starts_with("--")) {
-            throw std::invalid_argument("Opção de persistência inválida");
-        }
-        AppConfig::instance().configure(std::move(settings));
-        const auto configured = AppConfig::instance().snapshot();
-
-        auto repository = defaultRepositoryFactory().create(configured);
-        auto service = defaultServiceFactory().create(*repository);
-        return runConsole(*service, args);
-    } catch (const std::invalid_argument& error) {
-        std::cerr << error.what() << '\n';
-        return 2;
-    } catch (const std::exception& error) {
-        std::cerr << error.what() << '\n';
-        return 1;
-    }
-}
-
-#endif
