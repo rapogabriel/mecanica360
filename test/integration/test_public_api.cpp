@@ -429,3 +429,35 @@ TEST_CASE("Cliente injeta validadores e política no serviço padrão", "[api][i
     REQUIRE(orders.back().history().size() == 1);
     CHECK(orders.back().history().front().responsibleId() == stockroom.id());
 }
+
+namespace {
+
+/// Política estática que delega às regras padrão, como no exemplo cliente_qt.
+struct WorkshopAccess {
+    static bool allows(const User& user, Operation operation) {
+        return DefaultServicePolicy{}.allows(user, operation);
+    }
+    static bool canView(const User& user, const ServiceOrder& order) {
+        return DefaultServicePolicy{}.canView(user, order);
+    }
+};
+
+}  // namespace
+
+TEST_CASE("Política estática da oficina permite ao Mecânico abrir a OS", "[api][ioc][rules]") {
+    ApplicationSettings settings;
+    settings.repository = RepositoryKind::Memory;
+    auto repository = defaultRepositoryFactory().create(settings);
+    const auto factory = makeServiceFactory<void, void, WorkshopAccess>();
+    auto service = factory->create(*repository);
+
+    const auto opened = service->openSO(mechanic, opening());
+    REQUIRE(opened);
+    REQUIRE(service->sendBudget(stockroom, *opened, Budget(50, 15, 2)));
+    CHECK(service->checkSOById(mechanic, *opened).value().state() == OrderStatus::PendingAcceptance);
+    CHECK(service->checkSO(manager).value().size() == 1);
+
+    const auto denied = service->openSO(manager, opening());
+    REQUIRE_FALSE(denied);
+    CHECK(denied.error() == OrderError::AcessDenied);
+}
