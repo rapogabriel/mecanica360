@@ -112,10 +112,25 @@ readelf -d bin/libdataAccess.so bin/liblogicaNegocio.so bin/libgui.so
 ctest --test-dir build -R 'símbolos públicos' --output-on-failure
 ```
 
+Atalhos do Justfile. Cada um recompila antes as bibliotecas e os clientes
+que estiverem desatualizados:
+
+```sh
+just build-clientes        # só compila: dataAccess, logicaNegocio, gui e clientes
+just run-cliente-qt        # abre o cliente Qt; banco em build/clientes/dados/oficina-qt.db
+just run-cliente-qt /tmp/x # idem, com o banco em outra pasta
+just run-cliente-qt-limpo  # banco novo em pasta temporária, apagada ao sair
+just smoke-clientes        # verificação sem display (Qt offscreen + m360_cliente)
+```
+
 Execute os clientes a partir de um diretório temporário. `m360_cliente`
 aceita os argumentos `memory` e `sqlite`. `m360_cliente_qt --smoke` usa a
-fábrica de vista e a política de auditoria do Gerente, escolhida em
-compilação no cliente pelas regras de autorização e visibilidade.
+fábrica de vista e uma política da oficina escolhida em compilação no
+cliente, que reaproveita `DefaultServicePolicy`: o Mecânico abre a OS, o
+Almoxarife orça ou recusa e o Gerente consulta. A política injetada substitui
+a regra padrão no serviço, mas o menu da GUI é fixo por perfil. Uma política
+restritiva, como uma de auditoria só para o Gerente, mostra "Abrir OS" ao
+Mecânico e devolve `AcessDenied` no envio.
 Em ambiente sem display use `QT_QPA_PLATFORM=offscreen`.
 
 ## Windows

@@ -10,17 +10,16 @@
 
 namespace {
 
-/// Política de um cliente dedicado à consulta de auditoria.
-struct ManagerAudit {
+/// Política da oficina escolhida em compilação pelo cliente.
+/// Reaproveita as regras padrão: o Mecânico abre a OS, o Almoxarife orça ou recusa
+/// e o Gerente consulta tudo, inclusive as recusadas por falta de estoque.
+struct WorkshopAccess {
     static bool allows(const mecanica360::User& user, mecanica360::Operation operation) {
-        using mecanica360::Operation;
-        return user.role() == mecanica360::Role::Manager &&
-               (operation == Operation::Find || operation == Operation::List ||
-                operation == Operation::ListRejected);
+        return mecanica360::DefaultServicePolicy{}.allows(user, operation);
     }
 
-    static bool canView(const mecanica360::User& user, const mecanica360::ServiceOrder&) {
-        return user.role() == mecanica360::Role::Manager;
+    static bool canView(const mecanica360::User& user, const mecanica360::ServiceOrder& order) {
+        return mecanica360::DefaultServicePolicy{}.canView(user, order);
     }
 };
 
@@ -36,8 +35,8 @@ int main(int argc, char** argv) {
     mecanica360::ApplicationSettings settings;
     settings.sqlitePath = "oficina-qt.db";
     settings.companyName = "Oficina Escola";
-    settings.brand = "Auditoria";
+    settings.brand = "Oficina";
     using namespace mecanica360;
-    const auto factory = makeServiceFactory<void, void, ManagerAudit>();
+    const auto factory = makeServiceFactory<void, void, WorkshopAccess>();
     return runApplication(qtViewFactory(), settings, defaultRepositoryFactory(), *factory);
 }

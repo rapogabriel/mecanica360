@@ -121,6 +121,51 @@ build-console:
 run-console *args:
   ./bin/app_conventional "$@"
 
+# Clientes externos de doc/exemplos (m360_cliente e m360_cliente_qt).
+clientes_dir := build_dir / "clientes"
+
+# O Ninja só refaz o que mudou e religa os clientes quando alguma biblioteca de bin/ muda.
+[doc("Recompila dataAccess, logicaNegocio, gui e os clientes externos (só o que mudou)")]
+build-clientes:
+  cmake -S docker/ -B {{build_dir}} -G Ninja
+  cmake --build {{build_dir}} --target dataAccess logicaNegocio gui
+  cmake -S doc/exemplos -B {{clientes_dir}} -G Ninja \
+    -DM360_ROOT="{{justfile_directory()}}" \
+    -DM360_LIB_DIR="{{justfile_directory()}}/bin" \
+    -DM360_EXAMPLE_QT=ON
+  cmake --build {{clientes_dir}}
+
+# O banco oficina-qt.db fica em `dir` (padrão build/clientes/dados) e persiste entre execuções.
+[doc("Atualiza tudo e abre o cliente Qt. Ex.: just run-cliente-qt [PASTA_DO_BANCO]")]
+run-cliente-qt dir=(clientes_dir / "dados"): build-clientes
+  #!/usr/bin/env bash
+  set -euo pipefail
+  mkdir -p "{{dir}}"
+  cd "{{dir}}"
+  echo "Banco: $PWD/oficina-qt.db"
+  exec "{{justfile_directory()}}/{{clientes_dir}}/m360_cliente_qt"
+
+[doc("Atualiza tudo e abre o cliente Qt com banco novo em pasta temporária, apagada ao sair")]
+run-cliente-qt-limpo: build-clientes
+  #!/usr/bin/env bash
+  set -euo pipefail
+  work="$(mktemp -d)"
+  trap 'rm -rf "$work"' EXIT
+  cd "$work"
+  "{{justfile_directory()}}/{{clientes_dir}}/m360_cliente_qt"
+
+[doc("Atualiza tudo e verifica os clientes externos sem display (Qt offscreen e console)")]
+smoke-clientes: build-clientes
+  #!/usr/bin/env bash
+  set -euo pipefail
+  work="$(mktemp -d)"
+  trap 'rm -rf "$work"' EXIT
+  cd "$work"
+  QT_QPA_PLATFORM=offscreen "{{justfile_directory()}}/{{clientes_dir}}/m360_cliente_qt" --smoke
+  "{{justfile_directory()}}/{{clientes_dir}}/m360_cliente" memory
+  "{{justfile_directory()}}/{{clientes_dir}}/m360_cliente" sqlite
+  echo "Clientes externos OK"
+
 # Gera as bibliotecas compartilhadas disponíveis ou o componente solicitado.
 build-dll component='components':
   cmake -S docker/ -B {{build_dir}} -G Ninja
