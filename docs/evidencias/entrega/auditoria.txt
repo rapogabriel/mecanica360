@@ -1,0 +1,31 @@
+Mecânica360 | 2026-12-11 | base 6d637670358150b94095bde3b3719b84fefee1a3
+
+Inspeção estática
+- A GUI resolve operações pelo contrato OrderGateway.
+- A ligação de gui não inclui dataAccess nem SQLite.
+- dataAccess liga logicaNegocio e SQLite. O mapper usa `ServiceOrder::fromSnapshot`, sem acesso ao corpo privado.
+- O negócio não precisa configurar SQLite ou Qt.
+- O desenho de três bibliotecas da #86 tem evidência em dependencias-cmake.dot e simbolos-elf.txt.
+- A prova CTest de persistência chama dois processos com um banco temporário comum.
+- O CI de MR chama just teste all. Os pushes mantêm os filtros anteriores por branch.
+- O job Pages mantém revisão do submódulo e política de publicação da branch padrão.
+
+Regressão de exportação ELF
+RED: o teste check_exports.cmake detectou símbolos std::_Rb_tree especializados com
+mecanica360::gui::Screen na biblioteca anterior.
+GREEN: o mapa docker/gui.exports restringe a biblioteca gui à fábrica Qt, e o
+teste verifica também que o negócio não exporta os métodos internos readBody/writeBody.
+
+Includes privados na lógica de negócio e nos funcionais de contrato
+Busca na suíte funcional sem ocorrências desses cabeçalhos.
+Busca na lógica de negócio sem SQLite, Qt ou implementações de repositório.
+
+Auditoria posterior da integração
+- Fetch: develop permaneceu em 6d637670358150b94095bde3b3719b84fefee1a3.
+- Consulta direta à API do GitLab com state=opened: [].
+- Worktree antigo ausente. Índice local e índice do ZIP idênticos e sem
+  diferenças staged em relação a c44d5db.
+- Restaurados dois cenários de políticas por operação (56d589a), o cliente
+  externo de auditoria (bfbed51) e duas asserções de somente leitura (fc7f056).
+- Restaurados os contratos app (console) e app_gui (Qt) da develop.
+- O teste de exportações exige fromSnapshot e proíbe restore, readBody e writeBody.

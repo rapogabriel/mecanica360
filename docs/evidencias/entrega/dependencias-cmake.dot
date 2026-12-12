@@ -1,0 +1,81 @@
+digraph "MeuProjeto" {
+node [
+  fontsize = "12"
+];
+subgraph clusterLegend {
+  label = "Legend";
+  color = black;
+  edge [ style = invis ];
+  legendNode0 [ label = "Executable", shape = egg ];
+  legendNode1 [ label = "Static Library", shape = octagon ];
+  legendNode2 [ label = "Shared Library", shape = doubleoctagon ];
+  legendNode3 [ label = "Module Library", shape = tripleoctagon ];
+  legendNode4 [ label = "Interface Library", shape = pentagon ];
+  legendNode5 [ label = "Object Library", shape = hexagon ];
+  legendNode6 [ label = "Unknown Library", shape = septagon ];
+  legendNode7 [ label = "Custom Target", shape = box ];
+  legendNode0 -> legendNode1 [ style = solid ];
+  legendNode0 -> legendNode2 [ style = solid ];
+  legendNode0 -> legendNode3;
+  legendNode1 -> legendNode4 [ label = "Interface", style = dashed ];
+  legendNode2 -> legendNode5 [ label = "Private", style = dotted ];
+  legendNode3 -> legendNode6 [ style = solid ];
+  legendNode0 -> legendNode7;
+}
+    "node0" [ label = "app", shape = egg ];
+    "node1" [ label = "dataAccess", shape = doubleoctagon ];
+    "node2" [ label = "data_implementations", shape = hexagon ];
+    "node3" [ label = "SQLite::SQLite3", shape = septagon ];
+    "node2" -> "node3" [ style = dotted ] // data_implementations -> SQLite::SQLite3
+    "node4" [ label = "Threads::Threads", shape = pentagon ];
+    "node2" -> "node4" [ style = dotted ] // data_implementations -> Threads::Threads
+    "node5" [ label = "logicaNegocio", shape = doubleoctagon ];
+    "node5" -> "node4" [ style = dotted ] // logicaNegocio -> Threads::Threads
+    "node2" -> "node5" [ style = dotted ] // data_implementations -> logicaNegocio
+    "node1" -> "node2" [ style = dotted ] // dataAccess -> data_implementations
+    "node1" -> "node5"  // dataAccess -> logicaNegocio
+    "node0" -> "node1" [ style = dotted ] // app -> dataAccess
+    "node0" -> "node5" [ style = dotted ] // app -> logicaNegocio
+    "node6" [ label = "app_conventional", shape = egg ];
+    "node6" -> "node1" [ style = dotted ] // app_conventional -> dataAccess
+    "node6" -> "node5" [ style = dotted ] // app_conventional -> logicaNegocio
+    "node7" [ label = "app_gui", shape = egg ];
+    "node8" [ label = "Qt6::Widgets\n(Qt::Widgets)", shape = doubleoctagon ];
+    "node9" [ label = "Qt6::Core\n(Qt::Core)", shape = doubleoctagon ];
+    "node10" [ label = "Qt6::Platform\n(Qt::Platform)", shape = pentagon ];
+    "node10" -> "node4" [ style = dashed ] // Qt6::Platform -> Threads::Threads
+    "node9" -> "node10" [ style = dashed ] // Qt6::Core -> Qt6::Platform
+    "node11" [ label = "WrapAtomic::WrapAtomic", shape = pentagon ];
+    "node9" -> "node11" [ style = dashed ] // Qt6::Core -> WrapAtomic::WrapAtomic
+    "node8" -> "node9" [ style = dashed ] // Qt6::Widgets -> Qt6::Core
+    "node12" [ label = "Qt6::Gui\n(Qt::Gui)", shape = doubleoctagon ];
+    "node12" -> "node9" [ style = dashed ] // Qt6::Gui -> Qt6::Core
+    "node13" [ label = "WrapOpenGL::WrapOpenGL", shape = pentagon ];
+    "node14" [ label = "OpenGL::GL", shape = pentagon ];
+    "node15" [ label = "OpenGL::GLX", shape = septagon ];
+    "node16" [ label = "OpenGL::OpenGL", shape = septagon ];
+    "node15" -> "node16" [ style = dashed ] // OpenGL::GLX -> OpenGL::OpenGL
+    "node14" -> "node15" [ style = dashed ] // OpenGL::GL -> OpenGL::GLX
+    "node14" -> "node16" [ style = dashed ] // OpenGL::GL -> OpenGL::OpenGL
+    "node13" -> "node14" [ style = dashed ] // WrapOpenGL::WrapOpenGL -> OpenGL::GL
+    "node12" -> "node13" [ style = dashed ] // Qt6::Gui -> WrapOpenGL::WrapOpenGL
+    "node17" [ label = "WrapVulkanHeaders::WrapVulkanHeaders", shape = pentagon ];
+    "node12" -> "node17" [ style = dashed ] // Qt6::Gui -> WrapVulkanHeaders::WrapVulkanHeaders
+    "node8" -> "node12" [ style = dashed ] // Qt6::Widgets -> Qt6::Gui
+    "node7" -> "node8" [ style = dotted ] // app_gui -> Qt6::Widgets
+    "node7" -> "node1" [ style = dotted ] // app_gui -> dataAccess
+    "node18" [ label = "gui", shape = doubleoctagon ];
+    "node19" [ label = "gui_widgets", shape = hexagon ];
+    "node19" -> "node8"  // gui_widgets -> Qt6::Widgets
+    "node20" [ label = "Qt6::moc", shape = egg ];
+    "node19" -> "node20"  // gui_widgets -> Qt6::moc
+    "node21" [ label = "Qt6::rcc", shape = egg ];
+    "node19" -> "node21"  // gui_widgets -> Qt6::rcc
+    "node22" [ label = "Qt6::uic", shape = egg ];
+    "node19" -> "node22"  // gui_widgets -> Qt6::uic
+    "node19" -> "node5"  // gui_widgets -> logicaNegocio
+    "node18" -> "node19" [ style = dotted ] // gui -> gui_widgets
+    "node18" -> "node5"  // gui -> logicaNegocio
+    "node7" -> "node18" [ style = dotted ] // app_gui -> gui
+    "node7" -> "node5" [ style = dotted ] // app_gui -> logicaNegocio
+}

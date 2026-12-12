@@ -1,43 +1,10 @@
-set minimum-version := '1.27.0'
+# Just 1.27 ou superior.
 set shell := ["bash", "-cu"]
 
-# Diretórios e arquivos
-SRC_DIR := "src"
-INCLUDE_DIR := "include"
-LIB_DIR := "lib"
-BIN_DIR := "bin"
-APP_NAME := "app"
-DLL_EXT := ".so"
-ARCH_GNU := if arch() == "aarch64" { "aarch-64-linux-gnu" } else { "x86_64-linux-gnu" }
-QT_INCLUDE := "-isystem /usr/" + ARCH_GNU + "/qt6 " + \
-              "-isystem /usr/" + ARCH_GNU + "/qt6/QtCore " + \
-              "-isystem /usr/" + ARCH_GNU + "/qt6/QtGui " + \
-              "-isystem /usr/" + ARCH_GNU + "/qt6/QtWidgets"
-QT_LIBS := "-lQt6Widgets -lQt6Gui -lQt6Core"
-MOC_BIN := "/usr/lib/qt6/libexec/moc"
-
-# Variáveis
-CXX := "g++"
-COMPILE_FLAGS := "-I" + INCLUDE_DIR +" -std=c++23"
-DLL_COMPILE_FLAGS := "-shared -fPIC"
-
-teste branch='all':
-  mkdir -p bin/
-  if [ "{{branch}}" = "all" ]; then \
-    PASTAS=("unit" "func" "integration"); \
-  elif [ "{{branch}}" = "develop" ]; then \
-    PASTAS=("unit" "func"); \
-  elif [ "{{branch}}" = "staging" ]; then \
-    PASTAS=("func" "integration"); \
-  elif [ "{{branch}}" = "main" ]; then \
-    PASTAS=("integration"); \
-  fi; \
-  SUFFPASTAS=("${PASTAS[@]/#/tests/}"); \
-  {{CXX}} {{COMPILE_FLAGS}} ${SUFFPASTAS[@]/%//*.cpp} tests/*.cpp {{SRC_DIR}}/*.cpp -o {{BIN_DIR}}/{{APP_NAME}};
-  ./{{BIN_DIR}}/{{APP_NAME}}
+image_name := "qt-catch2-env"
+build_vol  := "qt-catch2-build-cache"
 
 # Tutorial de texto de commit
-[default]
 como:
   @printf "Prefixos abaixo seguido de suas funções: \n \
   feat:     nova funcionalidade \n \
@@ -52,48 +19,119 @@ como:
   chore:    mudança fora de arquivos de código e teste (manutenção)\n\n \
   Exemplo de uso => fix: Bug da função de fatorial com número negativo resolvido\n"
 
+# Constrói (ou reconstrói) a imagem quando o Dockerfile mudar
+docker-build:
+    docker build -t {{image_name}} docker/
+
+# Atualiza a imagem via cache do Docker e roda os testes de forma isolada.
+test-docker: docker-build
+    docker run --rm \
+        -v "{{justfile_directory()}}/include:/workspace/include:ro" \
+        -v "{{justfile_directory()}}/src:/workspace/src:ro" \
+        -v "{{justfile_directory()}}/test:/workspace/test:ro" \
+        -v "{{justfile_directory()}}/docker:/workspace/docker:ro" \
+        -v {{build_vol}}:/workspace/build \
+        -e CMAKE_BUILD_PARALLEL_LEVEL \
+        {{image_name}} \
+        bash -c "cmake -S /workspace/docker -B /workspace/build -G Ninja -DBUILD_TESTING=ON -DM360_BIN_DIR=/workspace/build/bin -DM360_SANITIZERS=OFF && cmake --build /workspace/build && ctest --test-dir /workspace/build --output-on-failure --no-tests=error --output-junit reports/all.xml"
+
+# Executa a suíte completa com ASan, LSan e UBSan no Linux.
+test-docker-sanitizers: docker-build
+    docker run --rm \
+        -v "{{justfile_directory()}}:/workspace:ro" \
+        -e ASAN_OPTIONS=detect_leaks=1 \
+        -e UBSAN_OPTIONS=print_stacktrace=1 \
+        -e CMAKE_BUILD_PARALLEL_LEVEL \
+        {{image_name}} \
+        bash -ec 'cmake -S /workspace/docker -B /tmp/m360-build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DM360_BIN_DIR=/tmp/m360-build/bin -DM360_SANITIZERS=ON && cmake --build /tmp/m360-build && ctest --test-dir /tmp/m360-build --output-on-failure'
+
+test-sanitizers:
+    cmake -S docker -B build/sanitizers -G Ninja -DCMAKE_BUILD_TYPE=Debug -DM360_BIN_DIR="{{justfile_directory()}}/build/sanitizers/bin" -DM360_SANITIZERS=ON
+    cmake --build build/sanitizers
+    ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1 ctest --test-dir build/sanitizers --output-on-failure --no-tests=error
+
+# Limpa o cache de build do container.
+test-docker-clean:
+    docker volume rm -f {{build_vol}}
+
+build_dir := "build"
+
+teste branch='all':
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    selection=()
+    report="{{branch}}"
+    case "{{branch}}" in
+        unit|funcional|integration|acceptance)
+            TARGETS=("{{branch}}_tests")
+            selection=(-L "^{{branch}}$")
+            ;;
+        staging)
+            TARGETS=(funcional_tests integration_tests acceptance_tests policy_tests)
+            selection=(-E '^(unit_tests_NOT_BUILT|\[unit_tests\])')
+            ;;
+        main)
+            TARGETS=(integration_tests acceptance_tests workflow_tests policy_tests)
+            selection=(-E '^(unit_tests|funcional_tests)_NOT_BUILT|^\[(unit_tests|funcional_tests)\]')
+            ;;
+        all|develop)
+            TARGETS=(unit_tests funcional_tests integration_tests acceptance_tests)
+            ;;
+        *)
+            report=all
+            TARGETS=(unit_tests funcional_tests integration_tests acceptance_tests)
+            ;;
+    esac
+
+    cmake -S docker/ -B {{build_dir}} -G Ninja -DBUILD_TESTING=ON
+    cmake --build {{build_dir}} --target "${TARGETS[@]}"
+    mkdir -p {{build_dir}}/reports
+    ctest --test-dir {{build_dir}} "${selection[@]}" --output-on-failure --no-tests=error \
+        --output-junit "reports/$report.xml"
+
 # Cria as pastas
 start:
-  @mkdir -p bin doc include lib lib_backup src test test/func test/unit
+  @mkdir -p bin doc include lib lib_backup src test/unit test/funcional test/integration test/acceptance
 
-# Runner do app
-run:
-  ./{{BIN_DIR}}/{{APP_NAME}}
-# Builder do app
+# Runner do executável montado pelo CMake.
+[positional-arguments]
+run *args:
+  ./bin/app "$@"
+
 build:
-  {{CXX}} {{COMPILE_FLAGS}} {{SRC_DIR}}/*.cpp {{LIB_DIR}}/*{{DLL_EXT}} -o {{BIN_DIR}}/{{APP_NAME}} {{QT_LIBS}} {{QT_INCLUDE}} -L{{LIB_DIR}}
+  cmake -S docker/ -B {{build_dir}} -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+  cmake --build {{build_dir}} --target app
 
-# Builder de DLL
-build-dll dll-name='*':
-  @for pasta in {{SRC_DIR}}/{{dll-name}}/; do \
-    if [ -d "$pasta" ]; then \
-      nome=$(basename "$pasta"); \
-      echo -n "$nome... "; \
-      just moc "$pasta" "$nome"; \
-      if [ -e {{LIB_DIR}}/lib$nome{{DLL_EXT}} ]; then \
-        echo -n "Backup gerado em {{LIB_DIR}}_backup... "; \
-        mv {{LIB_DIR}}/lib$nome{{DLL_EXT}} {{LIB_DIR}}_backup; \
-      else \
-        echo -n "Sem backup... "; \
-      fi; \
-      {{CXX}} {{DLL_COMPILE_FLAGS}} {{COMPILE_FLAGS}} $pasta/*.cpp -o {{LIB_DIR}}/lib$nome{{DLL_EXT}} -DCOMPILANDO_A_BIBLIOTECA {{QT_INCLUDE}} {{QT_LIBS}}; \
-      rm -rf $pasta/moc_$nome.cpp; \
-    fi; \
-    echo "Sucesso"; \
-  done
+# Constrói o cliente gráfico.
+build-gui:
+  cmake -S docker/ -B {{build_dir}} -G Ninja
+  cmake --build {{build_dir}} --target app_gui
 
-# Comando auxiliar do builder de DLL
-[private]
-moc pasta nome:
-  @{{MOC_BIN}} --no-notes {{INCLUDE_DIR}}/{{nome}}.hpp -o {{pasta}}/moc_{{nome}}.cpp
+# Executa o cliente gráfico. Ex.: just run-gui --sqlite oficina.db --company "Minha Oficina"
+[positional-arguments]
+run-gui *args:
+  ./bin/app_gui "$@"
 
-# Comando util para gerar o compile_commands.json para clangd parar de apitar erros
+build-console:
+  cmake -S docker/ -B {{build_dir}} -G Ninja
+  cmake --build {{build_dir}} --target app_conventional
+
+[positional-arguments]
+run-console *args:
+  ./bin/app_conventional "$@"
+
+# Gera as bibliotecas compartilhadas disponíveis ou o componente solicitado.
+build-dll component='components':
+  cmake -S docker/ -B {{build_dir}} -G Ninja
+  cmake --build {{build_dir}} --target {{component}}
+
+# Gera as entradas usadas pelo clangd.
 bear:
-  bear -- just build
+  just build
 
-# Deletador de .so e EXEs
 clean:
-  rm -rf {{BIN_DIR}}/{{APP_NAME}} {{BIN_DIR}}/*{{DLL_EXT}} {{LIB_DIR}}/*{{DLL_EXT}} {{BIN_DIR}}/*.o
+  cmake --build {{build_dir}} --target clean
 
 alias c := commit
 # Comando de commit rápido
